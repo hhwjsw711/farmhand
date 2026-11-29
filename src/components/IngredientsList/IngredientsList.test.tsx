@@ -26,10 +26,10 @@ describe('<IngredientsList />', () => {
   })
 
   test('it renders the recipe ingredients', () => {
-    expect(ingredientsString.includes('4 x Carrot')).toEqual(true)
+    expect(ingredientsString.includes('4 × Carrot')).toEqual(true)
   })
 
   test('it renders the ingredients available', () => {
-    expect(ingredientsString.includes('On hand: 101')).toEqual(true)
+    expect(ingredientsString.includes('（现有 101）')).toEqual(true)
   })
 })

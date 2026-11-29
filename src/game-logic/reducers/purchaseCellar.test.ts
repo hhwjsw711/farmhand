@@ -29,7 +29,7 @@ describe('purchaseCellar', () => {
     const { todaysNotifications } = purchaseCellar(testState(), 1)
 
     expect(todaysNotifications[0].message).toEqual(
-      'Purchased a cellar with capacity for 10 kegs! View your keg inventory by going to the "Cellar" page.'
+      '购买了一座可容纳 10 个酒桶的地窖！前往「地窖」页面即可查看酒桶库存。'
     )
   })
 

@@ -72,7 +72,7 @@ describe('minePlot', () => {
     const { latestNotification } = minePlot(gameState, 0, 0)
 
     expect(latestNotification).toEqual({
-      message: 'Your inventory is full!',
+      message: '背包已满！',
       severity: 'info',
     })
   })

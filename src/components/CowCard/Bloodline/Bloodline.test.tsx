@@ -76,7 +76,7 @@ test('displays tooltips on hover', async () => {
   expect(brownElement).toBeInTheDocument()
   await userEvent.hover(brownElement!)
 
-  expect(await screen.findByText('Brown')).toBeInTheDocument()
+  expect(await screen.findByText('棕色')).toBeInTheDocument()
 })
 
 test('handles multiple color tooltips', async () => {
@@ -92,13 +92,13 @@ test('handles multiple color tooltips', async () => {
 
   expect(blueElement).toBeInTheDocument()
   await userEvent.hover(blueElement!)
-  expect(await screen.findByText('Blue')).toBeInTheDocument()
+  expect(await screen.findByText('蓝色')).toBeInTheDocument()
 
   const whiteElement = document.querySelector('.white')
 
   expect(whiteElement).toBeInTheDocument()
   await userEvent.hover(whiteElement!)
-  expect(await screen.findByText('White')).toBeInTheDocument()
+  expect(await screen.findByText('白色')).toBeInTheDocument()
 })
 
 test('renders correct structure with list and list items', () => {

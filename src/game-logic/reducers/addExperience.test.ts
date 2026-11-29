@@ -25,7 +25,7 @@ describe('addExperience', () => {
     const newState = addExperience(gameState, experienceNeededForLevel(2))
 
     expect(newState.todaysNotifications[0].message).toEqual(
-      expect.stringContaining('You reached **level 2!**')
+      expect.stringContaining('你升到了 **2 级！**')
     )
   })
 })

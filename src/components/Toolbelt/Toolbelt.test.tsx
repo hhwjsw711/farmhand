@@ -58,14 +58,12 @@ describe('<ToolBelt />', () => {
       )
 
       expect(screen.getAllByRole('button')).toHaveLength(4)
-      expect(screen.getByText(/Select the watering can/)).toBeInTheDocument()
-      expect(screen.getByText(/Select the scythe/)).toBeInTheDocument()
-      expect(screen.getByText(/Select the hoe/)).toBeInTheDocument()
-      expect(screen.getByText(/Select the shovel/)).toBeInTheDocument()
-      expect(screen.queryByText(/Select the axe/)).not.toBeInTheDocument()
-      expect(
-        screen.queryByText(/Select the picker pole/)
-      ).not.toBeInTheDocument()
+      expect(screen.getByText(/选择水壶/)).toBeInTheDocument()
+      expect(screen.getByText(/选择镰刀/)).toBeInTheDocument()
+      expect(screen.getByText(/选择锄头/)).toBeInTheDocument()
+      expect(screen.getByText(/选择铲子/)).toBeInTheDocument()
+      expect(screen.queryByText(/选择斧头/)).not.toBeInTheDocument()
+      expect(screen.queryByText(/选择采摘杆/)).not.toBeInTheDocument()
     })
 
     test('only shows Forest tools when stageFocus is FOREST', () => {
@@ -78,11 +76,9 @@ describe('<ToolBelt />', () => {
       )
 
       expect(screen.getAllByRole('button')).toHaveLength(2)
-      expect(screen.getByText(/Select the axe/)).toBeInTheDocument()
-      expect(screen.getByText(/Select the picker pole/)).toBeInTheDocument()
-      expect(
-        screen.queryByText(/Select the watering can/)
-      ).not.toBeInTheDocument()
+      expect(screen.getByText(/选择斧头/)).toBeInTheDocument()
+      expect(screen.getByText(/选择采摘杆/)).toBeInTheDocument()
+      expect(screen.queryByText(/选择水壶/)).not.toBeInTheDocument()
     })
   })
 
@@ -96,7 +92,7 @@ describe('<ToolBelt />', () => {
 
     test('marks the watering can selected for field mode WATER', () => {
       render(<Toolbelt fieldMode={fieldMode.WATER} toolLevels={toolLevels} />)
-      const label = screen.getByText(/Select the watering can/)
+      const label = screen.getByText(/选择水壶/)
 
       expect(label.closest('button')?.classList.contains('selected')).toEqual(
         true
@@ -105,7 +101,7 @@ describe('<ToolBelt />', () => {
 
     test('marks the scythe selected for field mode HARVEST', () => {
       render(<Toolbelt fieldMode={fieldMode.HARVEST} toolLevels={toolLevels} />)
-      const label = screen.getByText(/Select the scythe/)
+      const label = screen.getByText(/选择镰刀/)
 
       expect(label.closest('button')?.classList.contains('selected')).toEqual(
         true
@@ -114,7 +110,7 @@ describe('<ToolBelt />', () => {
 
     test('marks the hoe selected for field mode CLEANUP', () => {
       render(<Toolbelt fieldMode={fieldMode.CLEANUP} toolLevels={toolLevels} />)
-      const label = screen.getByText(/Select the hoe/)
+      const label = screen.getByText(/选择锄头/)
 
       expect(label.closest('button')?.classList.contains('selected')).toEqual(
         true
@@ -123,7 +119,7 @@ describe('<ToolBelt />', () => {
 
     test('marks the shovel selected for field mode MINE', () => {
       render(<Toolbelt fieldMode={fieldMode.MINE} toolLevels={toolLevels} />)
-      const label = screen.getByText(/Select the shovel/)
+      const label = screen.getByText(/选择铲子/)
 
       expect(label.closest('button')?.classList.contains('selected')).toEqual(
         true

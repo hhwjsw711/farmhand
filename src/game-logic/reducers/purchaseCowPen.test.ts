@@ -29,7 +29,7 @@ describe('purchaseCowPen', () => {
     const { todaysNotifications } = purchaseCowPen(testState(), 1)
 
     expect(todaysNotifications[0].message).toEqual(
-      'Purchased a cow pen with capacity for 10 cows! You can visit your cow pen by going to the "Cows" page.'
+      '购买了一座可容纳 10 头牛的牛棚！前往「牛棚」页面即可查看你的牛。'
     )
   })
 

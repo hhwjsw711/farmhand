@@ -93,7 +93,7 @@ describe('applyCrows', () => {
       const newState = applyCrows(state)
 
       expect(newState.newDayNotifications[0]).toEqual({
-        message: 'Oh no! Crows destroyed 1 crop!',
+        message: '糟糕！乌鸦毁掉了 1 株作物！',
         severity: 'error',
       })
     })
