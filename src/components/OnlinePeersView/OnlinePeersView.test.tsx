@@ -19,13 +19,13 @@ const defaultProps = {
 
 test('renders', () => {
   render(<OnlinePeersView {...defaultProps} />)
-  expect(screen.getByText('Your player name')).toBeInTheDocument()
+  expect(screen.getByText('你的玩家名')).toBeInTheDocument()
 })
 
 test('displays player name', () => {
   render(<OnlinePeersView {...defaultProps} playerId="my-player-id" />)
 
-  expect(screen.getByText('Your player name')).toBeInTheDocument()
+  expect(screen.getByText('你的玩家名')).toBeInTheDocument()
   expect(screen.getByText('my-player-id')).toBeInTheDocument()
 })
 
@@ -40,7 +40,7 @@ test('shows loading message when there are more active players than populated pe
 
   render(<OnlinePeersView {...props} />)
 
-  expect(screen.getByText('Getting player information...')).toBeInTheDocument()
+  expect(screen.getByText('正在获取玩家信息…')).toBeInTheDocument()
 })
 
 test('does not show loading message when active players match populated peers', () => {
@@ -88,7 +88,7 @@ test('displays cow offered for trade when present', () => {
 
   render(<OnlinePeersView {...props} />)
 
-  expect(screen.getByText('You are offering to trade away')).toBeInTheDocument()
+  expect(screen.getByText('你正挂牌交换的牛')).toBeInTheDocument()
   expect(document.querySelector('.CowCard')).toBeInTheDocument()
 })
 
@@ -284,8 +284,8 @@ test('displays dividers between sections when content is present', () => {
   expect(dividers).toHaveLength(3)
 
   // Get section elements to verify positioning
-  const playerNameSection = screen.getByText('Your player name')
-  const cowTradeSection = screen.getByText('You are offering to trade away')
+  const playerNameSection = screen.getByText('你的玩家名')
+  const cowTradeSection = screen.getByText('你正挂牌交换的牛')
   const peersListElement = document.querySelector('.card-list')
   const messagesListElement = document.querySelector('ul:not(.card-list)')
 
@@ -308,14 +308,14 @@ test('displays dividers between sections when content is present', () => {
 
   // Find the indices of key elements
   const playerNameIndex = children.findIndex(el =>
-    el.textContent?.includes('Your player name')
+    el.textContent?.includes('你的玩家名')
   )
   const firstDividerIndex = children.findIndex(
     (el, index) =>
       index > playerNameIndex && el.classList.contains('MuiDivider-root')
   )
   const cowTradeIndex = children.findIndex(el =>
-    el.textContent?.includes('You are offering to trade away')
+    el.textContent?.includes('你正挂牌交换的牛')
   )
   const secondDividerIndex = children.findIndex(
     (el, index) =>

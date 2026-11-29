@@ -77,7 +77,7 @@ export function UpgradePurchase({
           variant="contained"
           disabled={!canBeMade}
         >
-          Upgrade Tool
+          升级工具
         </Button>
       </CardActions>
     </Card>

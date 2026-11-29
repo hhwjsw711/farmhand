@@ -104,7 +104,7 @@ const SettingsView = ({
             variant: 'contained',
           }}
         >
-          Save Game
+          保存游戏
         </Button>
       </div>
       <Divider />
@@ -112,7 +112,7 @@ const SettingsView = ({
       <Divider />
 
       <FormControl variant="standard" component="fieldset">
-        <FormLabel component="legend">Options</FormLabel>
+        <FormLabel component="legend">选项</FormLabel>
         <FormGroup>
           <FormControlLabel
             control={
@@ -123,7 +123,7 @@ const SettingsView = ({
                 name="use-alternate-end-day-button-position"
               />
             }
-            label="Use alternate position for Bed button"
+            label="床铺按钮使用备用位置"
           />
           <FormControlLabel
             control={
@@ -134,11 +134,11 @@ const SettingsView = ({
                 name="show-notifications"
               />
             }
-            label="Show new notifications"
+            label="显示新通知"
           />
-          <FormLabel component="legend">Notification display time</FormLabel>
+          <FormLabel component="legend">通知显示时长</FormLabel>
           <Slider
-            aria-label="Notification display time"
+            aria-label="通知显示时长"
             marks
             min={NOTIFICATION_DURATION_MIN / 1000}
             max={NOTIFICATION_DURATION_MAX / 1000}
@@ -146,7 +146,7 @@ const SettingsView = ({
             sx={{ margin: '0 auto', width: '90%' }}
             value={notificationDuration / 1000}
             valueLabelDisplay="auto"
-            valueLabelFormat={value => `${value} seconds`}
+            valueLabelFormat={value => `${value} 秒`}
           />
           <FormControlLabel
             control={
@@ -157,7 +157,7 @@ const SettingsView = ({
                 name="show-home-screen"
               />
             }
-            label="Show the Home Screen"
+            label="显示主页"
           />
           <FormControlLabel
             control={
@@ -168,7 +168,7 @@ const SettingsView = ({
                 name="allow-custom-peer-cow-names"
               />
             }
-            label="Display custom names for cows received from other players"
+            label="显示其他玩家命名的牛只自定义名字"
           />
         </FormGroup>
       </FormControl>
@@ -178,7 +178,7 @@ const SettingsView = ({
         <Tooltip
           {...{
             placement: 'top',
-            title: 'Save your game data as a file on your device',
+            title: '将游戏数据保存为设备上的文件',
           }}
         >
           <Button
@@ -188,7 +188,7 @@ const SettingsView = ({
               variant: 'contained',
             }}
           >
-            Export Game Data
+            导出游戏数据
           </Button>
         </Tooltip>
         <input
@@ -201,7 +201,7 @@ const SettingsView = ({
           {...{
             arrow: true,
             placement: 'top',
-            title: 'Load game data that was previously saved',
+            title: '加载之前保存过的游戏数据',
           }}
         >
           <Button
@@ -211,7 +211,7 @@ const SettingsView = ({
               variant: 'contained',
             }}
           >
-            Import Game Data
+            导入游戏数据
           </Button>
         </Tooltip>
       </div>
@@ -224,7 +224,7 @@ const SettingsView = ({
             variant: 'contained',
           }}
         >
-          Delete Game Data
+          删除游戏数据
         </Button>
       </div>
 
@@ -236,12 +236,9 @@ const SettingsView = ({
           maxWidth: 'xs',
         }}
       >
-        <DialogTitle>Delete game data?</DialogTitle>
+        <DialogTitle>删除游戏数据？</DialogTitle>
         <DialogContent dividers>
-          <p>
-            Are you sure that you want to delete your game data? This can't be
-            undone. You may want to export your game data first.
-          </p>
+          <p>确定要删除游戏数据吗？此操作不可撤销。建议先导出游戏数据。</p>
           <DialogActions>
             <Button
               autoFocus
@@ -250,7 +247,7 @@ const SettingsView = ({
                 onClick: () => setIsClearDataDialogOpen(false),
               }}
             >
-              Cancel
+              取消
             </Button>
             <Button
               {...{
@@ -261,7 +258,7 @@ const SettingsView = ({
                 },
               }}
             >
-              Do it
+              删除
             </Button>
           </DialogActions>
         </DialogContent>

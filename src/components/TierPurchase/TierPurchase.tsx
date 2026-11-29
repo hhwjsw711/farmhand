@@ -98,7 +98,7 @@ export function TierPurchase<TTier extends { price: number }>({
               variant: 'contained',
             }}
           >
-            Buy
+            购买
           </Button>
           <Select
             variant="standard"

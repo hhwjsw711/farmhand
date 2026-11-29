@@ -189,9 +189,9 @@ export const AppBar = ({
           variant: 'h2',
         }}
       >
-        {`Day ${getDayOfSeason(dayCount)} of ${
-          seasonNameMap[getCurrentSeason(dayCount)]
-        }`}
+        {`${seasonNameMap[getCurrentSeason(dayCount)]}第 ${getDayOfSeason(
+          dayCount
+        )} 天`}
       </Typography>
       <Typography
         {...{

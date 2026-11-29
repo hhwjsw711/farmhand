@@ -58,10 +58,10 @@ const Workshop = ({
 
   const [currentTab, setCurrentTab] = useTabQueryParam(
     [
-      'Kitchen',
-      showForge ? 'Forge' : '',
-      purchasedComposter ? 'Recycling' : '',
-      purchasedWoodChipper ? 'Wood Chipper' : '',
+      '厨房',
+      showForge ? '熔炉' : '',
+      purchasedComposter ? '回收' : '',
+      purchasedWoodChipper ? '碎木机' : '',
     ].filter(Boolean)
   )
 
@@ -70,17 +70,15 @@ const Workshop = ({
       <Tabs
         value={currentTab}
         onChange={(_e, newTab) => setCurrentTab(newTab)}
-        aria-label="Workshop tabs"
+        aria-label="工坊页签"
       >
-        <Tab {...{ label: 'Kitchen', ...a11yProps(0) }} />
-        {showForge ? <Tab {...{ label: 'Forge', ...a11yProps(1) }} /> : null}
+        <Tab {...{ label: '厨房', ...a11yProps(0) }} />
+        {showForge ? <Tab {...{ label: '熔炉', ...a11yProps(1) }} /> : null}
         {purchasedComposter ? (
-          <Tab {...{ label: 'Recycling', ...a11yProps(recyclingTabIndex) }} />
+          <Tab {...{ label: '回收', ...a11yProps(recyclingTabIndex) }} />
         ) : null}
         {purchasedWoodChipper ? (
-          <Tab
-            {...{ label: 'Wood Chipper', ...a11yProps(woodChipperTabIndex) }}
-          />
+          <Tab {...{ label: '碎木机', ...a11yProps(woodChipperTabIndex) }} />
         ) : null}
       </Tabs>
       <KitchenTabPanel

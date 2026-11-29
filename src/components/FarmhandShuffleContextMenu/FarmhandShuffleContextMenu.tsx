@@ -47,17 +47,15 @@ export const FarmhandShuffleContextMenu = ({
         {isMatchInProgress && (
           <P sx={{ fontWeight: 'bold', textAlign: 'center' }}>
             {wager > 0
-              ? `Wager: ${moneyString(wager)} · Prize: ${moneyString(
-                  wager * 2
-                )}`
-              : 'No wager placed · playing for fun'}
+              ? `下注：${moneyString(wager)} · 奖金：${moneyString(wager * 2)}`
+              : '未下注 · 纯娱乐模式'}
           </P>
         )}
         <Div sx={{ display: 'flex', justifyContent: 'space-between' }}>
-          <P>Wins: {totalWins}</P>
-          <P>Losses: {totalLosses}</P>
+          <P>胜：{totalWins}</P>
+          <P>负：{totalLosses}</P>
         </Div>
-        <P>Current win streak: {currentWinStreak}</P>
+        <P>当前连胜：{currentWinStreak}</P>
       </Paper>
       {isMatchInProgress && (
         <Button
@@ -68,7 +66,7 @@ export const FarmhandShuffleContextMenu = ({
             sx: { marginTop: '1em', width: '100%' },
           }}
         >
-          Forfeit Match
+          弃赛
         </Button>
       )}
       <Dialog
@@ -79,13 +77,13 @@ export const FarmhandShuffleContextMenu = ({
           maxWidth: 'xs',
         }}
       >
-        <DialogTitle>Forfeit match?</DialogTitle>
+        <DialogTitle>放弃这一局？</DialogTitle>
         <DialogContent dividers>
           <p>
-            Are you sure that you want to forfeit this match?{' '}
+            确定要放弃这一局吗？{' '}
             {wager > 0
-              ? `You'll lose your ${moneyString(wager)} wager and it will count as a loss.`
-              : 'It will count as a loss.'}
+              ? `你将失去 ${moneyString(wager)} 的注金，且本局计入败场。`
+              : '本局将计入败场。'}
           </p>
           <DialogActions>
             <Button
@@ -95,10 +93,10 @@ export const FarmhandShuffleContextMenu = ({
                 onClick: () => setIsForfeitDialogOpen(false),
               }}
             >
-              Cancel
+              取消
             </Button>
             <Button {...{ color: 'error', onClick: handleForfeitConfirm }}>
-              Do it
+              弃赛
             </Button>
           </DialogActions>
         </DialogContent>

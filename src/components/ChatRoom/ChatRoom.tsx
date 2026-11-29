@@ -57,13 +57,13 @@ export const ChatRoom = () => {
         aria-describedby={dialogTitleId}
         aria-labelledby={dialogContentId}
       >
-        <DialogTitle id={dialogTitleId}>Chat room</DialogTitle>
+        <DialogTitle id={dialogTitleId}>聊天室</DialogTitle>
         <DialogContent {...{ id: dialogContentId }}>
           {chatRoomComponent}
         </DialogContent>
         <DialogActions>
           <Button onClick={handleChatRoomClose} color="primary" autoFocus>
-            Close
+            关闭
           </Button>
         </DialogActions>
       </Dialog>

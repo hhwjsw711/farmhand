@@ -20,7 +20,7 @@ describe('restoring stageFocus from the URL hash on boot', () => {
     await farmhandStub()
 
     await waitFor(() => {
-      expect(within(getHeader()).getByText('Field')).toBeInTheDocument()
+      expect(within(getHeader()).getByText('田地')).toBeInTheDocument()
     })
   })
 
@@ -36,7 +36,7 @@ describe('restoring stageFocus from the URL hash on boot', () => {
     await waitFor(() => {
       expect(within(getHeader()).getByText('Home')).toBeInTheDocument()
     })
-    expect(within(getHeader()).queryByText('Forest')).not.toBeInTheDocument()
+    expect(within(getHeader()).queryByText('森林')).not.toBeInTheDocument()
   })
 
   test('falls back to Home when the loaded save does not have the hash view unlocked', async () => {
@@ -61,7 +61,7 @@ describe('restoring stageFocus from the URL hash on boot', () => {
     await waitFor(() => {
       expect(within(getHeader()).getByText('Home')).toBeInTheDocument()
     })
-    expect(within(getHeader()).queryByText('Forest')).not.toBeInTheDocument()
+    expect(within(getHeader()).queryByText('森林')).not.toBeInTheDocument()
   })
 
   test('restores the hash view when the loaded save does have it unlocked', async () => {
@@ -83,7 +83,7 @@ describe('restoring stageFocus from the URL hash on boot', () => {
     })
 
     await waitFor(() => {
-      expect(within(getHeader()).getByText('Forest')).toBeInTheDocument()
+      expect(within(getHeader()).getByText('森林')).toBeInTheDocument()
     })
   })
 })

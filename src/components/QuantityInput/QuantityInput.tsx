@@ -167,7 +167,7 @@ const QuantityInput = ({
         <Fab
           disabled={!value}
           {...{
-            'aria-label': 'Increment',
+            'aria-label': '增加',
             color: 'primary',
             onClick: incrementQuantity,
             size: 'small',
@@ -178,7 +178,7 @@ const QuantityInput = ({
         <Fab
           disabled={!value}
           {...{
-            'aria-label': 'Decrement',
+            'aria-label': '减少',
             color: 'primary',
             onClick: decrementQuantity,
             size: 'small',

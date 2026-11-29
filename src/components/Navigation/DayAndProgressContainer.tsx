@@ -37,7 +37,7 @@ export function DayAndProgressContainer({
 
   return (
     <h2 className="day-and-progress-container">
-      <span>Day {integerString(dayCount)}, level:</span>
+      <span>第 {integerString(dayCount)} 天，等级：</span>
       <Tooltip
         {...{
           placement: 'top',

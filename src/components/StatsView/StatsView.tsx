@@ -66,17 +66,17 @@ export const StatsView = ({
     }}
   >
     <TableContainer {...{ component: ElevatedPaper }}>
-      <Table aria-label="Farmer Stats">
+      <Table aria-label="农夫统计">
         <TableBody>
           <TableRow>
             <TableCell {...{ component: 'th', scope: 'row' }}>
-              Farm Name
+              农场名称
             </TableCell>
-            <TableCell align="right">{farmName} Farm</TableCell>
+            <TableCell align="right">{farmName} 农场</TableCell>
           </TableRow>
           <TableRow>
             <TableCell {...{ component: 'th', scope: 'row' }}>
-              Farmer Level
+              农夫等级
             </TableCell>
             <TableCell align="right">{integerString(currentLevel)}</TableCell>
           </TableRow>
@@ -88,7 +88,7 @@ export const StatsView = ({
           >
             <TableRow>
               <TableCell {...{ component: 'th', scope: 'row' }}>
-                Farm Products Sold
+                农产品售出总数
               </TableCell>
               <TableCell align="right">
                 {integerString(totalFarmProductsSold)}
@@ -103,7 +103,7 @@ export const StatsView = ({
           >
             <TableRow>
               <TableCell {...{ component: 'th', scope: 'row' }}>
-                Experience Points Needed for Next Level
+                升到下一级所需经验
               </TableCell>
               <TableCell align="right">
                 {integerString(
@@ -114,7 +114,7 @@ export const StatsView = ({
           </Tooltip>
           <TableRow>
             <TableCell {...{ component: 'th', scope: 'row' }}>
-              Loans Taken Out
+              贷款次数
             </TableCell>
             <TableCell align="right">{integerString(loansTakenOut)}</TableCell>
           </TableRow>
@@ -126,7 +126,7 @@ export const StatsView = ({
           >
             <TableRow>
               <TableCell {...{ component: 'th', scope: 'row' }}>
-                Cows traded
+                牛只交易
               </TableCell>
               <TableCell align="right">{integerString(cowsTraded)}</TableCell>
             </TableRow>
@@ -134,25 +134,25 @@ export const StatsView = ({
         </TableBody>
       </Table>
     </TableContainer>
-    <h3>Financial Records</h3>
+    <h3>财务记录</h3>
     <TableContainer {...{ component: ElevatedPaper }}>
-      <Table aria-label="Profit and Loss Stats">
+      <Table aria-label="损益统计">
         <TableBody>
           <TableRow>
             <TableCell {...{ component: 'th', scope: 'row' }}>
-              Today's Revenue
+              今日收入
             </TableCell>
             <TableCell align="right">{moneyString(todaysRevenue)}</TableCell>
           </TableRow>
           <TableRow>
             <TableCell {...{ component: 'th', scope: 'row' }}>
-              Today's Losses
+              今日支出
             </TableCell>
             <TableCell align="right">{moneyString(todaysLosses)}</TableCell>
           </TableRow>
           <TableRow>
             <TableCell {...{ component: 'th', scope: 'row' }}>
-              Today's Profit
+              今日利润
             </TableCell>
             <TableCell
               {...{
@@ -167,7 +167,7 @@ export const StatsView = ({
           </TableRow>
           <TableRow>
             <TableCell {...{ component: 'th', scope: 'row' }}>
-              Record Single Day Profit
+              单日利润纪录
             </TableCell>
             <TableCell
               {...{
@@ -185,24 +185,19 @@ export const StatsView = ({
           </TableRow>
           <TableRow>
             <TableCell {...{ component: 'th', scope: 'row' }}>
-              Current Profitability Streak
+              当前连续盈利
             </TableCell>
-            <TableCell align="right">
-              {profitabilityStreak} {profitabilityStreak === 1 ? 'day' : 'days'}
-            </TableCell>
+            <TableCell align="right">{profitabilityStreak} 天</TableCell>
           </TableRow>
           <TableRow>
             <TableCell {...{ component: 'th', scope: 'row' }}>
-              Record Profitability Streak
+              连续盈利纪录
             </TableCell>
-            <TableCell align="right">
-              {recordProfitabilityStreak}{' '}
-              {recordProfitabilityStreak === 1 ? 'day' : 'days'}
-            </TableCell>
+            <TableCell align="right">{recordProfitabilityStreak} 天</TableCell>
           </TableRow>
           <TableRow>
             <TableCell {...{ component: 'th', scope: 'row' }}>
-              {DAILY_FINANCIAL_HISTORY_RECORD_LENGTH}-day Profit Average
+              {DAILY_FINANCIAL_HISTORY_RECORD_LENGTH} 日平均利润
             </TableCell>
             <TableCell align="right">
               {moneyString(
@@ -216,7 +211,7 @@ export const StatsView = ({
           </TableRow>
           <TableRow>
             <TableCell {...{ component: 'th', scope: 'row' }}>
-              Record {DAILY_FINANCIAL_HISTORY_RECORD_LENGTH}-day Profit Average
+              纪录 {DAILY_FINANCIAL_HISTORY_RECORD_LENGTH} 日平均利润
             </TableCell>
             <TableCell align="right">
               {moneyString(record7dayProfitAverage)}
@@ -224,7 +219,7 @@ export const StatsView = ({
           </TableRow>
           <TableRow>
             <TableCell {...{ component: 'th', scope: 'row' }}>
-              All-Time Total Revenue
+              累计总收入
             </TableCell>
             <TableCell align="right">{moneyString(revenue)}</TableCell>
           </TableRow>
@@ -233,9 +228,9 @@ export const StatsView = ({
     </TableContainer>
     {Object.keys(itemsSold).length > 0 && (
       <>
-        <h3>Items Sold</h3>
+        <h3>售出物品</h3>
         <TableContainer {...{ component: ElevatedPaper }}>
-          <Table aria-label="Profit and Loss Stats">
+          <Table aria-label="损益统计">
             <TableBody>
               {sortBy(
                 Object.entries(itemsSold),

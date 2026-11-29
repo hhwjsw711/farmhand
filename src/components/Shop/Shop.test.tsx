@@ -72,7 +72,7 @@ describe('<Shop />', () => {
       renderShop()
     })
 
-    test.each(['Seeds', 'Supplies', 'Upgrades'])(
+    test.each(['种子', '补给', '升级'])(
       'the %s tab exists',
       (tabLabel: string) => {
         expect(screen.getByText(tabLabel)).toBeInTheDocument()
@@ -80,7 +80,7 @@ describe('<Shop />', () => {
     )
 
     test('the Saplings tab does not exist', () => {
-      expect(screen.queryByText('Saplings')).not.toBeInTheDocument()
+      expect(screen.queryByText('树苗')).not.toBeInTheDocument()
     })
   })
 
@@ -89,7 +89,7 @@ describe('<Shop />', () => {
       renderShop({ shopInventory: [sampleSapling] }, { isForestUnlocked: true })
     })
 
-    test.each(['Seeds', 'Saplings', 'Supplies', 'Upgrades'])(
+    test.each(['种子', '树苗', '补给', '升级'])(
       'the %s tab exists',
       (tabLabel: string) => {
         expect(screen.getByText(tabLabel)).toBeInTheDocument()
@@ -103,7 +103,7 @@ describe('<Shop />', () => {
     })
 
     test('the Saplings tab does not exist', () => {
-      expect(screen.queryByText('Saplings')).not.toBeInTheDocument()
+      expect(screen.queryByText('树苗')).not.toBeInTheDocument()
     })
   })
 })

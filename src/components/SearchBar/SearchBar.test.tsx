@@ -17,7 +17,7 @@ describe('SearchBar Component', () => {
   it('renders with default placeholder if none provided', () => {
     render(<SearchBar onSearch={() => {}} />)
 
-    const inputElement = screen.getByPlaceholderText('Search...')
+    const inputElement = screen.getByPlaceholderText('搜索…')
 
     expect(inputElement).toBeInTheDocument()
   })

@@ -95,10 +95,8 @@ const Recipe = ({
           title: name,
           subheader: (
             <>
-              <p>Sell price: {dollarString(itemsMap[id].value)}</p>
-              <p>
-                In Inventory: {integerString(playerInventoryQuantities[id])}
-              </p>
+              <p>卖价：{dollarString(itemsMap[id].value)}</p>
+              <p>库存数量：{integerString(playerInventoryQuantities[id])}</p>
               <IngredientsList
                 {...{
                   playerInventoryQuantities,
@@ -124,7 +122,7 @@ const Recipe = ({
             variant: 'contained',
           }}
         >
-          Make
+          制作
         </Button>
         <QuantityInput
           {...{

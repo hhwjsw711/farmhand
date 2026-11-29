@@ -9,7 +9,7 @@ describe('navigation', () => {
     await farmhandStub()
     const [header] = Array.from(document.getElementsByTagName('header'))
 
-    for (const viewName of ['Shop', 'Field', 'Workshop', 'Home']) {
+    for (const viewName of ['商店', '田地', '工坊', '主页']) {
       await nextView()
       expect(within(header).getByText(viewName)).toBeInTheDocument()
     }
@@ -19,7 +19,7 @@ describe('navigation', () => {
     await farmhandStub()
     const [header] = Array.from(document.getElementsByTagName('header'))
 
-    for (const viewName of ['Workshop', 'Field', 'Shop', 'Home']) {
+    for (const viewName of ['工坊', '田地', '商店', '主页']) {
       await previousView()
       expect(within(header).getByText(viewName)).toBeInTheDocument()
     }
@@ -39,7 +39,7 @@ describe('navigation', () => {
 
     const [header] = Array.from(document.getElementsByTagName('header'))
 
-    for (const viewName of ['Shop', 'Field', 'Cows', 'Workshop', 'Home']) {
+    for (const viewName of ['商店', '田地', '牛棚', '工坊', '主页']) {
       await nextView()
       expect(within(header).getByText(viewName)).toBeInTheDocument()
     }
@@ -59,7 +59,7 @@ describe('navigation', () => {
 
     const [header] = Array.from(document.getElementsByTagName('header'))
 
-    for (const viewName of ['Workshop', 'Cows', 'Field', 'Shop', 'Home']) {
+    for (const viewName of ['工坊', '牛棚', '田地', '商店', '主页']) {
       await previousView()
       expect(within(header).getByText(viewName)).toBeInTheDocument()
     }

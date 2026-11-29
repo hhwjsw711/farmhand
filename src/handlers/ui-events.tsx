@@ -406,7 +406,7 @@ export default {
           hasBooted: true,
         })
 
-        this.showNotification('Data loaded!', 'success')
+        this.showNotification('数据已加载！', 'success')
       } catch (e) {
         console.error(e)
         this.showNotification((e as Error).message, 'error')
@@ -517,7 +517,7 @@ export default {
       randomNumberService.unseedRandomNumber()
       queryParams.delete('seed')
 
-      this.showNotification('Random seed reset', 'info')
+      this.showNotification('随机种子已重置', 'info')
     } else {
       randomNumberService.seedRandomNumber(trimmedSeed)
       queryParams.set('seed', trimmedSeed)
@@ -547,7 +547,7 @@ export default {
       () => {
         updateServiceWorker(true)
       },
-      'Reload'
+      '刷新'
     )
   },
 

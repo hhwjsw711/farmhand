@@ -76,19 +76,19 @@ export function Keg({ keg }: { keg: farmhand.keg }) {
           <>
             {canBeSold ? (
               <>
-                <p>Days since ready: {Math.abs(keg.daysUntilMature)}</p>
+                <p>成熟后已过天数：{Math.abs(keg.daysUntilMature)}</p>
                 <p>
-                  Current value:{' '}
+                  当前价值：{' '}
                   <AnimatedNumber
                     {...{ number: kegValue, formatter: moneyString }}
                   />
                 </p>
                 {cellarService.doesKegSpoil(keg) && (
-                  <p>Potential for spoilage: {spoilageRateDisplayValue}%</p>
+                  <p>变质风险：{spoilageRateDisplayValue}%</p>
                 )}
               </>
             ) : (
-              <p>Days until ready: {keg.daysUntilMature}</p>
+              <p>还需 {keg.daysUntilMature} 天成熟</p>
             )}
           </>
         }
@@ -103,7 +103,7 @@ export function Keg({ keg }: { keg: farmhand.keg }) {
             disabled: !canBeSold,
           }}
         >
-          Sell
+          卖出
         </Button>
         {!canBeSold ? (
           <Button
@@ -114,7 +114,7 @@ export function Keg({ keg }: { keg: farmhand.keg }) {
               variant: 'contained',
             }}
           >
-            Throw away
+            扔掉
           </Button>
         ) : null}
       </CardActions>

@@ -26,10 +26,10 @@ export function RecipeList({
   return (
     <>
       <h3>
-        Learned Recipes ({numLearnedRecipes} / {totalRecipes})
+        已学会配方（{numLearnedRecipes} / {totalRecipes}）
       </h3>
       {learnedRecipes.length > 0 && (
-        <SearchBar placeholder="Search recipes..." onSearch={setSearchQuery} />
+        <SearchBar placeholder="搜索配方…" onSearch={setSearchQuery} />
       )}
       {filteredRecipes.length > 0 && (
         <ul className="card-list">

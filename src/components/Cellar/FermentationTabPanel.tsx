@@ -25,8 +25,7 @@ export const FermentationTabPanel = ({
           <CardContent>
             <Markdown
               {...{
-                children:
-                  'Some items can be fermented and become much more valuable over time.',
+                children: '有些物品可以发酵，随时间流逝变得更加值钱。',
               }}
             />
           </CardContent>

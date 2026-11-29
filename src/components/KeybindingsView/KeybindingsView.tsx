@@ -13,24 +13,24 @@ const ElevatedPaper = (
 const KeybindingsView = () => (
   <div className="KeybindingsView">
     <TableContainer {...{ component: ElevatedPaper }}>
-      <Table aria-label="Keyboard Shortcuts">
+      <Table aria-label="键盘快捷键">
         <TableBody>
           {[
             {
-              label: 'Show Keyboard Shortcuts (this screen)',
+              label: '显示键盘快捷键（本页）',
               keybinding: 'Shift + ?',
             },
-            { label: 'Toggle menu', keybinding: 'M' },
-            { label: 'End the day', keybinding: 'Shift + C' },
-            { label: 'Go to screen by <1-9> order', keybinding: '<1-9>' },
-            { label: 'Go to next screen', keybinding: 'Right arrow key' },
-            { label: 'Go to previous screen', keybinding: 'Left arrow key' },
-            { label: 'Go to Farm Stats', keybinding: 'S' },
-            { label: 'Go to Achievements', keybinding: 'A' },
-            { label: "Go to Farmer's Log", keybinding: 'L' },
-            { label: 'Go to Price Events', keybinding: 'E' },
-            { label: 'Go to Bank Account', keybinding: 'B' },
-            { label: 'Go to Settings', keybinding: ',' },
+            { label: '开关侧边栏', keybinding: 'M' },
+            { label: '结束这一天', keybinding: 'Shift + C' },
+            { label: '按 <1-9> 序号切换页面', keybinding: '<1-9>' },
+            { label: '下一个页面', keybinding: '右方向键' },
+            { label: '上一个页面', keybinding: '左方向键' },
+            { label: '农场统计', keybinding: 'S' },
+            { label: '成就', keybinding: 'A' },
+            { label: '农夫日志', keybinding: 'L' },
+            { label: '价格事件', keybinding: 'E' },
+            { label: '银行账户', keybinding: 'B' },
+            { label: '设置', keybinding: ',' },
           ].map(({ label, keybinding }) => (
             <TableRow key={label}>
               <TableCell {...{ component: 'th', scope: 'row' }}>
@@ -42,13 +42,13 @@ const KeybindingsView = () => (
         </TableBody>
       </Table>
     </TableContainer>
-    <h3>Field-specific keyboard shortcuts</h3>
+    <h3>田地专用快捷键</h3>
     <TableContainer {...{ component: ElevatedPaper }}>
-      <Table aria-label="Keyboard Shortcuts">
+      <Table aria-label="键盘快捷键">
         <TableBody>
           {[
-            { label: 'Zoom in', keybinding: '=' },
-            { label: 'Zoom out', keybinding: '-' },
+            { label: '放大', keybinding: '=' },
+            { label: '缩小', keybinding: '-' },
           ].map(({ label, keybinding }) => (
             <TableRow key={label}>
               <TableCell {...{ component: 'th', scope: 'row' }}>

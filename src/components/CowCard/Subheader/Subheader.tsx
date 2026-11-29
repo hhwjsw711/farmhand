@@ -87,24 +87,19 @@ const Subheader = ({
   return (
     <div {...{ className: 'Subheader' }}>
       <Bloodline {...{ colorsInBloodline: cow.colorsInBloodline }} />
-      {(isCowPurchased || cowIdOfferedForTrade) && (
-        <p>
-          {cow.daysOld} {cow.daysOld === 1 ? 'day' : 'days'} old
-        </p>
-      )}
-      <p>Color: {COW_COLOR_NAMES[cow.color]}</p>
+      {(isCowPurchased || cowIdOfferedForTrade) && <p>{cow.daysOld} 天龄</p>}
+      <p>颜色：{COW_COLOR_NAMES[cow.color]}</p>
       <p>
         {/* cow.originalOwnerId is only an empty string when it is for sale. */}
-        {cow.originalOwnerId === '' ? 'Price' : 'Value'}:{' '}
-        {moneyString(cowValue)}
+        {cow.originalOwnerId === '' ? '售价' : '身价'}：{moneyString(cowValue)}
       </p>
-      <p>Weight: {getCowWeight(cow)} lbs.</p>
+      <p>体重：{getCowWeight(cow)} 磅</p>
       {(isCowPurchased || canCowBeTradedFor) && (
-        <p>Times traded: {integerString(cow.timesTraded)}</p>
+        <p>被交易次数：{integerString(cow.timesTraded)}</p>
       )}
       {showOriginalOwner && (
         <p>
-          Original owner: <strong>{getPlayerName(cow.originalOwnerId)}</strong>
+          原主人：<strong>{getPlayerName(cow.originalOwnerId)}</strong>
         </p>
       )}
       {isCowPurchased && (
@@ -129,9 +124,8 @@ const Subheader = ({
               placement: 'top',
               title: (
                 <Typography>
-                  Check this box to put {cow.name} into a {huggingMachine.name}{' '}
-                  and automatically hug them at the start of every day. Requires
-                  a Hugging Machine in your inventory.
+                  勾选后，{cow.name} 会进入{huggingMachine.name}，
+                  每天开始时自动被拥抱。需要背包里有一台拥抱机。
                 </Typography>
               ),
             }}
@@ -150,7 +144,7 @@ const Subheader = ({
                   />
                 ),
                 disabled: !cow.isUsingHuggingMachine && !huggingMachinesRemain,
-                label: 'Hug automatically',
+                label: '自动拥抱',
               }}
             />
           </Tooltip>
@@ -163,12 +157,10 @@ const Subheader = ({
               title: (
                 <Typography>
                   {isInBreedingPen
-                    ? `Uncheck this box to return ${cow.name} to the regular pen.`
-                    : `Check this box to move ${
-                        cow.name
-                      } to the breeding pen to mate with a ${
-                        cow.gender === genders.MALE ? 'female' : 'male'
-                      } cow.`}
+                    ? `取消勾选可将 ${cow.name} 送回普通牛栏。`
+                    : `勾选后，${cow.name} 会进入繁育栏，与一头${
+                        cow.gender === genders.MALE ? '母' : '公'
+                      }牛配对。`}
                 </Typography>
               ),
             }}
@@ -181,7 +173,7 @@ const Subheader = ({
                       color: 'primary',
                       checked: isInBreedingPen,
                       inputProps: {
-                        'aria-label': 'move cow to breeding pen',
+                        'aria-label': '将牛移入繁育栏',
                       },
                       onChange: e =>
                         handleCowBreedChange && handleCowBreedChange(e, cow),
@@ -189,7 +181,7 @@ const Subheader = ({
                   />
                 ),
                 disabled: isInBreedingPen ? false : !canBeMovedToBreedingPen,
-                label: 'Breed',
+                label: '繁育',
               }}
             />
           </Tooltip>

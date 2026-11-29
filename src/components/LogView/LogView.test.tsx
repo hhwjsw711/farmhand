@@ -10,7 +10,7 @@ const defaultProps = {
 
 test('renders', () => {
   render(<LogView {...defaultProps} />)
-  expect(screen.getByText('Today')).toBeInTheDocument()
+  expect(screen.getByText('今天')).toBeInTheDocument()
 })
 
 test("displays today's notifications", () => {
@@ -65,8 +65,8 @@ test('displays notification log for past days', () => {
     />
   )
 
-  expect(screen.getByText('Day 1')).toBeInTheDocument()
-  expect(screen.getByText('Day 2')).toBeInTheDocument()
+  expect(screen.getByText('第 1 天')).toBeInTheDocument()
+  expect(screen.getByText('第 2 天')).toBeInTheDocument()
   expect(screen.getByText('Day 1 error')).toBeInTheDocument()
   expect(screen.getByText('Day 1 info')).toBeInTheDocument()
   expect(screen.getByText('Day 2 success')).toBeInTheDocument()

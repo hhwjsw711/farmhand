@@ -70,7 +70,7 @@ describe('CowCard', () => {
             />
           )
 
-          const button = screen.getByText('Buy').closest('button')
+          const button = screen.getByText('购买').closest('button')
 
           expect(button).toHaveAttribute('disabled')
         })
@@ -94,7 +94,7 @@ describe('CowCard', () => {
             />
           )
 
-          const button = screen.getByText('Buy').closest('button')
+          const button = screen.getByText('购买').closest('button')
 
           expect(button).toHaveAttribute('disabled')
         })
@@ -118,7 +118,7 @@ describe('CowCard', () => {
             />
           )
 
-          const button = screen.getByText('Buy').closest('button')
+          const button = screen.getByText('购买').closest('button')
 
           expect(button).toHaveAttribute('disabled')
         })
@@ -128,7 +128,7 @@ describe('CowCard', () => {
         test('button is not disabled', () => {
           render(<CowCard {...{ ...baseProps, money: 150 }} />)
 
-          const button = screen.getByText('Buy').closest('button')
+          const button = screen.getByText('购买').closest('button')
 
           expect(button).not.toHaveAttribute('disabled')
         })
@@ -156,7 +156,7 @@ describe('CowCard', () => {
       )
 
       const button = screen
-        .getByText('Breed')
+        .getByText('繁育')
         .closest('label')
         ?.querySelector('[type=checkbox]')
 
@@ -194,7 +194,7 @@ describe('CowCard', () => {
       )
 
       const button = screen
-        .getByText('Breed')
+        .getByText('繁育')
         .closest('label')
         ?.querySelector('[type=checkbox]')
 
@@ -232,7 +232,7 @@ describe('CowCard', () => {
       )
 
       const button = screen
-        .getByText('Breed')
+        .getByText('繁育')
         .closest('label')
         ?.querySelector('[type=checkbox]')
 
@@ -270,7 +270,7 @@ describe('CowCard', () => {
       )
 
       const button = screen
-        .getByText('Breed')
+        .getByText('繁育')
         .closest('label')
         ?.querySelector('[type=checkbox]')
 
@@ -313,7 +313,7 @@ describe('CowCard', () => {
       )
 
       const button = screen
-        .getByText('Breed')
+        .getByText('繁育')
         .closest('label')
         ?.querySelector('[type=checkbox]')
 
@@ -334,7 +334,7 @@ describe('CowCard', () => {
           />
         )
 
-        const selectedText = screen.queryByText(/is currently selected/)
+        const selectedText = screen.queryByText(/当前被选中/)
 
         expect(selectedText).toBeNull()
       })
@@ -352,7 +352,7 @@ describe('CowCard', () => {
           />
         )
 
-        const selectedText = screen.queryByText(/is currently selected/)
+        const selectedText = screen.queryByText(/当前被选中/)
 
         expect(selectedText).not.toBeNull()
       })
@@ -390,7 +390,7 @@ describe('CowCard', () => {
 
       renderComponent()
 
-      const nameInput = screen.getByPlaceholderText('Name')
+      const nameInput = screen.getByPlaceholderText('名字')
 
       const customName = 'Custom'
 

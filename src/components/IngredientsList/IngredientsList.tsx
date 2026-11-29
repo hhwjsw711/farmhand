@@ -14,9 +14,9 @@ export default function IngredientsList({
   recipe: { ingredients: Record<string, number>; name: string }
 }) {
   return (
-    <ul {...{ className: 'card-list', title: `Ingredients for ${name}` }}>
+    <ul {...{ className: 'card-list', title: `${name}的原料` }}>
       <li>
-        <h4>Ingredients required:</h4>
+        <h4>所需原料：</h4>
       </li>
       {Object.keys(ingredients).map(itemId => (
         <li key={itemId} data-testid="ingredient">

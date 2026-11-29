@@ -89,7 +89,7 @@ describe('<FarmhandShuffleView />', () => {
 
       expect(screen.getByText('Farmhand Shuffle')).toBeInTheDocument()
       expect(
-        screen.getByRole('button', { name: 'Start Match' })
+        screen.getByRole('button', { name: '开始对局' })
       ).toBeInTheDocument()
       expect(screen.queryByTestId('match')).not.toBeInTheDocument()
     })
@@ -98,15 +98,13 @@ describe('<FarmhandShuffleView />', () => {
       renderWithContext()
 
       expect(
-        screen.getByText(
-          'Wager money on a match. Winning gets you double your money back!'
-        )
+        screen.getByText('对一局比赛下注，赢了翻倍返还！')
       ).toBeInTheDocument()
       expect(
-        screen.getByText(/Farmhand Shuffle is a card game for farmers!/)
+        screen.getByText(/Farmhand Shuffle 是一款农夫纸牌游戏！/)
       ).toBeInTheDocument()
       expect(
-        screen.getByText(/Whoever avoids bankruptcy the longest wins!/)
+        screen.getByText(/谁能撑到最后不破产，谁就是赢家！/)
       ).toBeInTheDocument()
     })
 
@@ -115,7 +113,7 @@ describe('<FarmhandShuffleView />', () => {
 
       renderWithContext()
 
-      await user.click(screen.getByRole('button', { name: 'Start Match' }))
+      await user.click(screen.getByRole('button', { name: '开始对局' }))
 
       expect(handlePlaceFarmhandShuffleWager).toHaveBeenCalledWith(0)
     })
@@ -123,7 +121,7 @@ describe('<FarmhandShuffleView />', () => {
     test('the Start Match button is disabled when the wager exceeds current money', async () => {
       renderWithContext({ money: 0 })
 
-      const startButton = screen.getByRole('button', { name: 'Start Match' })
+      const startButton = screen.getByRole('button', { name: '开始对局' })
 
       expect(startButton).not.toBeDisabled()
     })
@@ -133,7 +131,7 @@ describe('<FarmhandShuffleView />', () => {
 
       renderWithContext()
 
-      await user.click(screen.getByRole('button', { name: 'Start Match' }))
+      await user.click(screen.getByRole('button', { name: '开始对局' }))
 
       expect(screen.getByTestId('match')).toBeInTheDocument()
     })
@@ -227,7 +225,7 @@ describe('<FarmhandShuffleView />', () => {
 
       render(<>{content}</>)
 
-      expect(screen.getByText('You won $100.00!')).toBeInTheDocument()
+      expect(screen.getByText('你赢得了 $100.00！')).toBeInTheDocument()
     })
 
     test('renders a $0 wager result as "no wager placed" instead of "+$0"', () => {
@@ -249,7 +247,7 @@ describe('<FarmhandShuffleView />', () => {
 
       render(<>{content}</>)
 
-      expect(screen.getByText('No wager was placed.')).toBeInTheDocument()
+      expect(screen.getByText('未下注。')).toBeInTheDocument()
     })
 
     test('returns to the wager form when isMatchInProgress is cleared externally (e.g. a forfeit) without onMatchEnd firing', () => {
@@ -303,7 +301,7 @@ describe('<FarmhandShuffleView />', () => {
 
       expect(screen.queryByTestId('match')).not.toBeInTheDocument()
       expect(
-        screen.getByRole('button', { name: 'Start Match' })
+        screen.getByRole('button', { name: '开始对局' })
       ).toBeInTheDocument()
     })
 

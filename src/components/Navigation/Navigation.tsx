@@ -72,11 +72,11 @@ const FarmNameDisplay = ({
           onBlur: ({ target: { value } }) => {
             handleFarmNameUpdate(value)
           },
-          placeholder: 'Farm Name',
+          placeholder: '农场名',
           value: displayedFarmName,
         }}
       />{' '}
-      Farm
+      农场
     </h2>
   )
 }
@@ -137,7 +137,7 @@ const OnlineControls = ({
                 name="play-online"
               />
             }
-            label="Play online"
+            label="联机游戏"
           />
         </FormGroup>
         <TextField
@@ -146,7 +146,7 @@ const OnlineControls = ({
             inputProps: {
               maxLength: MAX_ROOM_NAME_LENGTH,
             },
-            label: 'Room name',
+            label: '房间名',
             onChange: ({ target: { value } }) => {
               setDisplayedRoom(value)
             },
@@ -169,7 +169,7 @@ const OnlineControls = ({
               variant: 'contained',
             }}
           >
-            Connected players: {integerString(activePlayers)}
+            已连接玩家：{integerString(activePlayers)}
           </Button>
           {isChatAvailable ? (
             <Button
@@ -177,11 +177,11 @@ const OnlineControls = ({
               color="primary"
               onClick={handleChatButtonClick}
             >
-              Open chat
+              打开聊天
             </Button>
           ) : (
             <Typography className="chat-placeholder">
-              Chat is available for online rooms other than "{DEFAULT_ROOM}"
+              除默认房间“{DEFAULT_ROOM}”之外的联机房间可使用聊天
             </Typography>
           )}
         </>
@@ -206,25 +206,25 @@ const {
 // The labels here must be kept in sync with mappings in initInputHandlers in
 // Farmhand.js.
 const dialogTriggerTextMap = {
-  [FARMERS_LOG]: "Open Farmer's Log (l)",
-  [PRICE_EVENTS]: 'See Price Events (e)',
-  [STATS]: 'View your stats (s)',
-  [ACHIEVEMENTS]: 'View Achievements (a)',
-  [ACCOUNTING]: 'View Bank Account (b)',
-  [SETTINGS]: 'View Settings (comma)',
+  [FARMERS_LOG]: '打开农夫日志 (l)',
+  [PRICE_EVENTS]: '查看价格事件 (e)',
+  [STATS]: '查看统计 (s)',
+  [ACHIEVEMENTS]: '查看成就 (a)',
+  [ACCOUNTING]: '查看银行账户 (b)',
+  [SETTINGS]: '查看设置 (逗号键)',
 }
 
 const dialogTitleMap: Partial<Record<dialogView, string>> = {
-  [FARMERS_LOG]: "Farmer's Log",
-  [PRICE_EVENTS]: 'Price Events',
-  [STATS]: 'Farm Stats',
-  [ACHIEVEMENTS]: 'Achievements',
-  [ACCOUNTING]: 'Bank Account',
-  [SETTINGS]: 'Settings',
-  [ONLINE_PEERS]: 'Active Players',
+  [FARMERS_LOG]: '农夫日志',
+  [PRICE_EVENTS]: '价格事件',
+  [STATS]: '农场统计',
+  [ACHIEVEMENTS]: '成就',
+  [ACCOUNTING]: '银行账户',
+  [SETTINGS]: '设置',
+  [ONLINE_PEERS]: '在线玩家',
 
   // Has no UI trigger
-  [KEYBINDINGS]: 'Keyboard Shortcuts',
+  [KEYBINDINGS]: '键盘快捷键',
 }
 
 const dialogContentMap: Partial<Record<dialogView, React.ReactNode>> = {
@@ -454,7 +454,7 @@ export const Navigation = ({
         </DialogContent>
         <DialogActions>
           <Button onClick={handleCloseDialogView} color="primary" autoFocus>
-            Close
+            关闭
           </Button>
         </DialogActions>
       </Dialog>

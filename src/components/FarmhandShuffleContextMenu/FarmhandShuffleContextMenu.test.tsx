@@ -29,9 +29,9 @@ describe('FarmhandShuffleContextMenu', () => {
       />
     )
 
-    expect(screen.getByText('Wins: 3')).toBeInTheDocument()
-    expect(screen.getByText('Losses: 1')).toBeInTheDocument()
-    expect(screen.getByText('Current win streak: 2')).toBeInTheDocument()
+    expect(screen.getByText('胜：3')).toBeInTheDocument()
+    expect(screen.getByText('负：1')).toBeInTheDocument()
+    expect(screen.getByText('当前连胜：2')).toBeInTheDocument()
   })
 
   test('does not show wager info or a forfeit button when no match is in progress', () => {
@@ -45,9 +45,9 @@ describe('FarmhandShuffleContextMenu', () => {
       />
     )
 
-    expect(screen.queryByText(/Wager:/)).not.toBeInTheDocument()
+    expect(screen.queryByText(/下注：/)).not.toBeInTheDocument()
     expect(
-      screen.queryByRole('button', { name: /Forfeit Match/i })
+      screen.queryByRole('button', { name: /弃赛/i })
     ).not.toBeInTheDocument()
   })
 
@@ -66,12 +66,8 @@ describe('FarmhandShuffleContextMenu', () => {
       />
     )
 
-    expect(
-      screen.getByText('Wager: $50.00 · Prize: $100.00')
-    ).toBeInTheDocument()
-    expect(
-      screen.getByRole('button', { name: /Forfeit Match/i })
-    ).toBeInTheDocument()
+    expect(screen.getByText('下注：$50.00 · 奖金：$100.00')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /弃赛/i })).toBeInTheDocument()
   })
 
   test('forfeiting settles the match with the bot as the winner, counting it as a loss', () => {
@@ -91,14 +87,12 @@ describe('FarmhandShuffleContextMenu', () => {
       />
     )
 
-    fireEvent.click(screen.getByRole('button', { name: /Forfeit Match/i }))
+    fireEvent.click(screen.getByRole('button', { name: /弃赛/i }))
 
-    expect(screen.getByText('Forfeit match?')).toBeInTheDocument()
-    expect(
-      screen.getByText(/You'll lose your \$50.00 wager/)
-    ).toBeInTheDocument()
+    expect(screen.getByText('放弃这一局？')).toBeInTheDocument()
+    expect(screen.getByText(/你将失去 \$50\.00 的注金/)).toBeInTheDocument()
 
-    fireEvent.click(screen.getByRole('button', { name: /Do it/i }))
+    fireEvent.click(screen.getByRole('button', { name: /弃赛/i }))
 
     expect(handleSettleFarmhandShuffleMatch).toHaveBeenCalledWith(
       FARMHAND_SHUFFLE_BOT_PLAYER_ID,
@@ -123,8 +117,8 @@ describe('FarmhandShuffleContextMenu', () => {
       />
     )
 
-    fireEvent.click(screen.getByRole('button', { name: /Forfeit Match/i }))
-    fireEvent.click(screen.getByRole('button', { name: /Cancel/i }))
+    fireEvent.click(screen.getByRole('button', { name: /弃赛/i }))
+    fireEvent.click(screen.getByRole('button', { name: /取消/i }))
 
     expect(handleSettleFarmhandShuffleMatch).not.toHaveBeenCalled()
   })

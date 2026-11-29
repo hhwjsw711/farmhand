@@ -139,7 +139,7 @@ export const CowPenContextMenu = ({
         },
       }}
     >
-      <h3>For sale</h3>
+      <h3>待售</h3>
       <CowCard
         {...{
           cow: cowForSale,
@@ -150,24 +150,21 @@ export const CowPenContextMenu = ({
       <Tabs
         value={currentTab}
         onChange={(_e, newTab) => setCurrentTab(newTab)}
-        aria-label="Cow tabs"
+        aria-label="牛棚页签"
         sx={{ mt: '1rem' }}
       >
-        <Tab {...{ label: 'Cows', ...a11yProps(0) }} />
-        <Tab {...{ label: 'Breeding Pen', ...a11yProps(1) }} />
-        <Tab {...{ label: 'Supplies', ...a11yProps(2) }} />
+        <Tab {...{ label: '牛群', ...a11yProps(0) }} />
+        <Tab {...{ label: '繁育栏', ...a11yProps(1) }} />
+        <Tab {...{ label: '补给', ...a11yProps(2) }} />
       </Tabs>
       <TabPanel value={currentTab} index={0}>
         <h3>
-          Capacity: {cowInventory.length} /{' '}
+          容量：{cowInventory.length} /{' '}
           {PURCHASEABLE_COW_PENS.get(purchasedCowPen)?.cows}
         </h3>
 
         {cowInventory.length > 0 && (
-          <SearchBar
-            placeholder="Search cows by name..."
-            onSearch={setSearchQuery}
-          />
+          <SearchBar placeholder="按名字搜索牛…" onSearch={setSearchQuery} />
         )}
 
         {filteredCowInventory.length > 0 && (
@@ -176,7 +173,7 @@ export const CowPenContextMenu = ({
               <div {...{ className: 'sort-wrapper' }}>
                 <Fab
                   {...{
-                    'aria-label': 'Toggle sorting order',
+                    'aria-label': '切换排序方向',
                     onClick: () => setIsAscending(!isAscending),
                     color: 'primary',
                   }}
@@ -193,14 +190,12 @@ export const CowPenContextMenu = ({
                       setSortType(String(value)),
                   }}
                 >
-                  <MenuItem {...{ value: VALUE }}>Sort by Value</MenuItem>
-                  <MenuItem {...{ value: AGE }}>Sort by Age</MenuItem>
-                  <MenuItem {...{ value: HAPPINESS }}>
-                    Sort by Happiness
-                  </MenuItem>
-                  <MenuItem {...{ value: WEIGHT }}>Sort by Weight</MenuItem>
-                  <MenuItem {...{ value: GENDER }}>Sort by Gender</MenuItem>
-                  <MenuItem {...{ value: COLOR }}>Sort by Color</MenuItem>
+                  <MenuItem {...{ value: VALUE }}>按价值排序</MenuItem>
+                  <MenuItem {...{ value: AGE }}>按年龄排序</MenuItem>
+                  <MenuItem {...{ value: HAPPINESS }}>按心情排序</MenuItem>
+                  <MenuItem {...{ value: WEIGHT }}>按体重排序</MenuItem>
+                  <MenuItem {...{ value: GENDER }}>按性别排序</MenuItem>
+                  <MenuItem {...{ value: COLOR }}>按颜色排序</MenuItem>
                 </Select>
               </div>
             )}
@@ -263,10 +258,10 @@ export const CowPenContextMenu = ({
 
           return (
             <>
-              <h3>Capacity: {numberOfCowsBreeding(cowBreedingPen)} / 2</h3>
+              <h3>容量：{numberOfCowsBreeding(cowBreedingPen)} / 2</h3>
               {cowInventory.length > 0 && (
                 <SearchBar
-                  placeholder="Search cows by name..."
+                  placeholder="按名字搜索牛…"
                   onSearch={setSearchQuery}
                 />
               )}
@@ -303,10 +298,7 @@ export const CowPenContextMenu = ({
       </TabPanel>
       <TabPanel value={currentTab} index={2}>
         {cowShopInventory.length > 0 && (
-          <SearchBar
-            placeholder="Search supplies..."
-            onSearch={setSearchQuery}
-          />
+          <SearchBar placeholder="搜索补给…" onSearch={setSearchQuery} />
         )}
         <ul className="card-list">
           {filteredShopInventory.map(item => (

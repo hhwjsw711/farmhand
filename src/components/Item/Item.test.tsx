@@ -62,7 +62,9 @@ describe('Item', () => {
         })
 
         test('enables purchase buttons', () => {
-          expect(screen.getByRole('button', { name: 'Buy' })).not.toBeDisabled()
+          expect(
+            screen.getByRole('button', { name: '购买' })
+          ).not.toBeDisabled()
         })
       })
 
@@ -72,7 +74,7 @@ describe('Item', () => {
         })
 
         test('disables purchase buttons', () => {
-          expect(screen.getByRole('button', { name: 'Buy' })).toBeDisabled()
+          expect(screen.getByRole('button', { name: '购买' })).toBeDisabled()
         })
       })
 
@@ -94,7 +96,7 @@ describe('Item', () => {
         )
 
         const quantity = screen.getByRole('textbox')
-        const increment = screen.getByRole('button', { name: 'Increment' })
+        const increment = screen.getByRole('button', { name: '增加' })
 
         for (let clickCount = 0; clickCount < 9; clickCount += 1) {
           await userEvent.click(increment)
@@ -109,16 +111,16 @@ describe('Item', () => {
         })
 
         test('displays item price', () => {
-          const buyPrice = screen.getByText('Price:')
+          const buyPrice = screen.getByText('价格：')
 
           expect(within(buyPrice).getByText('$10.42')).toBeInTheDocument()
         })
 
         test('displays total price', async () => {
-          const increment = screen.getByRole('button', { name: 'Increment' })
+          const increment = screen.getByRole('button', { name: '增加' })
 
           await userEvent.click(increment)
-          const total = screen.getByText('Total:')
+          const total = screen.getByText('合计：')
 
           await waitFor(() =>
             expect(within(total).getByText('$20.84')).toBeInTheDocument()
@@ -145,23 +147,23 @@ describe('Item', () => {
       })
 
       test('renders sell buttons', () => {
-        expect(screen.getByRole('button', { name: 'Sell' })).toBeInTheDocument()
+        expect(screen.getByRole('button', { name: '出售' })).toBeInTheDocument()
       })
 
       describe('prices', () => {
         test('displays item price', () => {
-          const sellPrice = screen.getByText('Sell price:')
+          const sellPrice = screen.getByText('卖价：')
 
           expect(within(sellPrice).getByText('$10.42')).toBeInTheDocument()
         })
 
         test('displays total price', async () => {
-          const increment = screen.getByRole('button', { name: 'Increment' })
+          const increment = screen.getByRole('button', { name: '增加' })
 
           await userEvent.click(increment)
           await userEvent.click(increment)
           await userEvent.click(increment)
-          const total = screen.getByText('Total:')
+          const total = screen.getByText('合计：')
 
           await waitFor(() =>
             expect(within(total).getByText('$41.68')).toBeInTheDocument()
@@ -185,7 +187,7 @@ describe('Item', () => {
             />
           )
 
-          expect(screen.getByText('In Season')).toHaveClass('success-text')
+          expect(screen.getByText('当季')).toHaveClass('success-text')
         })
 
         test('shows Out of Season, styled with danger-text, during a low demand season', () => {
@@ -203,7 +205,7 @@ describe('Item', () => {
             />
           )
 
-          expect(screen.getByText('Out of Season')).toHaveClass('danger-text')
+          expect(screen.getByText('过季')).toHaveClass('danger-text')
         })
 
         test('shows no indicator outside of configured demand seasons', () => {
@@ -263,7 +265,7 @@ describe('Item', () => {
             />
           )
 
-          const sellPrice = within(container).getByText('Sell price:')
+          const sellPrice = within(container).getByText('卖价：')
 
           expect(within(sellPrice).getByText('$12.00')).toBeInTheDocument()
         })
@@ -284,7 +286,7 @@ describe('Item', () => {
             />
           )
 
-          const sellPrice = within(container).getByText('Sell price:')
+          const sellPrice = within(container).getByText('卖价：')
 
           expect(within(sellPrice).getByText('$8.00')).toBeInTheDocument()
         })
@@ -305,7 +307,7 @@ describe('Item', () => {
             />
           )
 
-          const sellPrice = within(container).getByText('Sell price:')
+          const sellPrice = within(container).getByText('卖价：')
 
           expect(within(sellPrice).getByText('$10.00')).toBeInTheDocument()
         })

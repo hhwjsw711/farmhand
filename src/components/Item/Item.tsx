@@ -46,7 +46,7 @@ const ValueIndicator = ({ poorValue }: ValueIndicatorProps) => (
   <Tooltip
     {...{
       placement: 'top',
-      title: `${poorValue ? 'Poor' : 'Good'} opportunity`,
+      title: `${poorValue ? '不划算' : '划算'}的时机`,
     }}
   >
     {poorValue ? (
@@ -259,13 +259,13 @@ export const Item = ({
                       title:
                         previousDayAdjustedValue === null
                           ? ''
-                          : `Yesterday's price: ${moneyString(
+                          : `昨日价格：${moneyString(
                               previousDayAdjustedValue
                             )}`,
                     }}
                   >
                     <span>
-                      Price:{' '}
+                      价格：
                       <AnimatedNumber
                         {...{ number: adjustedValue, formatter: moneyString }}
                       />
@@ -281,7 +281,7 @@ export const Item = ({
               )}
               {isPurchaseView && (
                 <p>
-                  Total:{' '}
+                  合计：
                   {purchaseQuantity ? (
                     <AnimatedNumber
                       {...{
@@ -300,13 +300,13 @@ export const Item = ({
                       title:
                         previousDayAdjustedValue === null
                           ? ''
-                          : `Yesterday's sell price: ${moneyString(
+                          : `昨日卖价：${moneyString(
                               previousDayAdjustedValue
                             )}`,
                     }}
                   >
                     <span>
-                      Sell price:{' '}
+                      卖价：
                       <AnimatedNumber
                         {...{ number: sellPrice, formatter: moneyString }}
                       />
@@ -322,7 +322,7 @@ export const Item = ({
               )}
               {isSellView && (
                 <p>
-                  Total:{' '}
+                  合计：
                   {sellQuantity ? (
                     <AnimatedNumber
                       {...{
@@ -351,15 +351,13 @@ export const Item = ({
                         'danger-text': seasonalDemandStatus === 'LOW',
                       })}
                     >
-                      {seasonalDemandStatus === 'HIGH'
-                        ? 'In Season'
-                        : 'Out of Season'}
+                      {seasonalDemandStatus === 'HIGH' ? '当季' : '过季'}
                     </p>
                   ) : null
                 })()}
               {showQuantity && (
                 <p>
-                  <strong>In inventory:</strong>{' '}
+                  <strong>持有：</strong>{' '}
                   <AnimatedNumber
                     {...{
                       number: playerInventoryQuantities[id],
@@ -370,7 +368,7 @@ export const Item = ({
               )}
               {isPurchaseView && (item as farmhand.seedItem).growsInto && (
                 <p>
-                  Days to mature:{' '}
+                  成熟天数：{' '}
                   {getCropLifecycleDuration({
                     cropTimeline:
                       getFinalCropItemFromSeedItem(item!)?.cropTimeline ??
@@ -388,8 +386,7 @@ export const Item = ({
           {description && <Typography>{description}</Typography>}
           {isReplantable && (
             <Typography {...{ color: 'textSecondary' }}>
-              Once planted in the field, this item can be returned to your
-              inventory with the hoe and then replanted elsewhere.
+              种进田地后，可以用锄头把它收回背包，再到别处重新种下。
             </Typography>
           )}
         </CardContent>
@@ -405,7 +402,7 @@ export const Item = ({
               variant: isSelected ? 'contained' : 'outlined',
             }}
           >
-            Select
+            选择
           </Button>
         )}
         {isPurchaseView && (
@@ -420,7 +417,7 @@ export const Item = ({
                 variant: 'contained',
               }}
             >
-              Buy
+              购买
             </Button>
             <QuantityInput
               {...{
@@ -444,7 +441,7 @@ export const Item = ({
                 variant: 'contained',
               }}
             >
-              Sell
+              出售
             </Button>
             <QuantityInput
               {...{

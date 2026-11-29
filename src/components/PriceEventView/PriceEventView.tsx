@@ -13,7 +13,7 @@ const PriceEventView = ({
   priceSurges: Partial<Record<string, farmhand.priceEvent>>
 }) => (
   <div className="PriceEventView">
-    <h3>Price Surges</h3>
+    <h3>价格暴涨</h3>
     <ul className="card-list">
       {Object.keys(priceSurges).map(itemId => (
         <li key={itemId}>
@@ -28,7 +28,7 @@ const PriceEventView = ({
       ))}
     </ul>
     <Divider />
-    <h3>Price Crashes</h3>
+    <h3>价格暴跌</h3>
     <ul className="card-list">
       {Object.keys(priceCrashes).map(itemId => (
         <li key={itemId}>

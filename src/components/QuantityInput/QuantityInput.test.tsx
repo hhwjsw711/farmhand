@@ -65,7 +65,7 @@ test('calls setQuantity with incremented value when increment button is clicked'
     <QuantityInput {...defaultProps} setQuantity={setQuantity} value={3} />
   )
 
-  const incrementButton = screen.getByLabelText('Increment')
+  const incrementButton = screen.getByLabelText('增加')
 
   await user.click(incrementButton)
 
@@ -80,7 +80,7 @@ test('calls setQuantity with decremented value when decrement button is clicked'
     <QuantityInput {...defaultProps} setQuantity={setQuantity} value={3} />
   )
 
-  const decrementButton = screen.getByLabelText('Decrement')
+  const decrementButton = screen.getByLabelText('减少')
 
   await user.click(decrementButton)
 
@@ -100,7 +100,7 @@ test('wraps to maxQuantity when decrementing from 1', async () => {
     />
   )
 
-  const decrementButton = screen.getByLabelText('Decrement')
+  const decrementButton = screen.getByLabelText('减少')
 
   await user.click(decrementButton)
 
@@ -120,7 +120,7 @@ test('wraps to 1 when incrementing beyond maxQuantity', async () => {
     />
   )
 
-  const incrementButton = screen.getByLabelText('Increment')
+  const incrementButton = screen.getByLabelText('增加')
 
   await user.click(incrementButton)
 
@@ -130,8 +130,8 @@ test('wraps to 1 when incrementing beyond maxQuantity', async () => {
 test('disables buttons when value is 0', () => {
   render(<QuantityInput {...defaultProps} value={0} />)
 
-  const incrementButton = screen.getByLabelText('Increment')
-  const decrementButton = screen.getByLabelText('Decrement')
+  const incrementButton = screen.getByLabelText('增加')
+  const decrementButton = screen.getByLabelText('减少')
 
   expect(incrementButton).toBeDisabled()
   expect(decrementButton).toBeDisabled()
@@ -140,8 +140,8 @@ test('disables buttons when value is 0', () => {
 test('enables buttons when value is greater than 0', () => {
   render(<QuantityInput {...defaultProps} value={1} />)
 
-  const incrementButton = screen.getByLabelText('Increment')
-  const decrementButton = screen.getByLabelText('Decrement')
+  const incrementButton = screen.getByLabelText('增加')
+  const decrementButton = screen.getByLabelText('减少')
 
   expect(incrementButton).not.toBeDisabled()
   expect(decrementButton).not.toBeDisabled()

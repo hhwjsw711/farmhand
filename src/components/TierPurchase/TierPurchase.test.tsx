@@ -26,7 +26,7 @@ describe('<TierPurchase />', () => {
     }
   })
 
-  const buyButton = () => screen.getByRole('button', { name: 'Buy' })
+  const buyButton = () => screen.getByRole('button', { name: '购买' })
 
   // MUI doesn't give this button a name but clicking it is required to get the listbox to render
   const openSelect = () => userEvent.click(screen.getByRole('combobox'))

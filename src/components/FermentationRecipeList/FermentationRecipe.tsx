@@ -90,23 +90,23 @@ export const FermentationRecipe = ({ item }: { item: farmhand.item }) => {
         }
         subheader={
           <>
-            <p>Days to ferment: {item.daysToFerment}</p>
+            <p>发酵天数：{item.daysToFerment}</p>
             <p>
-              Units of {itemsMap[item.id].name} in inventory:{' '}
+              库存{itemsMap[item.id].name}数量：{' '}
               {integerString(inventoryQuantityMap[item.id] ?? 0)}
             </p>
             <p>
-              Units of {itemsMap['salt'].name} required:{' '}
-              {getSaltRequirementsForFermentationRecipe(item)} (available:{' '}
+              所需{itemsMap['salt'].name}：{' '}
+              {getSaltRequirementsForFermentationRecipe(item)}（现有：{' '}
               <AnimatedNumber
                 {...{
                   number: inventoryQuantityMap[itemsMap['salt'].id] ?? 0,
                   formatter: integerString,
                 }}
               />
-              )
+              ）
             </p>
-            <p>In cellar: {integerString(recipeInstancesInCellar ?? 0)}</p>
+            <p>窖藏中：{integerString(recipeInstancesInCellar ?? 0)}</p>
           </>
         }
       ></CardHeader>
@@ -120,7 +120,7 @@ export const FermentationRecipe = ({ item }: { item: farmhand.item }) => {
             variant: 'contained',
           }}
         >
-          Make
+          发酵
         </Button>
         <QuantityInput
           {...{

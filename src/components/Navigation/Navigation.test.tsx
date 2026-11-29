@@ -69,10 +69,10 @@ describe('Navigation', () => {
 
     await user.click(selectElement)
 
-    expect(screen.getAllByText('1: Home')[0]).toBeInTheDocument()
-    expect(screen.getAllByText('2: Field')[0]).toBeInTheDocument()
-    expect(screen.getAllByText('3: Shop')[0]).toBeInTheDocument()
-    expect(screen.getAllByText('4: Workshop')[0]).toBeInTheDocument()
+    expect(screen.getAllByText('1: 主页')[0]).toBeInTheDocument()
+    expect(screen.getAllByText('2: 田地')[0]).toBeInTheDocument()
+    expect(screen.getAllByText('3: 商店')[0]).toBeInTheDocument()
+    expect(screen.getAllByText('4: 工坊')[0]).toBeInTheDocument()
   })
 
   test('calls handleViewChange when menu item is clicked', async () => {
@@ -86,7 +86,7 @@ describe('Navigation', () => {
 
     await user.click(selectElement)
 
-    const shopMenuItem = screen.getByRole('option', { name: '3: Shop' })
+    const shopMenuItem = screen.getByRole('option', { name: '3: 商店' })
 
     await user.click(shopMenuItem)
 
@@ -133,7 +133,7 @@ describe('Navigation', () => {
 
       await user.click(selectElement)
 
-      expect(screen.getByText('4: Cows')).toBeInTheDocument()
+      expect(screen.getByText('4: 牛棚')).toBeInTheDocument()
     })
 
     test('allows navigation to cow pen when available', async () => {
@@ -152,7 +152,7 @@ describe('Navigation', () => {
 
       await user.click(selectElement)
 
-      const cowPenMenuItem = screen.getByRole('option', { name: '4: Cows' })
+      const cowPenMenuItem = screen.getByRole('option', { name: '4: 牛棚' })
 
       await user.click(cowPenMenuItem)
 
@@ -193,7 +193,7 @@ describe('Navigation', () => {
 
       await user.click(selectElement)
 
-      expect(screen.getByText('4: Forest')).toBeInTheDocument()
+      expect(screen.getByText('4: 森林')).toBeInTheDocument()
     })
   })
 
@@ -225,7 +225,7 @@ describe('Navigation', () => {
 
       await user.click(selectElement)
 
-      expect(screen.getByText('4: Cellar')).toBeInTheDocument()
+      expect(screen.getByText('4: 地窖')).toBeInTheDocument()
     })
   })
 
@@ -240,7 +240,7 @@ describe('Navigation', () => {
   test('displays day count', () => {
     renderWithContext({}, { dayCount: 42 })
 
-    expect(screen.getByText(/Day.*42/)).toBeInTheDocument()
+    expect(screen.getByText(/第.*42/)).toBeInTheDocument()
   })
 
   test('handles view change for all available views', async () => {
@@ -260,19 +260,19 @@ describe('Navigation', () => {
     await user.click(selectElement)
 
     // Test each view - just verify handleViewChange is called for each option
-    await user.click(screen.getByRole('option', { name: '1: Home' }))
+    await user.click(screen.getByRole('option', { name: '1: 主页' }))
 
     // Reopen dropdown for next selection
     await user.click(selectElement)
-    await user.click(screen.getByRole('option', { name: '2: Field' }))
+    await user.click(screen.getByRole('option', { name: '2: 田地' }))
 
     // Reopen dropdown for next selection
     await user.click(selectElement)
-    await user.click(screen.getByRole('option', { name: '3: Shop' }))
+    await user.click(screen.getByRole('option', { name: '3: 商店' }))
 
     // Reopen dropdown for next selection
     await user.click(selectElement)
-    await user.click(screen.getByRole('option', { name: '4: Workshop' }))
+    await user.click(screen.getByRole('option', { name: '4: 工坊' }))
 
     // Verify handleViewChange was called for the selections that worked
     expect(handleViewChange).toHaveBeenCalledTimes(3)
@@ -319,7 +319,7 @@ describe('Navigation', () => {
       activePlayers: 5,
     })
 
-    expect(screen.getByText(/Play online/)).toBeInTheDocument()
+    expect(screen.getByText(/联机游戏/)).toBeInTheDocument()
   })
 
   test('handles dialog view opening', async () => {

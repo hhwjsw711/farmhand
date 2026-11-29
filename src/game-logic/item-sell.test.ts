@@ -20,14 +20,14 @@ describe('item selling', () => {
 
     const menu = screen.getByRole('complementary')
     const carrotSeedMenuItem = (
-      await within(menu).findByText('Carrot Seed')
+      await within(menu).findByText('胡萝卜种子')
     ).closest('.Item')
     const sellButton = within(carrotSeedMenuItem as HTMLElement).getByText(
-      'Sell'
+      '出售'
     )
 
     await userEvent.click(sellButton)
 
-    expect(within(menu).queryByText('Carrot Seed')).not.toBeInTheDocument()
+    expect(within(menu).queryByText('胡萝卜种子')).not.toBeInTheDocument()
   })
 })

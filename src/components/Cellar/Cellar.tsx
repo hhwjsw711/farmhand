@@ -10,7 +10,7 @@ import { FermentationTabPanel } from './FermentationTabPanel.js'
 import { a11yProps } from './TabPanel/index.js'
 import { WinemakingTabPanel } from './WinemakingTabPanel.js'
 
-const CELLAR_TAB_LABELS = ['Cellar Inventory', 'Fermentation', 'Winemaking']
+const CELLAR_TAB_LABELS = ['酒窖库存', '发酵', '酿酒']
 
 export const Cellar = () => {
   const [currentTab, setCurrentTab] = useTabQueryParam(CELLAR_TAB_LABELS)
@@ -20,7 +20,7 @@ export const Cellar = () => {
       <Tabs
         value={currentTab}
         onChange={(_e, newTab) => setCurrentTab(newTab)}
-        aria-label="Cellar tabs"
+        aria-label="酒窖页签"
       >
         {CELLAR_TAB_LABELS.map((label, index) => (
           <Tab key={label} {...{ label, ...a11yProps(index) }} />

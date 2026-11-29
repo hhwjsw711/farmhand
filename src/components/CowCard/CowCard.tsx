@@ -205,13 +205,11 @@ export const CowCard = ({
         }}
       >
         {isSelected && (
-          <span className="visually_hidden">
-            {displayName} is currently selected
-          </span>
+          <span className="visually_hidden">{displayName} 当前被选中</span>
         )}
         <CardHeader
           {...{
-            avatar: <img {...{ src: cowImage }} alt="Cow" />,
+            avatar: <img {...{ src: cowImage }} alt="牛" />,
             title: (
               <>
                 {isCowPurchased ? (
@@ -226,7 +224,7 @@ export const CowCard = ({
                           cow
                         )
                       },
-                      placeholder: 'Name',
+                      placeholder: '名字',
                       value: displayName,
                     }}
                   />
@@ -269,14 +267,14 @@ export const CowCard = ({
                 variant: 'contained',
               }}
             >
-              Buy
+              购买
             </Button>
           )}
           {canCowBeTradedFor && (
             <Tooltip
               {...{
                 placement: 'top',
-                title: 'The game will be saved when the trade is completed.',
+                title: '交易完成时会自动保存游戏。',
               }}
             >
               <Button
@@ -287,7 +285,7 @@ export const CowCard = ({
                   variant: 'contained',
                 }}
               >
-                Trade
+                交易
               </Button>
             </Tooltip>
           )}
@@ -301,7 +299,7 @@ export const CowCard = ({
                   variant: 'contained',
                 }}
               >
-                Hug
+                拥抱
               </Button>
               {cowCanBeTradedAway &&
                 (cowIdOfferedForTrade === cow.id ? (
@@ -321,7 +319,7 @@ export const CowCard = ({
                         variant: 'contained',
                       }}
                     >
-                      Withdraw
+                      撤回
                     </Button>
                   </Tooltip>
                 ) : (
@@ -345,7 +343,7 @@ export const CowCard = ({
                         variant: 'contained',
                       }}
                     >
-                      Offer
+                      挂牌
                     </Button>
                   </Tooltip>
                 ))}
@@ -357,7 +355,7 @@ export const CowCard = ({
                   variant: 'contained',
                 }}
               >
-                Sell
+                卖出
               </Button>
             </>
           )}

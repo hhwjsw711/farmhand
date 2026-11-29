@@ -24,7 +24,7 @@ export const LogView = ({
       '& .MuiAlert-root p:last-child': { marginBottom: 0 },
     }}
   >
-    <h3>Today</h3>
+    <h3>今天</h3>
     <ul>
       {todaysNotifications.map(notification => (
         <li key={notification.message}>
@@ -40,7 +40,7 @@ export const LogView = ({
           dayIndex: number
         ) => (
           <li key={`${dayIndex}_${notifications.info.join()}`}>
-            <h3>Day {day}</h3>
+            <h3>第 {day} 天</h3>
             {['success', 'info', 'warning', 'error'].map(
               (severityLevel, severityIndex) =>
                 notifications[

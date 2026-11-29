@@ -29,9 +29,9 @@ const OnlinePeer = ({
             title: getPlayerName(playerId),
             subheader: (
               <div>
-                <p>Day: {integerString(dayCount)}</p>
-                <p>Level: {integerString(levelAchieved(experience))}</p>
-                <p>Money: {moneyString(money)}</p>
+                <p>天数：{integerString(dayCount)}</p>
+                <p>等级：{integerString(levelAchieved(experience))}</p>
+                <p>资金：{moneyString(money)}</p>
               </div>
             ),
           }}

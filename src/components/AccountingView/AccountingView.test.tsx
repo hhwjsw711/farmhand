@@ -36,14 +36,14 @@ describe('<AccountView />', () => {
   })
 
   const getPayLoanButton = () =>
-    screen.getByRole('button', { name: 'Pay into loan' })
+    screen.getByRole('button', { name: '偿还贷款' })
 
   const getTakeOutLoanButton = () =>
-    screen.getByRole('button', { name: /Take out a \$(\d)+ loan/ })
+    screen.getByRole('button', { name: /借入 \$(\d)+ 贷款/ })
 
   describe('render', () => {
     test('displays the heading', () => {
-      expect(screen.getByText('Loan Balance')).toBeInTheDocument()
+      expect(screen.getByText('贷款余额')).toBeInTheDocument()
     })
 
     test('it displays the loan input', () => {

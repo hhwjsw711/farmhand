@@ -83,7 +83,7 @@ const AccountingView = ({
         <CardHeader
           {...{
             avatar: <AccountBalanceIcon />,
-            title: 'Loan Balance',
+            title: '贷款余额',
             subheader: <p>{moneyString(loanBalance)}</p>,
           }}
         />
@@ -128,15 +128,14 @@ const AccountingView = ({
                 },
               }}
             >
-              Pay into loan
+              偿还贷款
             </Button>
             <p>
-              You may take out a Hardship Assistance Loan if your funds fall
-              below {dollarString(STANDARD_LOAN_AMOUNT)}. So long as you have an
-              outstanding loan balance, all farm product sales are garnished by{' '}
-              {LOAN_GARNISHMENT_RATE * 100}% until the loan is repaid. The loan
-              interest rate is {LOAN_INTEREST_RATE * 100}% per day, compounded
-              daily.
+              若资金低于 {dollarString(STANDARD_LOAN_AMOUNT)}
+              ，可申请困难援助贷款。只要贷款未还清，所有农产品销售都会被抽走{' '}
+              {LOAN_GARNISHMENT_RATE * 100}%
+              用于还款，直到还清为止。贷款日利率为 {LOAN_INTEREST_RATE * 100}
+              %，逐日计息。
             </p>
           </Div>
           <Button
@@ -155,7 +154,7 @@ const AccountingView = ({
               variant: 'contained',
             }}
           >
-            Take out a {dollarString(STANDARD_LOAN_AMOUNT)} loan
+            借入 {dollarString(STANDARD_LOAN_AMOUNT)} 贷款
           </Button>
         </CardContent>
       </Card>

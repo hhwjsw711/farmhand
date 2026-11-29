@@ -5,5 +5,5 @@ import AchievementsView from './AchievementsView.js'
 
 test('renders', () => {
   render(<AchievementsView {...{}} />)
-  expect(screen.getByText('Not Completed')).toBeInTheDocument()
+  expect(screen.getByText('未完成')).toBeInTheDocument()
 })

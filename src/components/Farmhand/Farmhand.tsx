@@ -250,7 +250,7 @@ const Farmhand = ({
                 />
                 <div className="fab-buttons buttons">
                   <Fab
-                    aria-label="Previous view"
+                    aria-label="上一个视图"
                     color="primary"
                     onClick={focusPreviousView}
                   >
@@ -261,13 +261,13 @@ const Farmhand = ({
                       'is-open': state.isMenuOpen,
                     })}
                     color="primary"
-                    aria-label="Open drawer"
+                    aria-label="打开侧边栏"
                     onClick={() => handlers.handleMenuToggle()}
                   >
                     <MenuIcon />
                   </Fab>
                   <Fab
-                    aria-label="Next view"
+                    aria-label="下一个视图"
                     color="primary"
                     onClick={focusNextView}
                   >
@@ -280,15 +280,13 @@ const Farmhand = ({
                   placement="left"
                   title={
                     <>
-                      <p>
-                        End the day to save your progress and advance the game.
-                      </p>
+                      <p>结束这一天：保存进度并推进游戏。</p>
                       <p>(shift + c)</p>
                     </>
                   }
                 >
                   <Fab
-                    aria-label="End the day to save your progress and advance the game."
+                    aria-label="结束这一天：保存进度并推进游戏。"
                     className="end-day"
                     color="error"
                     onClick={handlers.handleClickEndDayButton}

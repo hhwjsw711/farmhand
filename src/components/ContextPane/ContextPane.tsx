@@ -66,7 +66,7 @@ export const ContextPane = ({
         <FarmhandShuffleContextMenu />
       ) : (
         <>
-          <h2 className="inventory-title">Inventory</h2>
+          <h2 className="inventory-title">背包</h2>
 
           {inventoryLimit > INFINITE_STORAGE_LIMIT && (
             <H3
@@ -80,7 +80,7 @@ export const ContextPane = ({
                 textAlign: 'center',
               }}
             >
-              Capacity: {integerString(inventorySpaceConsumed(inventory))} /{' '}
+              容量：{integerString(inventorySpaceConsumed(inventory))} /{' '}
               {integerString(inventoryLimit)}
             </H3>
           )}

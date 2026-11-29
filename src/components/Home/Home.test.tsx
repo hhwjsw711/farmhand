@@ -27,12 +27,11 @@ describe('<Home />', () => {
   })
 
   test('rendered welcome message', () => {
-    expect(screen.getByText('Welcome!')).toBeInTheDocument()
+    expect(screen.getByText('欢迎！')).toBeInTheDocument()
   })
 
   describe('go to shop', () => {
-    const shopButton = () =>
-      screen.getByRole('button', { name: 'Go to the shop' })
+    const shopButton = () => screen.getByRole('button', { name: '前往商店' })
 
     test('contains an action to go to the shop', () => {
       expect(shopButton()).toBeInTheDocument()

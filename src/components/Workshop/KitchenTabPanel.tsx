@@ -36,7 +36,7 @@ export function KitchenTabPanel({
             <CardContent>
               <Markdown
                 {...{
-                  children: `Kitchen recipes are learned by selling crops and animal products. Sell as much as you can of a wide variety of items!`,
+                  children: `厨房配方通过卖出作物和畜产品来解锁。尽量多地卖出各种各样的物品吧！`,
                 }}
               />
             </CardContent>

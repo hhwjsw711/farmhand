@@ -84,7 +84,7 @@ describe('Subheader', () => {
         <Subheader {...baseProps} cow={getCowStub({ originalOwnerId: '' })} />
       )
 
-      const price = screen.getByText(`Price: ${moneyString(COW_VALUE)}`)
+      const price = screen.getByText(`售价：${moneyString(COW_VALUE)}`)
 
       expect(price).toBeInTheDocument()
     })
@@ -97,14 +97,14 @@ describe('Subheader', () => {
         />
       )
 
-      const value = screen.getByText(`Value: ${moneyString(COW_VALUE)}`)
+      const value = screen.getByText(`身价：${moneyString(COW_VALUE)}`)
 
       expect(value).toBeInTheDocument()
     })
   })
 
   describe('cow age display', () => {
-    const ageRegex = /days? old/
+    const ageRegex = /天龄/
 
     test('displays when purchased', () => {
       render(<Subheader {...baseProps} isCowPurchased={true} />)

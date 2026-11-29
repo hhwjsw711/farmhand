@@ -36,7 +36,7 @@ export function WoodChipperTabPanel({
             <CardContent>
               <Markdown
                 {...{
-                  children: `Wood Chipper recipes are learned by selling wood chopped from trees.`,
+                  children: `碎木机配方通过卖出伐木所得的木材来解锁。`,
                 }}
               />
             </CardContent>

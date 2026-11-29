@@ -82,34 +82,34 @@ const Home = ({
       <>
         <SnowBackground />
         <h1 className="holiday-greeting">
-          Happy holidays!{' '}
-          <span role="img" aria-label="Snowman">
+          节日快乐！{' '}
+          <span role="img" aria-label="雪人">
             ⛄️
           </span>
         </h1>
       </>
     ) : (
-      <h1>Welcome!</h1>
+      <h1>欢迎！</h1>
     )}
     <Accordion>
       <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-        <h2>Click to read a note from the developer</h2>
+        <h2>点击阅读开发者的留言</h2>
       </AccordionSummary>
       <AccordionDetails>
         <Markdown
           {...{
             children: `
-Hi, you're playing **Farmhand**! This is an open source game project created by [Jeremy Kahn](https://github.com/jeremyckahn). The project has evolved over time and is now developed with the support of [a community of contributors](https://github.com/jeremyckahn/farmhand/blob/develop/CONTRIBUTORS.md).
+你好，你正在玩的是 **Farmhand**！这是一个由 [Jeremy Kahn](https://github.com/jeremyckahn) 创建的开源游戏项目。项目逐步演化，如今由[一群社区贡献者](https://github.com/jeremyckahn/farmhand/blob/develop/CONTRIBUTORS.md)共同开发。
 
 [![Source code](https://badgen.net/badge/icon/github?icon=github&label)](https://github.com/jeremyckahn/farmhand) [![Discord](https://img.shields.io/discord/714539345050075176?label=farmhand+discord)](https://discord.gg/6cHEZ9H) [![r/FarmhandGame](https://img.shields.io/reddit/subreddit-subscribers/FarmhandGame?style=social)](https://www.reddit.com/r/FarmhandGame/) [![@FarmhandGame](https://img.shields.io/badge/@farmhandgame-E4405F?style=flat-square&logo=Instagram&logoColor=white)](https://www.instagram.com/farmhandgame/)
 
-Farmhand is a resource management game that puts a farm in your hand. It is designed to be both desktop and mobile-friendly and fun for 30 seconds or 30 minutes at a time. Can you build a thriving farming business? Give it a try and find out!
+Farmhand 是一款把农场装进口袋的资源管理游戏，桌面与移动端都适用，每次玩 30 秒或 30 分钟都各有乐趣。你能把农场生意做得红红火火吗？试试就知道！
 
-This project has been in development since 2018. **Farmhand will always remain completely free to play**. The game is continually being developed and new features are released as soon as they are ready. All are welcomed to participate in the game's development, so [join the Discord channel](https://discord.gg/6cHEZ9H) and say hi if you'd like to get involved!
+本项目自 2018 年持续开发至今。**Farmhand 将永远完全免费游玩**。游戏在持续开发中，新功能一就绪就会发布。欢迎所有人参与开发——想加入的话，[加入 Discord 频道](https://discord.gg/6cHEZ9H)打个招呼吧！
 
-Farmhand is developed in a fully transparent way. As much of its development and operation is as publicly accessible as possible, including [API deployment logs](https://farmhand.vercel.app/_logs), [build job logs](https://github.com/jeremyckahn/farmhand/actions), and [deployed static assets](https://github.com/jeremyckahn/farmhand/tree/gh-pages). Your privacy is important, so none of your personal information is collected or transmitted aside from basic Google Analytics data tracking. You're welcome to audit the code, logs, and network requests to verify it for yourself. Farmhand's code is licensed under [GNU GPL v2](https://www.gnu.org/licenses/old-licenses/gpl-2.0.en.html), and all game art is licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode).
+Farmhand 的开发完全透明：尽可能多的开发与运营信息都公开可查，包括 [API 部署日志](https://farmhand.vercel.app/_logs)、[构建任务日志](https://github.com/jeremyckahn/farmhand/actions) 和 [已部署的静态资源](https://github.com/jeremyckahn/farmhand/tree/gh-pages)。你的隐私很重要——除基础的 Google Analytics 统计外，不收集或传输任何个人信息。欢迎审计代码、日志与网络请求自行验证。Farmhand 代码采用 [GNU GPL v2](https://www.gnu.org/licenses/old-licenses/gpl-2.0.en.html) 授权，游戏美术素材采用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode) 授权。
 
-Happy farming! 🐮
+种田愉快！🐮
     `,
           }}
         />
@@ -121,11 +121,11 @@ Happy farming! 🐮
         <Markdown
           {...{
             children: `
-### How to play
+### 玩法简介
 
-The goal of Farmhand is to make money by buying, growing, harvesting, and then selling crops. Keep an eye on prices though, because they go up and down every day! The best farmers buy seeds for a low price and sell them for a high price.
+Farmhand 的目标是赚钱：买入、种植、收割，再卖出作物。但要盯着价格，它们每天都在涨涨跌跌！最好的农夫低价买种、高价卖粮。
 
-If you can master the art of the harvest, there's no limit to how profitable you can become! Every farmer starts with a $${STANDARD_LOAN_AMOUNT} loan from the bank. If you run out of money, you can always take out another loan. Be careful though, because the bank takes a portion of your sales until the debt is repaid. You can access your bank account in the menu.
+只要掌握了收割的艺术，你的利润没有上限！每位农夫开局都会从银行获得 $${STANDARD_LOAN_AMOUNT} 的贷款。钱花光了随时可以再借，但要小心：还清贷款前，银行会从你的销售收入中抽成。你可以在菜单里查看银行账户。
     `,
           }}
         />
@@ -134,9 +134,9 @@ If you can master the art of the harvest, there's no limit to how profitable you
             <Markdown
               {...{
                 children: `
-### Getting started
+### 新手上路
 
-It looks like you're new here. Thanks for stopping by! Here are some goals to help you get familiar with the game.
+看来你是新来的，感谢光临！这里有几个小目标，帮你熟悉游戏。
     `,
               }}
             />
@@ -156,7 +156,7 @@ It looks like you're new here. Thanks for stopping by! Here are some goals to he
             variant: 'contained',
           }}
         >
-          Go to the shop
+          前往商店
         </Button>
       </CardContent>
     </Card>
@@ -166,13 +166,13 @@ It looks like you're new here. Thanks for stopping by! Here are some goals to he
         <Markdown
           {...{
             children: `
-### ![Animated Scarecrow](${items['scarecrow-animated']}) Looking for more farming fun? ![Animated Scarecrow](${items['scarecrow-animated']})
+### ![Animated Scarecrow](${items['scarecrow-animated']}) 还想种更多田？ ![Animated Scarecrow](${items['scarecrow-animated']})
 
-The Farmhand team has another game for you to play: **Farmhand Go!** You can [try it for free online](https://rainbowcow-studio.itch.io/farmhand-go) and support the developers by [purchasing it on Steam](https://store.steampowered.com/app/2080880/Farmhand_Go/).
+Farmhand 团队还有另一款游戏等你来玩：**Farmhand Go!**。你可以[在线免费试玩](https://rainbowcow-studio.itch.io/farmhand-go)，也可以[在 Steam 上购买](https://store.steampowered.com/app/2080880/Farmhand_Go/)支持开发者。
 
-**Farmhand Go!** is a complementary game to the one you're playing right now. It's a more active take on the Farmhand concept, with days passing in real time and crows that you need to click or tap to defend against. If you like growing, harvesting, and selling crops in Farmhand, you're going to love **Farmhand Go!**
+**Farmhand Go!** 是当前这款游戏的姊妹篇：更主动的玩法节奏，天数实时流转，还需要你点击驱赶乌鸦。如果你喜欢在 Farmhand 里种田、收割、卖粮，你也会爱上 **Farmhand Go!**
 
-The Farmhand game you're playing now is still under active development, so don't be concerned about it being abandonded by the team. We just love exploring new ideas and making fun games!
+你正在玩的 Farmhand 仍在积极开发中，不用担心被团队抛弃——我们只是喜欢探索新点子、做好玩的游戏！
     `,
           }}
         />
@@ -184,9 +184,9 @@ The Farmhand game you're playing now is still under active development, so don't
         <Markdown
           {...{
             children: `
-### Official merchandise
+### 官方周边
 
-You can support Farmhand's ongoing development by purchasing [official merchandise](https://www.zazzle.com/store/farmhandgame/products)! This also spreads awareness of the game and makes every day a little brighter.
+你可以通过购买[官方周边](https://www.zazzle.com/store/farmhandgame/products)来支持 Farmhand 的持续开发！这也能让更多人认识这个游戏，让每天都更亮一点。
     `,
           }}
         />
@@ -198,21 +198,21 @@ You can support Farmhand's ongoing development by purchasing [official merchandi
         <Markdown
           {...{
             children: `
-### Online multiplayer
+### 在线多人模式
 
-You can play Farmhand online with others! Online play is totally free and anonymous.
+你可以和其他人一起在线玩 Farmhand！在线游玩完全免费且匿名。
 
-To play online, flip the "Play online" toggle in the menu. You'll be connected to the **global** room by default, but you can select another room to play in if you'd like. If you select a room that doesn't exist, it will automatically be created for you. You can then tell others to meet you in that room.
+要联机，打开菜单里的「联机游戏」开关。默认连接到 **global** 房间，也可以选择任意其他房间；房间若不存在会自动创建，然后就可以约朋友来这个房间碰头。
 
-Online play works just like offline play, except that the fluctuating market values are shared among everyone playing in the room with you. Additionally, market values are affected by your choices when you end a farm day:
+在线模式与离线玩法基本一致，不同之处是波动的市场价格由同房间所有人共享。此外，你的选择会在结束农场日时影响市场：
 
-* Buying seeds or harvesting crops raises their respective values
+* 买种子或收割作物会抬高对应物品的价格
 
-* Selling items (seeds or harvested crops) or harvesting seeds lowers their respective values
+* 卖出物品（种子或收成）会压低对应物品的价格
 
-You'll see a notification explaining how you affected the market when you end the farm day. Because room market values are shared, **your buy/sell/harvest decisions affect others** when they join the room or end their farm day. Time your actions right to take advantage of market trends and gain the competitive edge over other online farmers!
+结束农场日时你会看到自己如何影响市场的通知。因为房间价格共享，**你的买卖与收割决策也会影响他人**。把握时机顺势而为，就能在和其他在线农夫的较量中抢占先机！
 
-As an added bonus for playing online, **you'll get free money** a few times every minute while connected to a room. The more people that are connected, the more you'll get. Invite your friends to the room and to increase the bonus for everyone!
+联机还有一个额外福利：连接房间时，**每隔一会儿就会获得免费资金**，房间人数越多拿得越多。叫上朋友进房间，给大家一起加成！
     `,
           }}
         />
@@ -226,11 +226,11 @@ As an added bonus for playing online, **you'll get free money** a few times ever
             <Markdown
               {...{
                 children: `
-### Installation
+### 安装到设备
 
-Farmhand can be installed to your device right from this web page! Once installed, the game can be played with or without an internet connection.
+Farmhand 可以直接从网页安装到你的设备上！安装后有无网络都能玩。
 
-If you're playing on a mobile device, all you need to do is [add it to your home screen](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Installing#add_to_home_screen). If you're playing it on desktop Chrome or Microsoft Edge, [you can install it as an app there as well](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Installing#installing_pwas).
+在移动设备上，只需[添加到主屏幕](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Installing#add_to_home_screen)即可。在桌面 Chrome 或 Microsoft Edge 上，也可以[把它安装为应用](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Installing#installing_pwas)。
     `,
               }}
             />
@@ -244,27 +244,27 @@ If you're playing on a mobile device, all you need to do is [add it to your home
         <Markdown
           {...{
             children: `
-### A few other tips
+### 其他小贴士
 
-* Press the bed button in the top-right of the screen to end the farm day and advance the game. This also saves your progress.
+* 按屏幕右上角的床铺按钮结束农场日并推进游戏，同时也会保存进度。
 
-* Crops need to be watered daily to grow.
+* 作物每天浇水才会生长。
 
-* Keep the field free of weeds with the scythe or the hoe.
+* 用镰刀或锄头清除田里的杂草。
 
-* Crafting items out of harvested crops in the Workshop is an excellent way to make money!
+* 在工坊把收成加工成品是赚钱的好办法！
 
-* Purchasing a cow pen will allow you to buy, sell, milk, and breed cows. Can you breed the mythical Rainbow Cow?
+* 买了牛棚就能买卖、挤奶和繁育牛。你能繁育出传说中的彩虹牛吗？
 
-* Put up a scarecrow to protect your field!
+* 立个稻草人保护你的田地！
 
-* Watch your inventory space as you obtain items. You can purchase additional Storage Units in the shop.
+* 留意背包容量，空间不够可以在商店买储物单元。
 
-* You'll be able to unlock new crops and items as you level up. Sell crops, milk, and crafted items to gain experience!
+* 升级会解锁新作物和新物品。卖出作物、牛奶和加工品就能涨经验！
 
-* Bank loans accrue interest daily, so pay off your balance as soon as you can.
+* 银行贷款每天计息，尽快还清。
 
-* Press "Shift + ?" to see all of the keyboard shortcuts available to you.
+* 按 “Shift + ?” 查看全部键盘快捷键。
 
     `,
           }}

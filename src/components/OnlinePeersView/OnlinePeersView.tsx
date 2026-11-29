@@ -44,10 +44,8 @@ const OnlinePeersView = ({
 
   return (
     <div {...{ className: 'OnlinePeersView' }}>
-      {activePlayers - 1 > populatedPeers.length && (
-        <p>Getting player information...</p>
-      )}
-      <h3>Your player name</h3>
+      {activePlayers - 1 > populatedPeers.length && <p>正在获取玩家信息…</p>}
+      <h3>你的玩家名</h3>
       <Card>
         <CardContent>
           <strong>{getPlayerName(playerId)}</strong>
@@ -56,7 +54,7 @@ const OnlinePeersView = ({
       {cowOfferedForTrade && (
         <>
           <Divider />
-          <h3>You are offering to trade away</h3>
+          <h3>你正挂牌交换的牛</h3>
           <CowCard
             {...{
               cow: cowOfferedForTrade,

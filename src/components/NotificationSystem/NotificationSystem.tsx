@@ -22,7 +22,7 @@ export const NotificationAlert = React.forwardRef<
   HTMLDivElement,
   { notification: farmhand.notification }
 >(function NotificationAlert(
-  { notification: { actionLabel = 'OK', message, onClick, severity } },
+  { notification: { actionLabel = '知道了', message, onClick, severity } },
   ref
 ) {
   return (

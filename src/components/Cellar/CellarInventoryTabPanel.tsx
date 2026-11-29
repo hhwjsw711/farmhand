@@ -58,11 +58,11 @@ export const CellarInventoryTabPanel = ({
   return (
     <TabPanel value={currentTab} index={index}>
       <h3>
-        Capacity: {integerString(cellarInventory.length)} /{' '}
+        容量：{integerString(cellarInventory.length)} /{' '}
         {integerString(purchasedCellarData.space)}
       </h3>
       {cellarInventory.length > 0 && (
-        <SearchBar placeholder="Search kegs..." onSearch={setSearchQuery} />
+        <SearchBar placeholder="搜索酒桶…" onSearch={setSearchQuery} />
       )}
       <ul className="card-list">
         {filteredKegs.map((keg: farmhand.keg) => (
@@ -78,15 +78,15 @@ export const CellarInventoryTabPanel = ({
             <CardContent>
               <Markdown
                 {...{
-                  children: `This is your inventory of Cellar kegs.
+                  children: `这里是你的酒窖酒桶库存。
 
-Keg contents take time to reach maturity before they can be sold. After they reach maturity, keg contents become higher in quality over time and their value grows.
+酒桶内容物需要时间成熟才能出售。成熟之后，品质会随时间提高，价值也会增长。
 
-Kegs that contain fermented crops compound in value at a rate of ${KEG_INTEREST_RATE}% a day but have an increasing chance of spoiling.
+发酵作物酒桶以每日 ${KEG_INTEREST_RATE}% 的速度增值，但变质概率会越来越高。
 
-Kegs that contain wine compound in value at a rate of ${WINE_INTEREST_RATE}% for up to ${integerString(
+葡萄酒桶以每日 ${WINE_INTEREST_RATE}% 的速度增值，最长持续 ${integerString(
                     WINE_GROWTH_TIMELINE_CAP
-                  )} days and never spoil.`,
+                  )} 天，且永不变质。`,
                 }}
               />
             </CardContent>

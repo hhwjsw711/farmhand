@@ -40,9 +40,9 @@ describe('CowPenContextMenu', () => {
   test('renders', () => {
     render(<CowPenContextMenu {...{ ...baseProps }} />)
 
-    expect(screen.getByText('For sale')).toBeTruthy()
-    expect(screen.getByText('Cows')).toBeTruthy()
-    expect(screen.getByText('Breeding Pen')).toBeTruthy()
-    expect(screen.getByText('Supplies')).toBeTruthy()
+    expect(screen.getByText('待售')).toBeTruthy()
+    expect(screen.getByText('牛群')).toBeTruthy()
+    expect(screen.getByText('繁育栏')).toBeTruthy()
+    expect(screen.getByText('补给')).toBeTruthy()
   })
 })

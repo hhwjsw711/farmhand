@@ -70,10 +70,10 @@ const SearchBar = ({
       <TextField
         variant="outlined"
         fullWidth
-        placeholder={placeholder || 'Search...'}
+        placeholder={placeholder || '搜索…'}
         onChange={handleInputChange}
         inputProps={{
-          'aria-label': 'search',
+          'aria-label': '搜索',
         }}
       />
     </Div>

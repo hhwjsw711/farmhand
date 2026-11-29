@@ -101,12 +101,12 @@ describe('<Workshop />', () => {
     })
 
     test('is available', () => {
-      expect(screen.getByText('Kitchen')).toBeInTheDocument()
+      expect(screen.getByText('厨房')).toBeInTheDocument()
     })
 
     test('renders learned recipes', () => {
       expect(
-        screen.getByText(`Learned Recipes (${numLearnedRecipes}`, {
+        screen.getByText(`已学会配方（${numLearnedRecipes}`, {
           exact: false,
         })
       ).toBeInTheDocument()
@@ -122,7 +122,7 @@ describe('<Workshop />', () => {
       test('is not rendered', () => {
         renderWorkshop(gameState)
 
-        expect(screen.queryByText('Forge')).not.toBeInTheDocument()
+        expect(screen.queryByText('熔炉')).not.toBeInTheDocument()
       })
     })
 
@@ -138,14 +138,12 @@ describe('<Workshop />', () => {
 
         renderWorkshop(gameState)
 
-        await userEvent.click(screen.getByText('Forge'))
+        await userEvent.click(screen.getByText('熔炉'))
       })
 
       test('is rendered', () => {
         expect(
-          screen.getByText(
-            'Forge recipes are learned by selling resources mined from the field.'
-          )
+          screen.getByText('熔炉配方通过卖出田里挖出的资源来解锁。')
         ).toBeInTheDocument()
       })
 
@@ -163,11 +161,11 @@ describe('<Workshop />', () => {
 
         renderWorkshop(gameState)
 
-        await userEvent.click(screen.getByText('Forge'))
+        await userEvent.click(screen.getByText('熔炉'))
       })
 
       test('renders upgrades heading', () => {
-        expect(screen.getByText('Tool Upgrades')).toBeInTheDocument()
+        expect(screen.getByText('工具升级')).toBeInTheDocument()
       })
 
       it('renders an UpgradePurchase card for each upgrade available', () => {
@@ -181,7 +179,7 @@ describe('<Workshop />', () => {
       test('is not rendered', () => {
         renderWorkshop(gameState)
 
-        expect(screen.queryByText('Recycling')).not.toBeInTheDocument()
+        expect(screen.queryByText('回收')).not.toBeInTheDocument()
       })
     })
 
@@ -194,14 +192,12 @@ describe('<Workshop />', () => {
 
         renderWorkshop(gameState)
 
-        await userEvent.click(screen.getByText('Recycling'))
+        await userEvent.click(screen.getByText('回收'))
       })
 
       test('is rendered', () => {
         expect(
-          screen.getByText(
-            'Recyling recipes are learned by selling items foraged from the field.'
-          )
+          screen.getByText('回收配方通过卖出田里采集的物品来解锁。')
         ).toBeInTheDocument()
       })
 

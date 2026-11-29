@@ -46,7 +46,7 @@ const baseItemProps = {
 describe('ContextPane', () => {
   test('renders with default inventory view', () => {
     render(<ContextPane {...defaultProps} />)
-    expect(screen.getByText('Inventory')).toBeInTheDocument()
+    expect(screen.getByText('背包')).toBeInTheDocument()
     expect(screen.getByTestId('mocked-inventory')).toBeInTheDocument()
   })
 
@@ -64,7 +64,7 @@ describe('ContextPane', () => {
       />
     )
 
-    expect(screen.getByText('Inventory')).toBeInTheDocument()
+    expect(screen.getByText('背包')).toBeInTheDocument()
     expect(screen.getByTestId('inventory-item-carrot')).toBeInTheDocument()
     expect(screen.getByTestId('inventory-item-corn')).toBeInTheDocument()
     expect(screen.getByText('Carrot')).toBeInTheDocument()
@@ -85,7 +85,7 @@ describe('ContextPane', () => {
       />
     )
 
-    const capacity = screen.getByText('Capacity: 8 / 10')
+    const capacity = screen.getByText('容量：8 / 10')
 
     expect(capacity).toBeInTheDocument()
     expect(capacity).not.toHaveClass('is-inventory-full')
@@ -105,9 +105,7 @@ describe('ContextPane', () => {
       />
     )
 
-    expect(screen.getByText('Capacity: 10 / 10')).toHaveClass(
-      'is-inventory-full'
-    )
+    expect(screen.getByText('容量：10 / 10')).toHaveClass('is-inventory-full')
   })
 
   test('does not display inventory capacity for unlimited storage', () => {
@@ -141,7 +139,7 @@ describe('ContextPane', () => {
         />
       )
 
-      expect(screen.getByText('Inventory')).toBeInTheDocument()
+      expect(screen.getByText('背包')).toBeInTheDocument()
       expect(screen.getByTestId('inventory-item-apple')).toBeInTheDocument()
       expect(screen.getByText('Apple')).toBeInTheDocument()
     })
@@ -160,7 +158,7 @@ describe('ContextPane', () => {
         />
       )
 
-      expect(screen.getByText('Inventory')).toBeInTheDocument()
+      expect(screen.getByText('背包')).toBeInTheDocument()
       expect(screen.getByTestId('inventory-item-seed')).toBeInTheDocument()
       expect(screen.getByText('Seed')).toBeInTheDocument()
     })

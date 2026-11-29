@@ -96,7 +96,7 @@ test('displays sell price information', () => {
 
   render(<Recipe {...defaultProps} recipe={recipe} />)
 
-  expect(screen.getByText(/Sell price:/)).toBeInTheDocument()
+  expect(screen.getByText(/卖价：/)).toBeInTheDocument()
 })
 
 test('displays current inventory quantity', () => {
@@ -111,13 +111,13 @@ test('displays current inventory quantity', () => {
     />
   )
 
-  expect(screen.getByText(/In Inventory: 5/)).toBeInTheDocument()
+  expect(screen.getByText(/库存数量：5/)).toBeInTheDocument()
 })
 
 test('displays make button', () => {
   render(<Recipe {...defaultProps} />)
 
-  const makeButton = screen.getByRole('button', { name: 'Make' })
+  const makeButton = screen.getByRole('button', { name: '制作' })
 
   expect(makeButton).toBeInTheDocument()
 })
@@ -135,7 +135,7 @@ test('disables make button when recipe cannot be made', () => {
 
   render(<Recipe {...defaultProps} recipe={recipe} />)
 
-  const makeButton = screen.getByRole('button', { name: 'Make' })
+  const makeButton = screen.getByRole('button', { name: '制作' })
 
   expect(makeButton).toBeDisabled()
 })
@@ -148,7 +148,7 @@ test('enables make button when recipe can be made', () => {
 
   render(<Recipe {...defaultProps} recipe={recipe} inventory={inventory} />)
 
-  const makeButton = screen.getByRole('button', { name: 'Make' })
+  const makeButton = screen.getByRole('button', { name: '制作' })
 
   expect(makeButton).not.toBeDisabled()
 })
@@ -170,7 +170,7 @@ test('calls handleMakeRecipeClick when make button is clicked', async () => {
     />
   )
 
-  const makeButton = screen.getByRole('button', { name: 'Make' })
+  const makeButton = screen.getByRole('button', { name: '制作' })
 
   await user.click(makeButton)
 

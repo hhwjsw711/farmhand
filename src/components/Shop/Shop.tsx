@@ -125,9 +125,7 @@ export const Shop = ({
   const upgradesTabIndex = showSaplings ? 3 : 2
 
   const [currentTab, setCurrentTab] = useTabQueryParam(
-    ['Seeds', showSaplings ? 'Saplings' : '', 'Supplies', 'Upgrades'].filter(
-      Boolean
-    )
+    ['种子', showSaplings ? '树苗' : '', '补给', '升级'].filter(Boolean)
   )
 
   return (
@@ -135,21 +133,19 @@ export const Shop = ({
       <Tabs
         value={currentTab}
         onChange={(_e, newTab) => setCurrentTab(newTab)}
-        aria-label="Shop tabs"
+        aria-label="商店页签"
       >
-        <Tab {...{ label: 'Seeds', ...a11yProps(0) }} />
-        {showSaplings ? (
-          <Tab {...{ label: 'Saplings', ...a11yProps(1) }} />
-        ) : null}
-        <Tab {...{ label: 'Supplies', ...a11yProps(suppliesTabIndex) }} />
-        <Tab {...{ label: 'Upgrades', ...a11yProps(upgradesTabIndex) }} />
+        <Tab {...{ label: '种子', ...a11yProps(0) }} />
+        {showSaplings ? <Tab {...{ label: '树苗', ...a11yProps(1) }} /> : null}
+        <Tab {...{ label: '补给', ...a11yProps(suppliesTabIndex) }} />
+        <Tab {...{ label: '升级', ...a11yProps(upgradesTabIndex) }} />
       </Tabs>
       <TabPanel value={currentTab} index={0}>
         <Inventory
           {...{
             items: seeds,
             isPurchaseView: true,
-            placeholder: 'Search seeds...',
+            placeholder: '搜索种子…',
           }}
         />
       </TabPanel>
@@ -159,7 +155,7 @@ export const Shop = ({
             {...{
               items: saplings,
               isPurchaseView: true,
-              placeholder: 'Search saplings...',
+              placeholder: '搜索树苗…',
             }}
           />
         </TabPanel>
@@ -169,7 +165,7 @@ export const Shop = ({
           {...{
             items: fieldTools,
             isPurchaseView: true,
-            placeholder: 'Search supplies...',
+            placeholder: '搜索补给…',
           }}
         />
       </TabPanel>
@@ -183,15 +179,15 @@ export const Shop = ({
                     avatar: (
                       <img
                         {...{ src: items['inventory-box'] }}
-                        alt={'Inventory box'}
+                        alt={'储物箱'}
                       />
                     ),
-                    title: 'Storage Unit',
+                    title: '储物单元',
                     subheader: (
                       <div>
-                        <p>Price: {moneyString(storageUpgradeCost)}</p>
+                        <p>价格：{moneyString(storageUpgradeCost)}</p>
                         <p>
-                          Current inventory space:{' '}
+                          当前库存容量：
                           {integerString(inventoryLimit)}
                         </p>
                       </div>
@@ -200,8 +196,8 @@ export const Shop = ({
                 />
                 <CardContent>
                   <Typography>
-                    Purchase a Storage Unit to increase your inventory capacity
-                    for {STORAGE_EXPANSION_AMOUNT} more items.
+                    购买储物单元，库存容量增加 {STORAGE_EXPANSION_AMOUNT}
+                    格。
                   </Typography>
                 </CardContent>
                 <CardActions>
@@ -213,7 +209,7 @@ export const Shop = ({
                       variant: 'contained',
                     }}
                   >
-                    Buy
+                    购买
                   </Button>
                 </CardActions>
               </Card>
@@ -224,8 +220,7 @@ export const Shop = ({
             <TierPurchase
               {...{
                 onBuyClick: handleFieldPurchase,
-                maxedOutPlaceholder:
-                  "You've purchased the largest field available!",
+                maxedOutPlaceholder: '你已经买下了最大号的田地！',
                 purchasedTier: purchasedField,
                 renderTierLabel: ({
                   columns,
@@ -235,9 +230,9 @@ export const Shop = ({
                   columns: number
                   price: number
                   rows: number
-                }) => `${dollarString(price)}: ${columns} x ${rows}`,
+                }) => `${dollarString(price)}：${columns} × ${rows}`,
                 tiers: PURCHASEABLE_FIELD_SIZES,
-                title: 'Expand field',
+                title: '扩建田地',
               }}
             />
           </li>
@@ -245,8 +240,7 @@ export const Shop = ({
             <TierPurchase
               {...{
                 onBuyClick: handleCowPenPurchase,
-                maxedOutPlaceholder:
-                  "You've purchased the largest cow pen available!",
+                maxedOutPlaceholder: '你已经买下了最大号的牛棚！',
                 purchasedTier: purchasedCowPen,
                 renderTierLabel: ({
                   cows,
@@ -254,9 +248,9 @@ export const Shop = ({
                 }: {
                   cows: number
                   price: number
-                }) => `${dollarString(price)}: ${cows} cow pen`,
+                }) => `${dollarString(price)}：${cows} 头牛的牛棚`,
                 tiers: PURCHASEABLE_COW_PENS,
-                title: 'Buy cow pen',
+                title: '购买牛棚',
               }}
             />
           </li>
@@ -264,8 +258,7 @@ export const Shop = ({
             <TierPurchase
               {...{
                 onBuyClick: handleCellarPurchase,
-                maxedOutPlaceholder:
-                  "You've purchased the largest cellar available!",
+                maxedOutPlaceholder: '你已经买下了最大号的地窖！',
                 purchasedTier: purchasedCellar,
                 renderTierLabel: ({
                   space,
@@ -273,9 +266,9 @@ export const Shop = ({
                 }: {
                   space: number
                   price: number
-                }) => `${dollarString(price)}: Space for ${space} kegs`,
+                }) => `${dollarString(price)}：可容纳 ${space} 个酒桶`,
                 tiers: PURCHASEABLE_CELLARS,
-                title: 'Buy cellar',
+                title: '购买地窖',
               }}
             />
           </li>
@@ -284,8 +277,7 @@ export const Shop = ({
               <TierPurchase
                 {...{
                   onBuyClick: handleForestPurchase,
-                  maxedOutPlaceholder:
-                    "You've purchased the largest forest available!",
+                  maxedOutPlaceholder: '你已经买下了最大号的森林！',
                   purchasedTier: purchasedForest,
                   renderTierLabel: ({
                     columns,
@@ -295,9 +287,9 @@ export const Shop = ({
                     columns: number
                     price: number
                     rows: number
-                  }) => `${dollarString(price)}: ${columns} x ${rows}`,
+                  }) => `${dollarString(price)}：${columns} × ${rows}`,
                   tiers: PURCHASABLE_FOREST_SIZES,
-                  title: 'Expand forest',
+                  title: '扩建森林',
                 }}
               />
             </li>
@@ -305,11 +297,9 @@ export const Shop = ({
           <li>
             <TierPurchase
               {...{
-                description:
-                  'You can purchase a combine to automatically harvest your mature crops at the start of every day.',
+                description: '购买联合收割机，每天开始时自动收割成熟的作物。',
                 onBuyClick: handleCombinePurchase,
-                maxedOutPlaceholder:
-                  "You've purchased the best combine harvester available!",
+                maxedOutPlaceholder: '你已经买下了最好的联合收割机！',
                 purchasedTier: purchasedCombine,
                 renderTierLabel: ({
                   type,
@@ -317,9 +307,9 @@ export const Shop = ({
                 }: {
                   type: string
                   price: number
-                }) => `${dollarString(price)}: ${type} combine harvester`,
+                }) => `${dollarString(price)}：${type} 型联合收割机`,
                 tiers: PURCHASEABLE_COMBINES,
-                title: 'Buy combine harvester',
+                title: '购买联合收割机',
               }}
             />
           </li>
@@ -327,10 +317,9 @@ export const Shop = ({
             <li>
               <TierPurchase
                 {...{
-                  description:
-                    'You can purchase a Smelter to convert ore into ingots and other useful items.',
+                  description: '购买熔炉，可将矿石冶炼成锭和其他实用物品。',
                   onBuyClick: handleSmelterPurchase,
-                  maxedOutPlaceholder: "You've already purchased the smelter!",
+                  maxedOutPlaceholder: '你已经买下熔炉了！',
                   purchasedTier: purchasedSmelter,
                   renderTierLabel: ({
                     type,
@@ -338,9 +327,9 @@ export const Shop = ({
                   }: {
                     type: string
                     price: number
-                  }) => `${dollarString(price)}: ${type} Smelter`,
+                  }) => `${dollarString(price)}：${type} 型熔炉`,
                   tiers: PURCHASEABLE_SMELTERS,
-                  title: 'Buy smelter',
+                  title: '购买熔炉',
                 }}
               />
             </li>
@@ -348,10 +337,9 @@ export const Shop = ({
           <li>
             <TierPurchase
               {...{
-                description:
-                  'You can purchase a Composter to turn weeds into fertilizer.',
+                description: '购买堆肥机，把杂草变成肥料。',
                 onBuyClick: handleComposterPurchase,
-                maxedOutPlaceholder: "You've already purchased the composter!",
+                maxedOutPlaceholder: '你已经买下堆肥机了！',
                 purchasedTier: purchasedComposter,
                 renderTierLabel: ({
                   type,
@@ -359,9 +347,9 @@ export const Shop = ({
                 }: {
                   type: string
                   price: number
-                }) => `${dollarString(price)}: ${type} Composter`,
+                }) => `${dollarString(price)}：${type} 型堆肥机`,
                 tiers: PURCHASEABLE_COMPOSTERS,
-                title: 'Buy composter',
+                title: '购买堆肥机',
               }}
             />
           </li>
@@ -369,11 +357,9 @@ export const Shop = ({
             <li>
               <TierPurchase
                 {...{
-                  description:
-                    'You can purchase a Wood Chipper to turn wood into wood chips for making mulch.',
+                  description: '购买碎木机，把木材加工成木屑以制作覆盖物。',
                   onBuyClick: handleWoodChipperPurchase,
-                  maxedOutPlaceholder:
-                    "You've already purchased the wood chipper!",
+                  maxedOutPlaceholder: '你已经买下碎木机了！',
                   purchasedTier: purchasedWoodChipper,
                   renderTierLabel: ({
                     type,
@@ -381,9 +367,9 @@ export const Shop = ({
                   }: {
                     type: string
                     price: number
-                  }) => `${dollarString(price)}: ${type} Wood Chipper`,
+                  }) => `${dollarString(price)}：${type} 型碎木机`,
                   tiers: PURCHASEABLE_WOOD_CHIPPERS,
-                  title: 'Buy wood chipper',
+                  title: '购买碎木机',
                 }}
               />
             </li>

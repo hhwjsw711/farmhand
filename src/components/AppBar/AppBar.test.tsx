@@ -36,19 +36,19 @@ test('displays money amount', () => {
 test('displays the current day and season', () => {
   render(<AppBar {...defaultProps} dayCount={1} />)
 
-  expect(screen.getByText('Day 1 of 春季')).toBeInTheDocument()
+  expect(screen.getByText('春季第 1 天')).toBeInTheDocument()
 })
 
 test('displays the correct day and season after the season boundary', () => {
   render(<AppBar {...defaultProps} dayCount={16} />)
 
-  expect(screen.getByText('Day 1 of 夏季')).toBeInTheDocument()
+  expect(screen.getByText('夏季第 1 天')).toBeInTheDocument()
 })
 
 test('displays the correct day count partway through a season', () => {
   render(<AppBar {...defaultProps} dayCount={6} />)
 
-  expect(screen.getByText('Day 6 of 春季')).toBeInTheDocument()
+  expect(screen.getByText('春季第 6 天')).toBeInTheDocument()
 })
 
 test('shows notification indicator when notifications are hidden', () => {

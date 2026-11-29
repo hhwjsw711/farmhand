@@ -36,7 +36,7 @@ export function RecyclingTabPanel({
             <CardContent>
               <Markdown
                 {...{
-                  children: `Recyling recipes are learned by selling items foraged from the field.`,
+                  children: `回收配方通过卖出田里采集的物品来解锁。`,
                 }}
               />
             </CardContent>

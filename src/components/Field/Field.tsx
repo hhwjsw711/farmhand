@@ -234,12 +234,12 @@ export const FieldContentWrapper = ({
         <Tooltip
           {...{
             placement: 'top',
-            title: 'Zoom In',
+            title: '放大',
           }}
         >
           <Fab
             {...{
-              'aria-label': 'Zoom In',
+              'aria-label': '放大',
               color: 'primary',
               onClick: zoomIn,
             }}
@@ -252,12 +252,12 @@ export const FieldContentWrapper = ({
         <Tooltip
           {...{
             placement: 'top',
-            title: 'Zoom Out',
+            title: '缩小',
           }}
         >
           <Fab
             {...{
-              'aria-label': 'Zoom Out',
+              'aria-label': '缩小',
               color: 'primary',
               onClick: zoomOut,
             }}
@@ -326,7 +326,7 @@ export const FieldContent = ({
                 name="is-combine-enabled"
               />
             }
-            label="Automatically harvest crops at the start of every day"
+            label="每天开始时自动收割作物"
           />
         </FormGroup>
       </FormControl>
@@ -358,7 +358,7 @@ const RangeSliderValueLabelComponent = ({
       placement: 'top',
       title: (
         <Typography>
-          Range: {value} x {value}
+          范围：{value} × {value}
         </Typography>
       ),
     }}

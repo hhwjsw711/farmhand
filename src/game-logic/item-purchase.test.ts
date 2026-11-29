@@ -12,14 +12,16 @@ describe('item purchasing', () => {
 
     const main = screen.getByRole('main')
     const carrotSeedShopItem = within(main)
-      .getByText('Carrot Seed')
+      .getByText('胡萝卜种子')
       .closest('.Item')
-    const buyButton = within(carrotSeedShopItem as HTMLElement).getByText('Buy')
+    const buyButton = within(carrotSeedShopItem as HTMLElement).getByText(
+      '购买'
+    )
 
     await userEvent.click(buyButton)
 
     const menu = screen.getByRole('complementary')
 
-    expect(within(menu).getByText('Carrot Seed')).toBeInTheDocument()
+    expect(within(menu).getByText('胡萝卜种子')).toBeInTheDocument()
   })
 })

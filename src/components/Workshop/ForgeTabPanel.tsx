@@ -44,7 +44,7 @@ export function ForgeTabPanel({
           <Divider />
           <ul className="card-list">
             <li>
-              <h4>Tool Upgrades</h4>
+              <h4>工具升级</h4>
             </li>
             {upgradesAvailable.map(upgrade => (
               <li key={upgrade.id}>
@@ -61,7 +61,7 @@ export function ForgeTabPanel({
             <CardContent>
               <Markdown
                 {...{
-                  children: `Forge recipes are learned by selling resources mined from the field.`,
+                  children: `熔炉配方通过卖出田里挖出的资源来解锁。`,
                 }}
               />
             </CardContent>

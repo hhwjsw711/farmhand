@@ -167,13 +167,13 @@ export const PRICE_EVENT_CHANCE = 0.2
 export const PRICE_EVENT_STANDARD_DURATION_DECREASE = 1
 
 export const STAGE_TITLE_MAP = {
-  [stageFocusType.HOME]: 'Home',
-  [stageFocusType.FIELD]: 'Field',
-  [stageFocusType.FOREST]: 'Forest',
-  [stageFocusType.SHOP]: 'Shop',
-  [stageFocusType.COW_PEN]: 'Cows',
-  [stageFocusType.WORKSHOP]: 'Workshop',
-  [stageFocusType.CELLAR]: 'Cellar',
+  [stageFocusType.HOME]: '主页',
+  [stageFocusType.FIELD]: '田地',
+  [stageFocusType.FOREST]: '森林',
+  [stageFocusType.SHOP]: '商店',
+  [stageFocusType.COW_PEN]: '牛棚',
+  [stageFocusType.WORKSHOP]: '工坊',
+  [stageFocusType.CELLAR]: '地窖',
   [stageFocusType.FARMHAND_SHUFFLE]: 'Farmhand Shuffle',
 }
 

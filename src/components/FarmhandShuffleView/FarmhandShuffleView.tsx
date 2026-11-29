@@ -109,17 +109,17 @@ const ShuffleResultSummary = ({
   // render it as "no wager placed" instead .
   const resultLine =
     wager === 0
-      ? 'No wager was placed.'
+      ? '未下注。'
       : isDraw
-        ? `It's a draw — your ${moneyString(wager)} wager was refunded.`
+        ? `平局 —— 你的 ${moneyString(wager)} 注金已退还。`
         : isWin
-          ? `You won ${moneyString(wager * 2)}!`
-          : `You lost your ${moneyString(wager)} wager.`
+          ? `你赢得了 ${moneyString(wager * 2)}！`
+          : `你输掉了 ${moneyString(wager)} 注金。`
 
   return (
     <Div sx={{ marginTop: '1em', textAlign: 'center' }}>
       <P sx={{ fontWeight: 'bold' }}>{resultLine}</P>
-      {isWin && winStreak > 1 && <P>Current win streak: {winStreak}</P>}
+      {isWin && winStreak > 1 && <P>当前连胜：{winStreak}</P>}
       <Div sx={{ marginTop: '1em' }}>
         <Button
           {...{
@@ -129,9 +129,9 @@ const ShuffleResultSummary = ({
             sx: { marginRight: '1em' },
           }}
         >
-          Play again
+          再来一局
         </Button>
-        <Button {...{ color: 'inherit', onClick: onLeave }}>Leave</Button>
+        <Button {...{ color: 'inherit', onClick: onLeave }}>离开</Button>
       </Div>
     </Div>
   )
@@ -365,16 +365,15 @@ export const FarmhandShuffleView = () => {
           <Card>
             <CardHeader
               {...{
-                subheader:
-                  'Wager money on a match. Winning gets you double your money back!',
+                subheader: '对一局比赛下注，赢了翻倍返还！',
               }}
             />
             <CardContent>
-              <P>You have {moneyString(money)}.</P>
+              <P>你有 {moneyString(money)}。</P>
               <TextField
                 {...{
                   variant: 'standard',
-                  label: 'Wager',
+                  label: '下注金额',
                   value: wagerInputValue,
                   inputProps: {
                     max: money,
@@ -398,7 +397,7 @@ export const FarmhandShuffleView = () => {
                     onClick: handleSubmitWager,
                   }}
                 >
-                  Start Match
+                  开始对局
                 </Button>
               </Div>
             </CardContent>
@@ -409,9 +408,9 @@ export const FarmhandShuffleView = () => {
                 <CardContent>
                   <Markdown
                     {...{
-                      children: `Farmhand Shuffle is a card game for farmers! Just like the Field, the goal is to plant, water, and harvest crops for a profit. Some crop values rise and fall depending on the turn, so try to time your harvest to make the most of it.
+                      children: `Farmhand Shuffle 是一款农夫纸牌游戏！和田地玩法一样：种植、浇水、收割，赚取利润。某些作物的价值会随回合数涨落，把握收割时机才能赚得最多。
 
-In Farmhand Shuffle you play against a bot opponent and pay money into a Community Fund at the start of every turn. Whoever avoids bankruptcy the longest wins!`,
+在 Farmhand Shuffle 中，你与机器人对手对战，每回合开始时需向公共基金注资。谁能撑到最后不破产，谁就是赢家！`,
                     }}
                   />
                 </CardContent>

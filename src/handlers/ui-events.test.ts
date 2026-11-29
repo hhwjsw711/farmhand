@@ -466,7 +466,7 @@ describe('UI Event Handlers', () => {
       handler('')
 
       expect(mockContext.showNotification).toHaveBeenCalledWith(
-        'Random seed reset',
+        '随机种子已重置',
         'info'
       )
     })

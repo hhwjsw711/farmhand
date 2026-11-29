@@ -25,8 +25,7 @@ export const WinemakingTabPanel = ({
           <CardContent>
             <Markdown
               {...{
-                children:
-                  'Grapes can be made into wine. Wine becomes very valuable in time and never spoils.',
+                children: '葡萄可以酿成酒。美酒随时间增值，且永不变质。',
               }}
             />
           </CardContent>

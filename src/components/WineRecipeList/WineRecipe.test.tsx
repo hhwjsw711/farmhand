@@ -98,7 +98,7 @@ describe('WineRecipe', () => {
         />
       )
 
-      const label = screen.getByText(`Days to mature: ${daysToMature}`)
+      const label = screen.getByText(`所需成熟天数：${daysToMature}`)
 
       expect(label).toBeInTheDocument()
     }
@@ -126,9 +126,9 @@ describe('WineRecipe', () => {
     )
 
     const label = screen.getByText(
-      `Units of ${grape.name} required: ${integerString(
+      `所需${grape.name}：${integerString(
         GRAPES_REQUIRED_FOR_WINE
-      )} (available: ${integerString(quantity)})`
+      )}（现有：${integerString(quantity)}）`
     )
 
     expect(label).toBeInTheDocument()
@@ -160,9 +160,9 @@ describe('WineRecipe', () => {
     )
 
     const label = screen.getByText(
-      `Units of ${yeast.name} required: ${integerString(
+      `所需${yeast.name}：${integerString(
         getYeastRequiredForWine(grape.variety)
-      )} (available: ${integerString(yeastQuantity)})`
+      )}（现有：${integerString(yeastQuantity)}）`
     )
 
     expect(label).toBeInTheDocument()
@@ -195,7 +195,7 @@ describe('WineRecipe', () => {
         />
       )
 
-      const label = screen.getByText(`In cellar: ${integerString(quantity)}`)
+      const label = screen.getByText(`窖藏中：${integerString(quantity)}`)
 
       expect(label).toBeInTheDocument()
     }
@@ -228,7 +228,7 @@ describe('WineRecipe', () => {
         />
       )
 
-      const makeButton = screen.getByText('Make')
+      const makeButton = screen.getByText('酿造')
 
       expect(makeButton).toBeDisabled()
     }
@@ -255,7 +255,7 @@ describe('WineRecipe', () => {
         />
       )
 
-      const makeButton = screen.getByText('Make')
+      const makeButton = screen.getByText('酿造')
 
       expect(makeButton).toBeEnabled()
     }
@@ -290,9 +290,9 @@ describe('WineRecipe', () => {
       await userEvent.type(input, String(wineYield))
 
       const label = screen.getByText(
-        `Units of ${yeast.name} required: ${integerString(
+        `所需${yeast.name}：${integerString(
           getYeastRequiredForWine(grape.variety) * wineYield
-        )} (available: ${integerString(yeastQuantity)})`
+        )}（现有：${integerString(yeastQuantity)}）`
       )
 
       expect(label).toBeInTheDocument()

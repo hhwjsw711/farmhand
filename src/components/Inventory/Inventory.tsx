@@ -70,11 +70,18 @@ export const separateItemsIntoCategories = (items: farmhand.item[]) =>
     getItemCategories()
   )
 
-const formatCategoryName = (key: string) =>
-  key
-    .replace(/_/g, ' ')
-    .toLowerCase()
-    .replace(/\b\w/g, (char: string) => char.toUpperCase())
+const categoryNameMap: Record<string, string> = {
+  CROPS: '作物',
+  SEEDS: '种子',
+  FORAGED_ITEMS: '采集物',
+  FIELD_TOOLS: '田地工具',
+  ANIMAL_PRODUCTS: '畜产品',
+  ANIMAL_SUPPLIES: '畜牧用品',
+  CRAFTED_ITEMS: '加工品',
+  MINED_RESOURCES: '矿物资源',
+}
+
+const formatCategoryName = (key: string) => categoryNameMap[key] ?? key
 
 export interface InventoryProps {
   items: farmhand.item[]
@@ -97,7 +104,7 @@ const Inventory = ({
   isPurchaseView = false,
   isSellView = false,
   itemCategories = separateItemsIntoCategories(items),
-  placeholder = 'Search inventory...',
+  placeholder = '搜索库存…',
 }: InventoryProps) => {
   const [searchQuery, setSearchQuery] = useState('')
   const [selectedCategories, setSelectedCategories] = useState<string[]>([])
@@ -145,7 +152,7 @@ const Inventory = ({
             aria-controls="filter-content"
             id="filter-header"
           >
-            <h4>Filter by category</h4>
+            <h4>按类别筛选</h4>
           </AccordionSummary>
           <AccordionDetails>
             <Div

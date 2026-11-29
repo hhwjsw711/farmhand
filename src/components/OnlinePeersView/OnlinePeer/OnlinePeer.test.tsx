@@ -22,9 +22,9 @@ test('displays peer information correctly', () => {
   render(<OnlinePeer peer={defaultPeer} />)
 
   expect(screen.getByText('Energetic Giraffe')).toBeInTheDocument()
-  expect(screen.getByText('Day: 5')).toBeInTheDocument()
-  expect(screen.getByText('Level: 2')).toBeInTheDocument()
-  expect(screen.getByText('Money: $1,500.00')).toBeInTheDocument()
+  expect(screen.getByText('天数：5')).toBeInTheDocument()
+  expect(screen.getByText('等级：2')).toBeInTheDocument()
+  expect(screen.getByText('资金：$1,500.00')).toBeInTheDocument()
 })
 
 test('displays peer with experience level', () => {
@@ -37,7 +37,7 @@ test('displays peer with experience level', () => {
 
   const expectedLevel = levelAchieved(peer.experience)
 
-  expect(screen.getByText(`Level: ${expectedLevel}`)).toBeInTheDocument()
+  expect(screen.getByText(`等级：${expectedLevel}`)).toBeInTheDocument()
 })
 
 test('displays money amounts correctly', () => {
@@ -48,7 +48,7 @@ test('displays money amounts correctly', () => {
 
   render(<OnlinePeer peer={richPeer} />)
 
-  expect(screen.getByText('Money: $1,234,567.00')).toBeInTheDocument()
+  expect(screen.getByText('资金：$1,234,567.00')).toBeInTheDocument()
 })
 
 test('displays day count correctly', () => {
@@ -59,7 +59,7 @@ test('displays day count correctly', () => {
 
   render(<OnlinePeer peer={experiencedPeer} />)
 
-  expect(screen.getByText('Day: 1,000')).toBeInTheDocument()
+  expect(screen.getByText('天数：1,000')).toBeInTheDocument()
 })
 
 test('does not render CowCard when no cow is offered for trade', () => {

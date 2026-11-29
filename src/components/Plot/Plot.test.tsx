@@ -33,14 +33,14 @@ describe('Plot component', () => {
   describe('empty plot', () => {
     test('defaults to rendering a pixel', () => {
       render(<Plot {...defaultProps} />)
-      const img = screen.getByAltText('Empty plot')
+      const img = screen.getByAltText('空地')
 
       expect(img).toHaveAttribute('src', pixel)
     })
 
     test('renders standard classes', () => {
       render(<Plot {...defaultProps} />)
-      const img = screen.getByAltText('Empty plot')
+      const img = screen.getByAltText('空地')
       const plotElement = img.closest('.Plot')
       const { classList } = plotElement || { classList: new DOMTokenList() }
 
@@ -327,7 +327,7 @@ describe('Plot component', () => {
           />
         )
 
-        const img = screen.getByAltText('Empty plot')
+        const img = screen.getByAltText('空地')
 
         expect(img).not.toHaveClass('animated')
         expect(img).not.toHaveClass('was-just-shoveled')
@@ -336,7 +336,7 @@ describe('Plot component', () => {
 
         // Verify that the classes are applied correctly after clicking
         await waitFor(() => {
-          const updatedImg = screen.getByAltText('Empty plot')
+          const updatedImg = screen.getByAltText('空地')
 
           expect(updatedImg).toHaveClass('animated')
           expect(updatedImg).toHaveClass('was-just-shoveled')
@@ -403,7 +403,7 @@ describe('Plot component', () => {
         await userEvent.hover(plotElement)
 
         expect(
-          await screen.findByText('Destroy and recoup 2 units of Sample Ore 1')
+          await screen.findByText('摧毁后可回收 2 单位Sample Ore 1')
         ).toBeInTheDocument()
       })
     })
@@ -427,7 +427,7 @@ describe('Plot component', () => {
 
         await userEvent.hover(plotElement)
 
-        expect(await screen.findByText('Will be destroyed')).toBeInTheDocument()
+        expect(await screen.findByText('将被摧毁')).toBeInTheDocument()
       })
     })
   })

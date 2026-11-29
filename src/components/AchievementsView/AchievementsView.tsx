@@ -67,7 +67,7 @@ const AchievementsView = ({
       <>
         <Accordion {...{ defaultExpanded: true }}>
           <AccordionSummary>
-            <h3>Completed</h3>
+            <h3>已完成</h3>
           </AccordionSummary>
           <AchievementsList {...{ unpartitionedAchievements: complete }} />
         </Accordion>
@@ -76,7 +76,7 @@ const AchievementsView = ({
     ) : null}
     <Accordion {...{ defaultExpanded: true }}>
       <AccordionSummary>
-        <h3>Not Completed</h3>
+        <h3>未完成</h3>
       </AccordionSummary>
       <AchievementsList {...{ unpartitionedAchievements: incomplete }} />
     </Accordion>

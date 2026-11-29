@@ -29,31 +29,27 @@ const defaultProps = {
 
 test('renders', () => {
   render(<SettingsView {...defaultProps} />)
-  expect(screen.getByText('Save Game')).toBeInTheDocument()
+  expect(screen.getByText('保存游戏')).toBeInTheDocument()
 })
 
 test('displays all main buttons', () => {
   render(<SettingsView {...defaultProps} />)
 
-  expect(screen.getByText('Save Game')).toBeInTheDocument()
-  expect(screen.getByText('Export Game Data')).toBeInTheDocument()
-  expect(screen.getByText('Import Game Data')).toBeInTheDocument()
-  expect(screen.getByText('Delete Game Data')).toBeInTheDocument()
+  expect(screen.getByText('保存游戏')).toBeInTheDocument()
+  expect(screen.getByText('导出游戏数据')).toBeInTheDocument()
+  expect(screen.getByText('导入游戏数据')).toBeInTheDocument()
+  expect(screen.getByText('删除游戏数据')).toBeInTheDocument()
 })
 
 test('displays options form with all switches', () => {
   render(<SettingsView {...defaultProps} />)
 
-  expect(screen.getByText('Options')).toBeInTheDocument()
+  expect(screen.getByText('选项')).toBeInTheDocument()
+  expect(screen.getByText('床铺按钮使用备用位置')).toBeInTheDocument()
+  expect(screen.getByText('显示新通知')).toBeInTheDocument()
+  expect(screen.getByText('显示主页')).toBeInTheDocument()
   expect(
-    screen.getByText('Use alternate position for Bed button')
-  ).toBeInTheDocument()
-  expect(screen.getByText('Show new notifications')).toBeInTheDocument()
-  expect(screen.getByText('Show the Home Screen')).toBeInTheDocument()
-  expect(
-    screen.getByText(
-      'Display custom names for cows received from other players'
-    )
+    screen.getByText('显示其他玩家命名的牛只自定义名字')
   ).toBeInTheDocument()
 })
 
@@ -68,7 +64,7 @@ test('handles save button click', async () => {
     />
   )
 
-  const saveButton = screen.getByText('Save Game')
+  const saveButton = screen.getByText('保存游戏')
 
   await user.click(saveButton)
 
@@ -86,7 +82,7 @@ test('handles export button click', async () => {
     />
   )
 
-  const exportButton = screen.getByText('Export Game Data')
+  const exportButton = screen.getByText('导出游戏数据')
 
   await user.click(exportButton)
 
@@ -170,14 +166,14 @@ test('opens delete confirmation dialog when delete button is clicked', async () 
 
   render(<SettingsView {...defaultProps} />)
 
-  const deleteButton = screen.getByText('Delete Game Data')
+  const deleteButton = screen.getByText('删除游戏数据')
 
   await user.click(deleteButton)
 
-  expect(await screen.findByText('Delete game data?')).toBeInTheDocument()
+  expect(await screen.findByText('删除游戏数据？')).toBeInTheDocument()
   expect(
     await screen.findByText(
-      "Are you sure that you want to delete your game data? This can't be undone. You may want to export your game data first."
+      '确定要删除游戏数据吗？此操作不可撤销。建议先导出游戏数据。'
     )
   ).toBeInTheDocument()
 })
@@ -187,20 +183,20 @@ test('closes delete confirmation dialog when cancel is clicked', async () => {
 
   render(<SettingsView {...defaultProps} />)
 
-  const deleteButton = screen.getByText('Delete Game Data')
+  const deleteButton = screen.getByText('删除游戏数据')
 
   await user.click(deleteButton)
 
   // Wait for dialog to open
-  await screen.findByText('Delete game data?')
+  await screen.findByText('删除游戏数据？')
 
-  const cancelButton = screen.getByText('Cancel')
+  const cancelButton = screen.getByText('取消')
 
   await user.click(cancelButton)
 
   // Wait for dialog to close
-  await waitForElementToBeRemoved(() => screen.queryByText('Delete game data?'))
-  expect(screen.queryByText('Delete game data?')).not.toBeInTheDocument()
+  await waitForElementToBeRemoved(() => screen.queryByText('删除游戏数据？'))
+  expect(screen.queryByText('删除游戏数据？')).not.toBeInTheDocument()
 })
 
 test('handles game data deletion confirmation from user', async () => {
@@ -214,21 +210,21 @@ test('handles game data deletion confirmation from user', async () => {
     />
   )
 
-  const deleteButton = screen.getByText('Delete Game Data')
+  const deleteButton = screen.getByText('删除游戏数据')
 
   await user.click(deleteButton)
 
   // Wait for dialog to open
-  await screen.findByText('Delete game data?')
+  await screen.findByText('删除游戏数据？')
 
-  const doItButton = screen.getByText('Do it')
+  const doItButton = screen.getByText('删除')
 
   await user.click(doItButton)
 
   expect(handleClearPersistedDataClick).toHaveBeenCalledTimes(1)
   // Wait for dialog to close
-  await waitForElementToBeRemoved(() => screen.queryByText('Delete game data?'))
-  expect(screen.queryByText('Delete game data?')).not.toBeInTheDocument()
+  await waitForElementToBeRemoved(() => screen.queryByText('删除游戏数据？'))
+  expect(screen.queryByText('删除游戏数据？')).not.toBeInTheDocument()
 })
 
 test('displays tooltips for export and import buttons', async () => {
@@ -236,20 +232,20 @@ test('displays tooltips for export and import buttons', async () => {
 
   render(<SettingsView {...defaultProps} />)
 
-  const exportButton = screen.getByText('Export Game Data')
+  const exportButton = screen.getByText('导出游戏数据')
 
   await user.hover(exportButton)
 
   expect(
-    await screen.findByText('Save your game data as a file on your device')
+    await screen.findByText('将游戏数据保存为设备上的文件')
   ).toBeInTheDocument()
 
-  const importButton = screen.getByText('Import Game Data')
+  const importButton = screen.getByText('导入游戏数据')
 
   await user.hover(importButton)
 
   expect(
-    await screen.findByText('Load game data that was previously saved')
+    await screen.findByText('加载之前保存过的游戏数据')
   ).toBeInTheDocument()
 })
 
@@ -274,7 +270,7 @@ test('Import Game Data button opens the file picker', async () => {
   const input = container.querySelector('input[type=file]') as HTMLInputElement
   const clickSpy = vi.spyOn(input, 'click')
 
-  await user.click(screen.getByText('Import Game Data'))
+  await user.click(screen.getByText('导入游戏数据'))
 
   expect(clickSpy).toHaveBeenCalled()
 })

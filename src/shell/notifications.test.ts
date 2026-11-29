@@ -43,12 +43,12 @@ describe('notifications', () => {
     const carrotInput = within(carrotItem as HTMLElement).getByDisplayValue('1')
 
     await userEvent.type(carrotInput, '10')
-    const carrotSellButton = within(carrotItem as HTMLElement).getByText('Sell')
+    const carrotSellButton = within(carrotItem as HTMLElement).getByText('出售')
 
     await userEvent.click(carrotSellButton)
-    const notification = await findAlertContainingText('Carrot Soup')
+    const notification = await findAlertContainingText('胡萝卜汤')
 
-    expect(within(notification).getByText('Carrot Soup')).toBeInTheDocument()
+    expect(within(notification).getByText('胡萝卜汤')).toBeInTheDocument()
   })
 
   test('multiple notifications are shown when multiple recipes are learned', async () => {
@@ -67,8 +67,8 @@ describe('notifications', () => {
       },
     })
 
-    const cornItem = await getItemByName('Corn')
-    const spinachItem = await getItemByName('Spinach')
+    const cornItem = await getItemByName('玉米')
+    const spinachItem = await getItemByName('菠菜')
     const carrotItem = await getItemByName('Carrot')
 
     const cornInput = within(cornItem as HTMLElement).getByDisplayValue('1')
@@ -77,11 +77,11 @@ describe('notifications', () => {
     )
     const carrotInput = within(carrotItem as HTMLElement).getByDisplayValue('1')
 
-    const cornSellButton = within(cornItem as HTMLElement).getByText('Sell')
+    const cornSellButton = within(cornItem as HTMLElement).getByText('出售')
     const spinachSellButton = within(spinachItem as HTMLElement).getByText(
-      'Sell'
+      '出售'
     )
-    const carrotSellButton = within(carrotItem as HTMLElement).getByText('Sell')
+    const carrotSellButton = within(carrotItem as HTMLElement).getByText('出售')
 
     await userEvent.type(cornInput, '6')
     await userEvent.click(cornSellButton)
@@ -95,9 +95,9 @@ describe('notifications', () => {
     await userEvent.type(carrotInput, '10')
     await userEvent.click(carrotSellButton)
 
-    const notification = await findAlertContainingText('Carrot Soup')
+    const notification = await findAlertContainingText('胡萝卜汤')
 
-    expect(within(notification).getByText('Carrot Soup')).toBeInTheDocument()
-    expect(within(notification).getByText('Summer Salad')).toBeInTheDocument()
+    expect(within(notification).getByText('胡萝卜汤')).toBeInTheDocument()
+    expect(within(notification).getByText('夏日沙拉')).toBeInTheDocument()
   })
 })

@@ -63,22 +63,21 @@ const getTreeTooltipText = (
   fruitItemName: string | null
 ): string => {
   if (treeLifeStage === DEAD) {
-    return 'Dead'
+    return '已枯死'
   }
 
   const growthText =
     treeLifeStage !== GROWN
-      ? 'Growing...'
+      ? '生长中…'
       : fruitLifeStage === GROWN
-        ? `Ready to pick! (${fruitYield} ${fruitItemName ?? 'fruit'})`
-        : 'Fruiting...'
+        ? `可采摘！（${fruitYield} ${fruitItemName ?? '树果'}）`
+        : '结果中…'
 
   if (!fertilizerType || fertilizerType === NONE) {
     return growthText
   }
 
-  const fertilizerLabel =
-    fertilizerType === RAINBOW ? 'Rainbow Mulched' : 'Mulched'
+  const fertilizerLabel = fertilizerType === RAINBOW ? '彩虹覆盖' : '已覆盖'
 
   return `${growthText} (${fertilizerLabel})`
 }
@@ -87,7 +86,7 @@ const formatWoodRange = ([min, max]: [number, number]): string =>
   min === max ? `${min}` : `${min}-${max}`
 
 const getChopActionText = (willAlsoPickFruit: boolean): string =>
-  willAlsoPickFruit ? 'Pick and Chop (destroy)' : 'Chop (destroy)'
+  willAlsoPickFruit ? '采摘并砍倒（摧毁）' : '砍倒（摧毁）'
 
 const getChopYieldText = (
   woodRange: [number, number] | null,
@@ -294,13 +293,8 @@ export const ForestPlot = ({
         placement: 'top',
         title: (
           <>
-            {item ? <Typography>{item.name} Tree</Typography> : null}
-            {isTree && (
-              <Typography>
-                {plotContent.daysOld}{' '}
-                {plotContent.daysOld === 1 ? 'day' : 'days'} old
-              </Typography>
-            )}
+            {item ? <Typography>{item.name}树</Typography> : null}
+            {isTree && <Typography>{plotContent.daysOld} 天龄</Typography>}
             {isTree &&
               treeLifeStage &&
               fruitLifeStage &&

@@ -255,7 +255,7 @@ export const Plot = ({
             backgroundImage: showPlotImage ? `url(${image})` : undefined,
           },
           src: pixel,
-          alt: plotLabelText ?? 'Empty plot',
+          alt: plotLabelText ?? '空地',
         }}
         sx={{
           ...squareImgSx,
@@ -299,25 +299,21 @@ export const Plot = ({
             {isCrop && (
               <Typography>
                 {daysLeftToMature
-                  ? `Days of watering to mature: ${daysLeftToMature}`
-                  : 'Ready to harvest!'}
+                  ? `还需浇水 ${daysLeftToMature} 天成熟`
+                  : '可以收割了！'}
               </Typography>
             )}
             {isLightningRod && item?.lightningStrikeCapacity && (
               <Typography>
-                Lightning strikes sustained:{' '}
-                {plotContent?.lightningStrikesSustained ?? 0} /{' '}
+                已承受雷击： {plotContent?.lightningStrikesSustained ?? 0} /{' '}
                 {item.lightningStrikeCapacity}
               </Typography>
             )}
             {isLightningRod && propsFieldMode === CLEANUP && (
               <Typography>
                 {lightningRodIsUndamaged && lightningRodDestructionYieldItem
-                  ? `Destroy and recoup ${lightningRodDestructionYieldQuantity} ${pluralize(
-                      'unit',
-                      lightningRodDestructionYieldQuantity
-                    )} of ${lightningRodDestructionYieldItem.name}`
-                  : 'Will be destroyed'}
+                  ? `摧毁后可回收 ${lightningRodDestructionYieldQuantity} 单位${lightningRodDestructionYieldItem.name}`
+                  : '将被摧毁'}
               </Typography>
             )}
           </>

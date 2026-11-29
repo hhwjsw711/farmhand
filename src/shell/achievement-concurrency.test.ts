@@ -34,31 +34,29 @@ describe('achievement concurrency', () => {
     // NOTE: Navigates to Shop
     await nextView()
 
-    await userEvent.click(await screen.findByRole('tab', { name: 'Upgrades' }))
+    await userEvent.click(await screen.findByRole('tab', { name: '升级' }))
 
-    const cowPenRow = (await screen.findByText('Buy cow pen')).closest('li')
+    const cowPenRow = (await screen.findByText('购买牛棚')).closest('li')
 
     if (!cowPenRow) {
       throw new Error('Could not find the cow pen purchase row')
     }
 
     const buyButton = within(cowPenRow as HTMLElement).getByRole('button', {
-      name: 'Buy',
+      name: '购买',
     })
 
     await userEvent.click(buyButton)
 
     // The achievement notification fired...
-    await screen.findByText('Purchase a Cow Pen', { exact: false })
+    await screen.findByText('购置牛棚', { exact: false })
 
     // ...and the purchase's own $1,500 money deduction (tracked via the
     // todaysLosses branch of the same effect) was not lost. This is a fresh,
     // just-booted game with no other purchases/losses today, so the full
     // deduction should be attributed to today's losses.
-    await userEvent.click(screen.getByRole('button', { name: 'Open drawer' }))
-    await userEvent.click(
-      screen.getByRole('button', { name: 'View your stats (s)' })
-    )
+    await userEvent.click(screen.getByRole('button', { name: '打开侧边栏' }))
+    await userEvent.click(screen.getByRole('button', { name: '查看统计 (s)' }))
 
     const statsContent = document.querySelector('#stats-modal-content')
 

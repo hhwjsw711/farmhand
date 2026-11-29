@@ -39,8 +39,8 @@ const renderWithContext = (props = {}, gameState = {}, handlers = {}) => {
 
 test('renders', () => {
   renderWithContext()
-  expect(screen.getByText('Price Surges')).toBeInTheDocument()
-  expect(screen.getByText('Price Crashes')).toBeInTheDocument()
+  expect(screen.getByText('价格暴涨')).toBeInTheDocument()
+  expect(screen.getByText('价格暴跌')).toBeInTheDocument()
 })
 
 test('displays price surges when present', () => {

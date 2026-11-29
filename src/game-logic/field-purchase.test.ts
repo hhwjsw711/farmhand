@@ -21,12 +21,12 @@ describe('field expansion purchasing', () => {
 
     await nextView()
 
-    const upgradesTab = screen.getByText('Upgrades')
+    const upgradesTab = screen.getByText('升级')
 
     await userEvent.click(upgradesTab)
 
     const expandFieldContainer = screen
-      .getByText('Expand field')
+      .getByText('扩建田地')
       .closest('.TierPurchase')
 
     // Open the list of field options
@@ -35,7 +35,7 @@ describe('field expansion purchasing', () => {
     )
 
     await userEvent.click(
-      screen.getByRole('option', { name: '$1,000: 8 x 12' })
+      screen.getByRole('option', { name: '$1,000：8 × 12' })
     )
 
     // Make the purchase
@@ -45,7 +45,7 @@ describe('field expansion purchasing', () => {
 
     await nextView()
 
-    const emptyPlots = screen.getAllByAltText('Empty plot')
+    const emptyPlots = screen.getAllByAltText('空地')
 
     expect(emptyPlots).toHaveLength(96)
   })

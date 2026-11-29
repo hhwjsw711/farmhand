@@ -104,20 +104,20 @@ export const WineRecipe = ({ wineVariety }: { wineVariety: grapeVariety }) => {
         subheader={
           <>
             <p>
-              Days to mature:{' '}
+              所需成熟天数：
               {integerString(wineService.getDaysToMature(wineVariety))}
             </p>
             <p>
-              Units of {grape.name} required:{' '}
-              {integerString(GRAPES_REQUIRED_FOR_WINE)} (available:{' '}
-              {integerString(quantityOfGrape)})
+              所需{grape.name}：{integerString(GRAPES_REQUIRED_FOR_WINE)}
+              （现有：
+              {integerString(quantityOfGrape)}）
             </p>
             <p>
-              Units of {yeast.name} required:{' '}
-              {integerString(getYeastRequiredForWine(wineVariety) * quantity)}{' '}
-              (available: {integerString(quantityOfYeast)})
+              所需{yeast.name}：
+              {integerString(getYeastRequiredForWine(wineVariety) * quantity)}
+              （现有：{integerString(quantityOfYeast)}）
             </p>
-            <p>In cellar: {integerString(wineInstancesInCellar ?? 0)}</p>
+            <p>窖藏中：{integerString(wineInstancesInCellar ?? 0)}</p>
           </>
         }
       ></CardHeader>
@@ -128,7 +128,7 @@ export const WineRecipe = ({ wineVariety }: { wineVariety: grapeVariety }) => {
           disabled={disableMakeButton}
           onClick={handleMakeWine}
         >
-          Make
+          酿造
         </Button>
         <QuantityInput
           handleSubmit={handleMakeWine}

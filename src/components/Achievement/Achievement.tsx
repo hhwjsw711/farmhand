@@ -39,7 +39,7 @@ const Achievement = ({
         {...{
           avatar: isComplete ? <BeenhereIcon /> : <AssignmentLateIcon />,
           title: name,
-          subheader: <p>Reward: {rewardDescription}</p>,
+          subheader: <p>奖励：{rewardDescription}</p>,
         }}
       />
       <CardContent>

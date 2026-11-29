@@ -57,12 +57,12 @@ describe('<UpgradePurchase />', () => {
     })
 
     test('it displays the ingredients required to craft the upgrade', () => {
-      expect(screen.getByText('Ingredients required:')).toBeInTheDocument()
+      expect(screen.getByText('所需原料：')).toBeInTheDocument()
     })
 
     test('it contains an action to craft the upgrade', () => {
       expect(
-        screen.getByRole('button', { name: /Upgrade Tool/ })
+        screen.getByRole('button', { name: /升级工具/ })
       ).toBeInTheDocument()
     })
   })
