@@ -66,7 +66,7 @@ export const useFarmhandDayAdvancement = (
 
         if (Object.keys(positions).length) {
           serverMessages.push({
-            message: POSITIONS_POSTED_NOTIFICATION('', 'You', positions),
+            message: POSITIONS_POSTED_NOTIFICATION('', '你', positions),
             severity: 'info',
           })
 
