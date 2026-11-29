@@ -96,7 +96,7 @@ const Recipe = ({
           subheader: (
             <>
               <p>卖价：{dollarString(itemsMap[id].value)}</p>
-              <p>库存数量：{integerString(playerInventoryQuantities[id])}</p>
+              <p>持有：{integerString(playerInventoryQuantities[id])}</p>
               <IngredientsList
                 {...{
                   playerInventoryQuantities,

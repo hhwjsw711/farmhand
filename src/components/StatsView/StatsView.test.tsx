@@ -181,9 +181,9 @@ test('displays 7-day profit average', () => {
 test('displays record 7-day profit average', () => {
   render(<StatsView {...defaultProps} />)
 
-  expect(screen.getByText('纪录 7 日平均利润')).toBeInTheDocument()
+  expect(screen.getByText('7 日平均利润纪录')).toBeInTheDocument()
   // Find the row with the record 7-day average and check its value
-  const recordProfitRow = screen.getByText('纪录 7 日平均利润').closest('tr')
+  const recordProfitRow = screen.getByText('7 日平均利润纪录').closest('tr')
 
   expect(recordProfitRow).toHaveTextContent('$250.00')
 })

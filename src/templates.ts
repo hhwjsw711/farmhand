@@ -74,7 +74,7 @@ export const FERTILIZERS_PRODUCED = (
 }
 
 export const COW_ATTRITION_MESSAGE = (_: any, cow: farmhand.cow): string =>
-  `${cow.name} 因长期吃不饱，饿跑了！`
+  `${cow.name}因长期吃不饱，饿跑了！`
 
 export const COW_BORN_MESSAGE = (
   _: any,
@@ -82,7 +82,7 @@ export const COW_BORN_MESSAGE = (
   parentCow2: farmhand.cow,
   offspringCow: farmhand.cow
 ): string =>
-  `${parentCow1.name} 和 ${parentCow2.name} 生下了一头小牛：${offspringCow.name}！欢迎来到这个世界，${offspringCow.name}！`
+  `${parentCow1.name}和${parentCow2.name}生下了一头小牛：${offspringCow.name}！欢迎来到这个世界，${offspringCow.name}！`
 
 export const RECIPE_LEARNED = (_: any, recipe: farmhand.recipe): string =>
   `你学会了一道新配方：**${recipe.name}**！`
@@ -199,7 +199,7 @@ export const POSITIONS_POSTED_NOTIFICATION = (
     (positions[itemId] > 0 ? positivePositions : negativePositions).push(itemId)
   )
 
-  const chunks = positionKeys.length ? [`${who} 扰动了市场！\n`] : []
+  const chunks = positionKeys.length ? [`${who} 影响了市场！\n`] : []
 
   if (positivePositions.length) {
     chunks.push('价格上涨：')
@@ -274,11 +274,11 @@ export const COW_TRADED_NOTIFICATION = (
   playerId: string,
   allowCustomPeerCowNames: boolean
 ): string =>
-  `你用 ${getCowDisplayName(
+  `你用${getCowDisplayName(
     cowTradedAway,
     playerId,
     allowCustomPeerCowNames
-  )} 换来了 ${getCowDisplayName(
+  )}换来了${getCowDisplayName(
     cowReceived,
     playerId,
     allowCustomPeerCowNames
@@ -291,7 +291,7 @@ export const FERMENTED_CROP_NAME = (_: any, item: farmhand.item): string =>
   `发酵${item.name}`
 
 export const KEG_SPOILED_MESSAGE = (_: any, keg: farmhand.keg): string =>
-  `糟糕！你的 ${FERMENTED_CROP_NAME(_, itemsMap[keg.itemId])} 变质了！`
+  `糟糕！你的${FERMENTED_CROP_NAME(_, itemsMap[keg.itemId])}变质了！`
 
 export const KEGS_READY_TO_SELL = (
   _: any,

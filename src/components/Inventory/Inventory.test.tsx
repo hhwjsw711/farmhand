@@ -73,7 +73,7 @@ describe('Inventory Component', () => {
 
       render(<StubInventory items={items} selectedCategories={[]} />)
 
-      const searchInput = screen.getByPlaceholderText('搜索库存…')
+      const searchInput = screen.getByPlaceholderText('搜索背包…')
 
       fireEvent.change(searchInput, { target: { value: '胡萝卜' } })
 
@@ -182,7 +182,7 @@ describe('Inventory Component', () => {
         />
       )
 
-      const searchBar = screen.getByPlaceholderText('搜索库存…')
+      const searchBar = screen.getByPlaceholderText('搜索背包…')
 
       expect(searchBar).toBeInTheDocument()
     })

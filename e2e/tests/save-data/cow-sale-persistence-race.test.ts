@@ -13,34 +13,34 @@ test('a cow sale immediately followed by ending the day is persisted correctly',
   // The crops-mature fixture has > $100k
   await loadFixture(page, 'crops-mature')
 
-  await page.getByText(': Home').click()
-  await page.getByRole('option', { name: ': Shop' }).click()
-  await page.getByRole('tab', { name: 'Upgrades' }).click()
+  await page.getByText(': 主页').click()
+  await page.getByRole('option', { name: ': 商店' }).click()
+  await page.getByRole('tab', { name: '升级' }).click()
   await page
     .locator('li')
-    .filter({ hasText: 'Buy cow pen' })
-    .getByRole('button', { name: 'Buy' })
+    .filter({ hasText: '购买牛棚' })
+    .getByRole('button', { name: '购买' })
     .click()
 
-  await page.getByText(': Shop').click()
-  await page.getByRole('option', { name: ': Cows' }).click()
-  await page.getByRole('button', { name: 'Buy' }).first().click()
+  await page.getByText(': 商店').click()
+  await page.getByRole('option', { name: ': 牛棚' }).click()
+  await page.getByRole('button', { name: '购买' }).first().click()
 
-  const sellButton = page.getByRole('button', { name: 'Sell' })
+  const sellButton = page.getByRole('button', { name: '出售' })
   await expect(sellButton).toBeVisible()
 
   // Sell, then immediately end the day without waiting for the sale to
   // settle first.
   await sellButton.click()
-  await page.getByRole('button', { name: 'End the day to save your' }).click()
+  await page.getByRole('button', { name: '结束这一天：保存进度并推进' }).click()
 
-  await expect(page.getByText('Progress saved!')).toBeVisible()
+  await expect(page.getByText('进度已保存！')).toBeVisible()
 
   await page.reload()
 
   // The current view (Cows) is restored automatically from the URL hash on
   // reload, so no need to navigate there again.
-  await expect(page.getByRole('button', { name: 'Sell' })).not.toBeVisible()
+  await expect(page.getByRole('button', { name: '出售' })).not.toBeVisible()
 })
 
 test('a cow sale immediately followed by an end-of-day server error is still persisted correctly', async ({
@@ -48,33 +48,33 @@ test('a cow sale immediately followed by an end-of-day server error is still per
 }) => {
   await loadFixture(page, 'crops-mature')
 
-  await page.getByRole('checkbox', { name: 'Play online' }).check()
-  await expect(page.getByText('Connected to room global!')).toBeInViewport({
+  await page.getByRole('checkbox', { name: '联机游戏' }).check()
+  await expect(page.getByText('已连接到房间 global！')).toBeInViewport({
     timeout: 10_000,
   })
 
-  await page.getByText(': Home').click()
-  await page.getByRole('option', { name: ': Shop' }).click()
-  await page.getByRole('tab', { name: 'Upgrades' }).click()
+  await page.getByText(': 主页').click()
+  await page.getByRole('option', { name: ': 商店' }).click()
+  await page.getByRole('tab', { name: '升级' }).click()
   await page
     .locator('li')
-    .filter({ hasText: 'Buy cow pen' })
-    .getByRole('button', { name: 'Buy' })
+    .filter({ hasText: '购买牛棚' })
+    .getByRole('button', { name: '购买' })
     .click()
 
-  await page.getByText(': Shop').click()
-  await page.getByRole('option', { name: ': Cows' }).click()
-  await page.getByRole('button', { name: 'Buy' }).first().click()
+  await page.getByText(': 商店').click()
+  await page.getByRole('option', { name: ': 牛棚' }).click()
+  await page.getByRole('button', { name: '购买' }).first().click()
 
-  const sellButton = page.getByRole('button', { name: 'Sell' })
+  const sellButton = page.getByRole('button', { name: '出售' })
   await expect(sellButton).toBeVisible()
 
   await simulateServerError(page, '**/post-day-results*')
 
   await sellButton.click()
-  await page.getByRole('button', { name: 'End the day to save your' }).click()
+  await page.getByRole('button', { name: '结束这一天：保存进度并推进' }).click()
 
-  await page.getByRole('button', { name: "Open Farmer's Log (l)" }).click()
+  await page.getByRole('button', { name: '打开农夫日志 (l)' }).click()
   await expect(page.locator('#root')).toContainText(
     'There was an issue connecting to the server. Please try again in a moment.',
     { timeout: 10_000 }
@@ -84,5 +84,5 @@ test('a cow sale immediately followed by an end-of-day server error is still per
 
   // The current view (Cows) is restored automatically from the URL hash on
   // reload, so no need to navigate there again.
-  await expect(page.getByRole('button', { name: 'Sell' })).not.toBeVisible()
+  await expect(page.getByRole('button', { name: '出售' })).not.toBeVisible()
 })

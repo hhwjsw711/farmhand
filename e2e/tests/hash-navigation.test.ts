@@ -13,7 +13,7 @@ const goToView = async (page: Page, viewName: string) => {
 test('reloading the page keeps the current view', async ({ page }) => {
   await loadFixture(page, 'bottom-navigation-all-views')
 
-  await goToView(page, 'Workshop')
+  await goToView(page, '工坊')
   await expect(page.locator('.Workshop')).toBeVisible()
 
   await page.reload()
@@ -26,17 +26,17 @@ test('reloading the page keeps the current tab on a tabbed screen', async ({
 }) => {
   await loadFixture(page, 'bottom-navigation-all-views')
 
-  await goToView(page, 'Shop')
-  await page.getByRole('tab', { name: 'Upgrades' }).click()
+  await goToView(page, '商店')
+  await page.getByRole('tab', { name: '升级' }).click()
   await expect(
-    page.getByRole('tab', { name: 'Upgrades', selected: true })
+    page.getByRole('tab', { name: '升级', selected: true })
   ).toBeVisible()
 
   await page.reload()
 
   await expect(page.locator('.Shop')).toBeVisible()
   await expect(
-    page.getByRole('tab', { name: 'Upgrades', selected: true })
+    page.getByRole('tab', { name: '升级', selected: true })
   ).toBeVisible()
 })
 
@@ -53,16 +53,16 @@ test('the correct tab is still restored after a real reload where a save loads a
   // the reload below exercise this race for real.
   await loadFixture(page, 'bottom-navigation-all-views')
 
-  await goToView(page, 'Shop')
-  await page.getByRole('tab', { name: 'Upgrades' }).click()
-  await page.getByRole('button', { name: 'End the day to save your' }).click()
+  await goToView(page, '商店')
+  await page.getByRole('tab', { name: '升级' }).click()
+  await page.getByRole('button', { name: '结束这一天：保存进度并推进' }).click()
 
   await page.reload()
 
   await expect(page.locator('.Shop')).toBeVisible()
-  await expect(page.getByRole('tab', { name: 'Saplings' })).toBeVisible()
+  await expect(page.getByRole('tab', { name: '树苗' })).toBeVisible()
   await expect(
-    page.getByRole('tab', { name: 'Upgrades', selected: true })
+    page.getByRole('tab', { name: '升级', selected: true })
   ).toBeVisible()
 })
 
@@ -71,11 +71,11 @@ test('tab= clears from the URL when navigating to a different view', async ({
 }) => {
   await loadFixture(page, 'bottom-navigation-all-views')
 
-  await goToView(page, 'Shop')
-  await page.getByRole('tab', { name: 'Upgrades' }).click()
-  expect(page.url()).toContain('tab=Upgrades')
+  await goToView(page, '商店')
+  await page.getByRole('tab', { name: '升级' }).click()
+  expect(page.url()).toContain('tab=升级')
 
-  await goToView(page, 'Field')
+  await goToView(page, '田地')
 
   expect(page.url()).not.toContain('tab=')
 })
@@ -85,10 +85,10 @@ test('the browser back button returns to the previous view instead of leaving th
 }) => {
   await loadFixture(page, 'bottom-navigation-all-views')
 
-  await goToView(page, 'Shop')
+  await goToView(page, '商店')
   await expect(page.locator('.Shop')).toBeVisible()
 
-  await goToView(page, 'Workshop')
+  await goToView(page, '工坊')
   await expect(page.locator('.Workshop')).toBeVisible()
 
   await page.goBack()
@@ -106,8 +106,8 @@ test('the browser forward button re-applies a view that was backed away from', a
 }) => {
   await loadFixture(page, 'bottom-navigation-all-views')
 
-  await goToView(page, 'Shop')
-  await goToView(page, 'Workshop')
+  await goToView(page, '商店')
+  await goToView(page, '工坊')
 
   await page.goBack()
   await expect(page.locator('.Shop')).toBeVisible()
@@ -133,13 +133,13 @@ test('navigating to a different view preserves an existing online-room hash path
     )
   })
 
-  await goToView(page, 'Shop')
-  await page.getByRole('tab', { name: 'Upgrades' }).click()
+  await goToView(page, '商店')
+  await page.getByRole('tab', { name: '升级' }).click()
 
   const url = new URL(page.url())
   const [hashPath, hashQuery] = url.hash.slice(1).split('?')
 
   expect(hashPath).toEqual('online/test-room')
   expect(new URLSearchParams(hashQuery).get('view')).toEqual('SHOP')
-  expect(new URLSearchParams(hashQuery).get('tab')).toEqual('Upgrades')
+  expect(new URLSearchParams(hashQuery).get('tab')).toEqual('升级')
 })

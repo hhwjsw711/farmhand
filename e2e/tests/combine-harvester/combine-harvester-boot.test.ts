@@ -15,19 +15,17 @@ test('auto-harvests on boot even with no pending day notifications', async ({
 }) => {
   await loadFixture(page, 'combine-harvester-purchased')
 
-  await page.getByText(': Home').click()
-  await page.getByRole('option', { name: ': Field' }).click()
-  await page
-    .getByRole('checkbox', { name: 'Automatically harvest crops' })
-    .check()
+  await page.getByText(': 主页').click()
+  await page.getByRole('option', { name: ': 田地' }).click()
+  await page.getByRole('checkbox', { name: '每天开始时自动收割作物' }).check()
 
   await expect(page.locator('.Plot').first()).toMatchAriaSnapshot(`
     - img "Carrot"
   `)
 
-  await page.getByRole('button', { name: 'View Settings (comma)' }).click()
-  await page.getByRole('button', { name: 'Save Game' }).click()
-  await expect(page.getByText('Progress saved!')).toBeVisible()
+  await page.getByRole('button', { name: '查看设置 (逗号键)' }).click()
+  await page.getByRole('button', { name: '保存游戏' }).click()
+  await expect(page.getByText('进度已保存！')).toBeVisible()
 
   await page.reload()
 

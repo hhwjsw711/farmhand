@@ -211,7 +211,7 @@ export const StatsView = ({
           </TableRow>
           <TableRow>
             <TableCell {...{ component: 'th', scope: 'row' }}>
-              纪录 {DAILY_FINANCIAL_HISTORY_RECORD_LENGTH} 日平均利润
+              {DAILY_FINANCIAL_HISTORY_RECORD_LENGTH} 日平均利润纪录
             </TableCell>
             <TableCell align="right">
               {moneyString(record7dayProfitAverage)}

@@ -39,7 +39,7 @@ export const RandomSeedInput = ({
       <TextField
         value={seed}
         variant="outlined"
-        label="Random number seed"
+        label="随机数种子"
         onChange={handleChange}
         inputProps={{
           maxLength: 30,

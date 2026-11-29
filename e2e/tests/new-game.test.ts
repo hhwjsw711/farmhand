@@ -6,6 +6,6 @@ test('shows new game notifications', async ({ page }) => {
   await openPage(page)
 
   await expect(
-    page.getByText('You took out a new loan. Your current balance is $500.00.')
+    page.getByText('你新借了一笔贷款，当前余额为 $500.00。')
   ).toBeInViewport()
 })

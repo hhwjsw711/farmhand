@@ -14,7 +14,7 @@ test('should have random price events upon ending day', async ({ page }) => {
   await queueRandomNumbers(page, randomStream.PRICE_EVENT_CROP, [0])
   await queueRandomNumbers(page, randomStream.PRICE_EVENT_TYPE, [0])
 
-  await page.getByRole('button', { name: 'End the day to save your' }).click()
+  await page.getByRole('button', { name: '结束这一天：保存进度并推进' }).click()
 
   await expect(page.locator('#root')).toContainText(
     'Carrot prices have bottomed out! Avoid selling them until prices return to normal.'

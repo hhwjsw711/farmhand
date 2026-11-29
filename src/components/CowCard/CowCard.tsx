@@ -355,7 +355,7 @@ export const CowCard = ({
                   variant: 'contained',
                 }}
               >
-                卖出
+                出售
               </Button>
             </>
           )}

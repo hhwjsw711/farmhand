@@ -12,9 +12,8 @@ export const LIGHTNING_ROD_DESTROYED_MESSAGE =
 export const LIGHTNING_ROD_REPLANTED_MESSAGE =
   '夜里起了风暴！你的避雷针遭受了致命一击，但一道彩虹之力立刻原地补种了新的避雷针！'
 export const FARM_PRODUCTS_TOOLTIP_TEXT =
-  '此数值仅包含已种植作物、加工品和畜产品的销售收入。'
-export const COW_SOLD_TOOLTIP_TEXT =
-  '此数值仅包含你并非最初买主的牛只（即转手卖出的部分）。'
+  '此数值仅统计自种作物、加工品和畜产品的销售收入。'
+export const COW_SOLD_TOOLTIP_TEXT = '此数值仅统计你并非最初买主的牛。'
 export const DATA_DELETED = '本地游戏数据已删除。'
 export const INVALID_DATA_PROVIDED = '提供的游戏数据无效。'
 export const UPDATE_AVAILABLE = '游戏有可用更新！刷新页面即可查看新内容。'

@@ -19,16 +19,14 @@ test('falls back to the current room, not the default room, when the URL omits i
   // "party-room" - checking online first would connect to the default room
   // ("global") momentarily, leaving a lingering "Connected to room global!"
   // toast that would otherwise be mistaken for a real fallback-to-default.
-  await page.getByLabel('Room name').fill('party-room')
-  await page.getByLabel('Room name').press('Enter')
+  await page.getByLabel('房间名').fill('party-room')
+  await page.getByLabel('房间名').press('Enter')
 
-  await expect(page.getByText('Connected to room party-room!')).toBeInViewport({
+  await expect(page.getByText('已连接到房间 party-room！')).toBeInViewport({
     timeout: 10_000,
   })
-  await expect(
-    page.getByRole('checkbox', { name: 'Play online' })
-  ).toBeChecked()
-  await expect(page.getByLabel('Room name')).toHaveValue('party-room')
+  await expect(page.getByRole('checkbox', { name: '联机游戏' })).toBeChecked()
+  await expect(page.getByLabel('房间名')).toHaveValue('party-room')
 
   // Drop the room segment from the URL without a full page navigation (a
   // real page.goto/reload would re-derive state from scratch and always
@@ -39,6 +37,6 @@ test('falls back to the current room, not the default room, when the URL omits i
 
   // The room should still reflect the app's own state ("party-room"), not
   // have reverted to the default room just because the URL segment vanished.
-  await expect(page.getByLabel('Room name')).toHaveValue('party-room')
-  await expect(page.getByText('Connected to room global!')).not.toBeVisible()
+  await expect(page.getByLabel('房间名')).toHaveValue('party-room')
+  await expect(page.getByText('已连接到房间 global！')).not.toBeVisible()
 })

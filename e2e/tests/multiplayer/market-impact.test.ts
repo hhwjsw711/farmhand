@@ -5,15 +5,15 @@ import { openPage } from '../../test-utils/open-page.js'
 test('can go online', async ({ page }) => {
   await openPage(page)
 
-  await page.getByRole('checkbox', { name: 'Play online' }).check()
+  await page.getByRole('checkbox', { name: '联机游戏' }).check()
 
-  await expect(page.getByText('Connected to room global!')).toBeInViewport({
+  await expect(page.getByText('已连接到房间 global！')).toBeInViewport({
     timeout: 10_000,
   })
 
-  await page.getByText(': Home').click()
-  await page.getByRole('option', { name: ': Shop' }).click()
-  await page.getByRole('button', { name: 'Buy' }).click()
-  await page.getByRole('button', { name: 'End the day to save your' }).click()
-  await expect(page.locator('#root')).toContainText('You impacted the market!')
+  await page.getByText(': 主页').click()
+  await page.getByRole('option', { name: ': 商店' }).click()
+  await page.getByRole('button', { name: '购买' }).click()
+  await page.getByRole('button', { name: '结束这一天：保存进度并推进' }).click()
+  await expect(page.locator('#root')).toContainText('影响了市场！')
 })

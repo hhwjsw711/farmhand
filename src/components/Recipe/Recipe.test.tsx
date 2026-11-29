@@ -111,7 +111,7 @@ test('displays current inventory quantity', () => {
     />
   )
 
-  expect(screen.getByText(/库存数量：5/)).toBeInTheDocument()
+  expect(screen.getByText(/持有：5/)).toBeInTheDocument()
 })
 
 test('displays make button', () => {

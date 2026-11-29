@@ -25,12 +25,12 @@ test('winning a match pays out double the wager and unlocks the first-match achi
 
   await page.getByRole('button', { name: 'End turn' }).click()
 
-  await expect(page.getByText('You won $100.00!')).toBeVisible()
+  await expect(page.getByText('你赢得了 $100.00！')).toBeVisible()
   // $500 (fixture) + $100 (payout) + $100 (the achievement's own reward,
   // triggered by the same match settling - see 'farmhand-shuffle-first-match'
   // in src/data/achievements.ts) = $700.
   await expect(page.locator('.money-display')).toHaveText('$700.00')
-  await expect(page.getByText('Shuffle Up and Deal')).toBeVisible()
+  await expect(page.getByText('洗牌开局')).toBeVisible()
 })
 
 test('losing a match does not pay out and still unlocks the first-match achievement', async ({
@@ -63,7 +63,7 @@ test('losing a match does not pay out and still unlocks the first-match achievem
   // long the bot's turn takes depends on the cards in the fixture's match.
   await expect(async () => {
     await page.clock.runFor(500)
-    await expect(page.getByText('You lost your $50.00 wager.')).toBeVisible({
+    await expect(page.getByText('你输掉了 $50.00 注金。')).toBeVisible({
       timeout: 250,
     })
   }).toPass({ timeout: 60_000 })
@@ -73,5 +73,5 @@ test('losing a match does not pay out and still unlocks the first-match achievem
   // src/data/achievements.ts) = $600. No further deduction: the wager was
   // already spent when it was placed.
   await expect(page.locator('.money-display')).toHaveText('$600.00')
-  await expect(page.getByText('Shuffle Up and Deal')).toBeVisible()
+  await expect(page.getByText('洗牌开局')).toBeVisible()
 })

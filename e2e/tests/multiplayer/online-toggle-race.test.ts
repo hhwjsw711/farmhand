@@ -12,18 +12,16 @@ test('going online does not revert to offline before the router catches up', asy
 }) => {
   await openPage(page)
 
-  await page.getByRole('checkbox', { name: 'Play online' }).check()
+  await page.getByRole('checkbox', { name: '联机游戏' }).check()
 
-  await expect(page.getByText('Connected to room global!')).toBeInViewport({
+  await expect(page.getByText('已连接到房间 global！')).toBeInViewport({
     timeout: 10_000,
   })
 
   // The connection should hold, not flicker back to offline immediately
   // after connecting.
-  await expect(page.getByText('You are now playing offline.')).not.toBeVisible()
-  await expect(
-    page.getByRole('checkbox', { name: 'Play online' })
-  ).toBeChecked()
+  await expect(page.getByText('你已切换到离线模式。')).not.toBeVisible()
+  await expect(page.getByRole('checkbox', { name: '联机游戏' })).toBeChecked()
 
   // The URL should have settled on the online route, not reverted.
   expect(page.url()).toContain('online')
@@ -34,7 +32,7 @@ test('rapidly toggling online/offline settles on the last requested state', asyn
 }) => {
   await openPage(page)
 
-  const onlineToggle = page.getByRole('checkbox', { name: 'Play online' })
+  const onlineToggle = page.getByRole('checkbox', { name: '联机游戏' })
 
   await onlineToggle.check()
   await onlineToggle.uncheck()
@@ -42,7 +40,7 @@ test('rapidly toggling online/offline settles on the last requested state', asyn
 
   // The final state requested was "online" - the app should settle there
   // rather than getting stuck mid-toggle or reverting to offline.
-  await expect(page.getByText('Connected to room global!')).toBeInViewport({
+  await expect(page.getByText('已连接到房间 global！')).toBeInViewport({
     timeout: 10_000,
   })
   await expect(onlineToggle).toBeChecked()

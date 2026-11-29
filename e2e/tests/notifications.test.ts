@@ -19,7 +19,7 @@ const showNotification = (
 ) => setFarmhandState(page, { latestNotification: { message, severity } })
 
 const endDay = (page: import('@playwright/test').Page) =>
-  page.getByRole('button', { name: 'End the day to save your' }).click()
+  page.getByRole('button', { name: '结束这一天：保存进度并推进' }).click()
 
 test('does not stack duplicate toasts when the same notification is triggered rapidly', async ({
   page,
@@ -42,7 +42,7 @@ test('does not stack duplicate toasts when the same notification is triggered ra
     await endDay(page)
   }
 
-  await expect(page.getByText('Progress saved!')).toHaveCount(1)
+  await expect(page.getByText('进度已保存！')).toHaveCount(1)
 })
 
 test('shows two different notifications concurrently rather than over-deduping', async ({
@@ -65,8 +65,8 @@ test('clears a notification after its display duration elapses without crashing 
 
   await openPage(page)
 
-  await showNotification(page, 'Progress saved!')
-  await expect(page.getByText('Progress saved!')).toBeVisible()
+  await showNotification(page, '进度已保存！')
+  await expect(page.getByText('进度已保存！')).toBeVisible()
 
   // The page's clock is virtualized (see openPage), so this jumps the
   // notification's own auto-hide timer forward instead of a real
@@ -74,7 +74,7 @@ test('clears a notification after its display duration elapses without crashing 
   // notification's actual configured duration.
   await page.clock.fastForward(NOTIFICATION_DURATION + 1000)
 
-  await expect(page.getByText('Progress saved!')).toBeHidden()
+  await expect(page.getByText('进度已保存！')).toBeHidden()
   expect(pageErrors).toEqual([])
 
   // Confirm the app is still responsive afterward, not wedged - a new

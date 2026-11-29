@@ -103,7 +103,7 @@ export function Keg({ keg }: { keg: farmhand.keg }) {
             disabled: !canBeSold,
           }}
         >
-          卖出
+          出售
         </Button>
         {!canBeSold ? (
           <Button

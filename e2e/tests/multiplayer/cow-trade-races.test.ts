@@ -4,7 +4,7 @@ import { loadFixture } from '../../test-utils/load-fixture.js'
 import { openPage } from '../../test-utils/open-page.js'
 import { Monitor } from '../../test-utils/monitor.js'
 
-const TRADE_BUTTON_NAME = 'The game will be saved when the trade is completed.'
+const TRADE_BUTTON_NAME = '交易完成时会自动保存游戏。'
 
 test("trading uses the requester's latest offered cow, not a stale one", async ({
   browser,
@@ -36,49 +36,45 @@ test("trading uses the requester's latest offered cow, not a stale one", async (
   await loadFixture(page1, 'trade-player-1-two-cows')
   await loadFixture(page2, 'trade-player-2')
 
-  await page1
-    .getByRole('checkbox', { name: 'Play online' })
-    .check({ force: true })
-  await page2
-    .getByRole('checkbox', { name: 'Play online' })
-    .check({ force: true })
+  await page1.getByRole('checkbox', { name: '联机游戏' }).check({ force: true })
+  await page2.getByRole('checkbox', { name: '联机游戏' }).check({ force: true })
 
-  await expect(page1.getByText('Connected to room global!')).toBeInViewport({
+  await expect(page1.getByText('已连接到房间 global！')).toBeInViewport({
     timeout: 30_000,
   })
-  await expect(page2.getByText('Connected to room global!')).toBeInViewport({
+  await expect(page2.getByText('已连接到房间 global！')).toBeInViewport({
     timeout: 30_000,
   })
 
   await expect(
-    page1.getByRole('button', { name: 'Connected players: 2' })
+    page1.getByRole('button', { name: '已连接玩家：2' })
   ).toBeVisible({ timeout: 30_000 })
   await expect(
-    page2.getByRole('button', { name: 'Connected players: 2' })
+    page2.getByRole('button', { name: '已连接玩家：2' })
   ).toBeVisible({ timeout: 30_000 })
 
   // Player 2 offers their only cow (MooMoo).
-  await page2.getByText(': Home').click()
-  await page2.getByRole('option', { name: ': Cows' }).click()
-  await page2.getByRole('button', { name: 'Offer' }).click()
+  await page2.getByText(': 主页').click()
+  await page2.getByRole('option', { name: ': 牛棚' }).click()
+  await page2.getByRole('button', { name: '挂牌' }).click()
 
   // Player 1 offers Bessie first... (cow names render as editable <input>
   // values, not text nodes, so scope by the input's value rather than
   // hasText, which only matches rendered text content)
-  await page1.getByText(': Home').click()
-  await page1.getByRole('option', { name: ': Cows' }).click()
+  await page1.getByText(': 主页').click()
+  await page1.getByRole('option', { name: ': 牛棚' }).click()
   await page1
     .locator('.CowCard')
     .filter({ has: page1.locator('input[value="Bessie"]') })
-    .getByRole('button', { name: 'Offer' })
+    .getByRole('button', { name: '挂牌' })
     .click()
 
   // Wait for Player 1 to see Player 2's (throttled) offer before trading.
-  await page1.getByRole('button', { name: /Connected players/i }).click()
+  await page1.getByRole('button', { name: /已连接玩家/i }).click()
   await expect(
     page1.getByRole('button', { name: TRADE_BUTTON_NAME, exact: true })
   ).toBeVisible({ timeout: 20_000 })
-  await page1.getByRole('button', { name: 'Close' }).click()
+  await page1.getByRole('button', { name: '关闭' }).click()
 
   // ...then switches to offering Daisy immediately before initiating the
   // trade. This is Player 1's own local state - it doesn't depend on the
@@ -86,10 +82,10 @@ test("trading uses the requester's latest offered cow, not a stale one", async (
   await page1
     .locator('.CowCard')
     .filter({ has: page1.locator('input[value="Daisy"]') })
-    .getByRole('button', { name: 'Offer' })
+    .getByRole('button', { name: '挂牌' })
     .click()
 
-  await page1.getByRole('button', { name: /Connected players/i }).click()
+  await page1.getByRole('button', { name: /已连接玩家/i }).click()
   await expect(
     page1.getByRole('button', { name: TRADE_BUTTON_NAME, exact: true })
   ).toBeVisible({ timeout: 20_000 })
@@ -141,38 +137,34 @@ test('a trade request for a cow that is no longer offered is rejected and unbloc
   await loadFixture(page1, 'trade-player-1')
   await loadFixture(page2, 'trade-player-2')
 
-  await page1
-    .getByRole('checkbox', { name: 'Play online' })
-    .check({ force: true })
-  await page2
-    .getByRole('checkbox', { name: 'Play online' })
-    .check({ force: true })
+  await page1.getByRole('checkbox', { name: '联机游戏' }).check({ force: true })
+  await page2.getByRole('checkbox', { name: '联机游戏' }).check({ force: true })
 
-  await expect(page1.getByText('Connected to room global!')).toBeInViewport({
+  await expect(page1.getByText('已连接到房间 global！')).toBeInViewport({
     timeout: 30_000,
   })
-  await expect(page2.getByText('Connected to room global!')).toBeInViewport({
+  await expect(page2.getByText('已连接到房间 global！')).toBeInViewport({
     timeout: 30_000,
   })
 
   await expect(
-    page1.getByRole('button', { name: 'Connected players: 2' })
+    page1.getByRole('button', { name: '已连接玩家：2' })
   ).toBeVisible({ timeout: 30_000 })
 
   // Player 1 offers a cow (the trade target); Player 2 will be the
   // requester whose request ends up unavailable.
-  await page1.getByText(': Home').click()
-  await page1.getByRole('option', { name: ': Cows' }).click()
+  await page1.getByText(': 主页').click()
+  await page1.getByRole('option', { name: ': 牛棚' }).click()
   const bessieCard = page1
     .locator('.CowCard')
     .filter({ has: page1.locator('input[value="Bessie"]') })
-  await bessieCard.getByRole('button', { name: 'Offer' }).click()
+  await bessieCard.getByRole('button', { name: '挂牌' }).click()
 
-  await page2.getByText(': Home').click()
-  await page2.getByRole('option', { name: ': Cows' }).click()
-  await page2.getByRole('button', { name: 'Offer' }).click()
+  await page2.getByText(': 主页').click()
+  await page2.getByRole('option', { name: ': 牛棚' }).click()
+  await page2.getByRole('button', { name: '挂牌' }).click()
 
-  await page2.getByRole('button', { name: /Connected players/i }).click()
+  await page2.getByRole('button', { name: /已连接玩家/i }).click()
   const tradeButton = page2.getByRole('button', {
     name: TRADE_BUTTON_NAME,
     exact: true,
@@ -195,9 +187,9 @@ test('a trade request for a cow that is no longer offered is rejected and unbloc
   // the app ends up unblocked with an error notification, not stuck.
   await tradeButton.click()
 
-  await expect(
-    page2.getByText('The requested cow is no longer available.')
-  ).toBeVisible({ timeout: 15_000 })
+  await expect(page2.getByText('你要的这头牛已经不在可交易状态。')).toBeVisible(
+    { timeout: 15_000 }
+  )
   await expect(page2.locator('.farmhand-root')).not.toHaveClass(/block-input/)
 
   await context1.close()

@@ -45,7 +45,7 @@ describe('FermentationRecipeList', () => {
 
     render(<FermentationRecipeListStub levelEntitlements={levelEntitlements} />)
     const header = screen.getByText(
-      `Available Fermentation Recipes (0 / ${totalFermentableItems})`
+      `可发酵配方（0 / ${totalFermentableItems}）`
     )
 
     expect(header).toBeInTheDocument()
@@ -60,7 +60,7 @@ describe('FermentationRecipeList', () => {
       getCropsAvailableToFerment(levelEntitlements)
 
     const header = screen.getByText(
-      `Available Fermentation Recipes (${cropsAvailableToFerment.length} / ${totalFermentableItems})`
+      `可发酵配方（${cropsAvailableToFerment.length} / ${totalFermentableItems}）`
     )
 
     expect(header).toBeInTheDocument()
@@ -73,9 +73,7 @@ describe('FermentationRecipeList', () => {
 
     render(<FermentationRecipeListStub levelEntitlements={levelEntitlements} />)
 
-    const searchBar = screen.getByPlaceholderText(
-      'Search fermentation recipes...'
-    )
+    const searchBar = screen.getByPlaceholderText('搜索发酵配方…')
 
     expect(searchBar).toBeInTheDocument()
 
@@ -118,9 +116,7 @@ describe('FermentationRecipeList', () => {
 
     render(<FermentationRecipeListStub levelEntitlements={levelEntitlements} />)
 
-    const searchBar = screen.getByPlaceholderText(
-      'Search fermentation recipes...'
-    )
+    const searchBar = screen.getByPlaceholderText('搜索发酵配方…')
 
     expect(searchBar).toBeInTheDocument()
 

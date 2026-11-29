@@ -43,14 +43,11 @@ export const FermentationRecipeList = () => {
   return (
     <>
       <h3>
-        Available Fermentation Recipes ({numberOfCropsAvailableToFerment} /{' '}
-        {totalFermentableItems})
+        可发酵配方（{numberOfCropsAvailableToFerment} / {totalFermentableItems}
+        ）
       </h3>
       {cropsAvailableToFerment.length > 0 && (
-        <SearchBar
-          placeholder="Search fermentation recipes..."
-          onSearch={setSearchQuery}
-        />
+        <SearchBar placeholder="搜索发酵配方…" onSearch={setSearchQuery} />
       )}
       {filteredCrops.length > 0 && (
         <ul className="card-list">

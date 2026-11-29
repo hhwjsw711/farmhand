@@ -15,8 +15,8 @@ const goToFarmhandShuffle = async (page: Page) => {
 // first keystroke replace the selection, which is native browser
 // behavior that happens before any of react-number-format's own caret
 // handling runs, so it's reliable regardless of that library's quirks.
-const typeWager = async (page: Page, digits: string) => {
-  const wagerInput = page.getByLabel('Wager')
+const type下注金额 = async (page: Page, digits: string) => {
+  const wagerInput = page.getByLabel('下注金额')
   await wagerInput.click()
   await wagerInput.press('Control+a')
   // `.fill()` doesn't trigger react-number-format's controlled-input
@@ -36,10 +36,10 @@ test('the wager form renders on the unlocked fixture', async ({ page }) => {
   // strict mode. The wager card's subheader text is unique.
   await expect(
     page.getByText(
-      'Wager money on a match. Winning gets you double your money back!'
+      '下注金额 money on a match. Winning gets you double your money back!'
     )
   ).toBeVisible()
-  await expect(page.getByRole('button', { name: 'Start Match' })).toBeVisible()
+  await expect(page.getByRole('button', { name: '开始对局' })).toBeVisible()
 })
 
 test('the wager field refuses to accept more than the player currently has', async ({
@@ -59,13 +59,13 @@ test('the wager field refuses to accept more than the player currently has', asy
   // invariant that actually matters - and that isAllowed exists to
   // guarantee - is that the parsed value never exceeds the player's
   // money, which is what keeps the submit button enabled.
-  const wagerInput = await typeWager(page, '999999999')
+  const wagerInput = await type下注金额(page, '999999999')
 
   const value = await wagerInput.inputValue()
   const parsed = Number(value.replace(/[^0-9.]/g, ''))
   expect(parsed).toBeGreaterThan(0)
   expect(parsed).toBeLessThanOrEqual(500)
-  await expect(page.getByRole('button', { name: 'Start Match' })).toBeEnabled()
+  await expect(page.getByRole('button', { name: '开始对局' })).toBeEnabled()
 })
 
 test('placing a valid wager deducts it from the displayed money and mounts the embedded game', async ({
@@ -77,8 +77,8 @@ test('placing a valid wager deducts it from the displayed money and mounts the e
 
   await goToFarmhandShuffle(page)
 
-  await typeWager(page, '5')
-  await page.getByRole('button', { name: 'Start Match' }).click()
+  await type下注金额(page, '5')
+  await page.getByRole('button', { name: '开始对局' }).click()
 
   await expect(page.locator('.money-display')).toHaveText('$495.00')
   await expect(page.getByTestId('match')).toBeVisible()

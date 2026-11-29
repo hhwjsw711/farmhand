@@ -7,15 +7,15 @@ test('should plant an apple sapling in an empty forest plot', async ({
 }) => {
   await loadFixture(page, 'forest-tree-grown')
 
-  await page.getByText(': Home').click()
-  await page.getByRole('option', { name: ': Forest' }).click()
+  await page.getByText(': 主页').click()
+  await page.getByRole('option', { name: ': 森林' }).click()
 
   // forest[0] is [<grown apple tree>, null, null, null], so the second
   // .ForestPlot in DOM order (row-major) is the first empty plot.
   const targetPlot = page.locator('.ForestPlot').nth(1)
   await expect(targetPlot).toHaveClass(/is-empty/)
 
-  await page.getByRole('button', { name: 'Apple Sapling' }).click()
+  await page.getByRole('button', { name: '苹果树苗' }).click()
   await targetPlot.click()
 
   await expect(targetPlot).not.toHaveClass(/is-empty/)
@@ -23,19 +23,17 @@ test('should plant an apple sapling in an empty forest plot', async ({
 
   // The sapling was the player's only one, so it's gone from inventory and
   // the toolbelt no longer offers it.
-  await expect(
-    page.getByRole('button', { name: 'Apple Sapling' })
-  ).not.toBeVisible()
+  await expect(page.getByRole('button', { name: '苹果树苗' })).not.toBeVisible()
 })
 
 test('should harvest ripe fruit from a grown apple tree', async ({ page }) => {
   await loadFixture(page, 'forest-tree-grown')
 
-  await page.getByText(': Home').click()
-  await page.getByRole('option', { name: ': Forest' }).click()
+  await page.getByText(': 主页').click()
+  await page.getByRole('option', { name: ': 森林' }).click()
 
   // Picking fruit requires the Picker Pole to be the selected tool.
-  await page.getByRole('button', { name: /Select the picker pole/ }).click()
+  await page.getByRole('button', { name: /选择采摘杆/ }).click()
 
   const treePlot = page.locator('.ForestPlot').first()
   await expect(treePlot).toHaveClass(/can-be-harvested/)
@@ -44,7 +42,7 @@ test('should harvest ripe fruit from a grown apple tree', async ({ page }) => {
 
   await expect(treePlot).not.toHaveClass(/can-be-harvested/)
   await expect(
-    page.locator('.ContextPane').getByText('Apple', { exact: true })
+    page.locator('.ContextPane').getByText('苹果', { exact: true })
   ).toBeVisible()
 })
 
@@ -53,11 +51,11 @@ test('should regrow fruit after harvesting and be harvestable again', async ({
 }) => {
   await loadFixture(page, 'forest-tree-grown')
 
-  await page.getByText(': Home').click()
-  await page.getByRole('option', { name: ': Forest' }).click()
+  await page.getByText(': 主页').click()
+  await page.getByRole('option', { name: ': 森林' }).click()
 
   // Picking fruit requires the Picker Pole to be the selected tool.
-  await page.getByRole('button', { name: /Select the picker pole/ }).click()
+  await page.getByRole('button', { name: /选择采摘杆/ }).click()
 
   const treePlot = page.locator('.ForestPlot').first()
 
@@ -68,7 +66,9 @@ test('should regrow fruit after harvesting and be harvestable again', async ({
   // apple's fruitTimeline (src/data/trees/apple.ts) sums to 6 days before
   // the fruit is grown back and pickable again.
   for (let day = 0; day < 6; day++) {
-    await page.getByRole('button', { name: 'End the day to save your' }).click()
+    await page
+      .getByRole('button', { name: '结束这一天：保存进度并推进' })
+      .click()
   }
 
   await expect(treePlot).toHaveClass(/can-be-harvested/)
@@ -80,7 +80,7 @@ test('should regrow fruit after harvesting and be harvestable again', async ({
   // quantity input shows "<sell quantity> / <owned quantity>".
   const appleCard = page
     .locator('.ContextPane .Item')
-    .filter({ has: page.getByText('Apple', { exact: true }) })
+    .filter({ has: page.getByText('苹果', { exact: true }) })
 
   await expect(appleCard).toContainText('/2')
 })
@@ -90,15 +90,15 @@ test('should chop down a tree for wood, harvesting any ripe fruit as a bonus', a
 }) => {
   await loadFixture(page, 'forest-tree-grown')
 
-  await page.getByText(': Home').click()
-  await page.getByRole('option', { name: ': Forest' }).click()
+  await page.getByText(': 主页').click()
+  await page.getByRole('option', { name: ': 森林' }).click()
 
   const treePlot = page.locator('.ForestPlot').first()
   // Ripeness itself (unlike can-be-harvested) doesn't depend on which tool
   // is selected - confirms there's fruit for the axe to bonus-harvest below.
   await expect(treePlot.locator('.ForestTreeSprite.heartBeat')).toBeVisible()
 
-  await page.getByRole('button', { name: /Select the axe/ }).click()
+  await page.getByRole('button', { name: /选择斧头/ }).click()
   await treePlot.click()
 
   // The tree is gone entirely, not just its fruit.
@@ -107,10 +107,10 @@ test('should chop down a tree for wood, harvesting any ripe fruit as a bonus', a
 
   // The bonus fruit and the wood both landed in inventory.
   await expect(
-    page.locator('.ContextPane').getByText('Apple', { exact: true })
+    page.locator('.ContextPane').getByText('苹果', { exact: true })
   ).toBeVisible()
   await expect(
-    page.locator('.ContextPane').getByText('Wood', { exact: true })
+    page.locator('.ContextPane').getByText('木材', { exact: true })
   ).toBeVisible()
 })
 
@@ -122,16 +122,16 @@ test('should be able to plant a sapling in a plot right after chopping it with t
   // no-oping the plant click instead of planting.
   await loadFixture(page, 'forest-tree-grown')
 
-  await page.getByText(': Home').click()
-  await page.getByRole('option', { name: ': Forest' }).click()
+  await page.getByText(': 主页').click()
+  await page.getByRole('option', { name: ': 森林' }).click()
 
   const treePlot = page.locator('.ForestPlot').first()
 
-  await page.getByRole('button', { name: /Select the axe/ }).click()
+  await page.getByRole('button', { name: /选择斧头/ }).click()
   await treePlot.click()
   await expect(treePlot).toHaveClass(/is-empty/)
 
-  await page.getByRole('button', { name: 'Apple Sapling' }).click()
+  await page.getByRole('button', { name: '苹果树苗' }).click()
   await treePlot.click()
 
   await expect(treePlot).not.toHaveClass(/is-empty/)
@@ -146,12 +146,12 @@ test('should not treat a dead tree as harvestable, even with frozen ripe-looking
   // ripe on a living tree.
   await loadFixture(page, 'forest-tree-dead')
 
-  await page.getByText(': Home').click()
-  await page.getByRole('option', { name: ': Forest' }).click()
+  await page.getByText(': 主页').click()
+  await page.getByRole('option', { name: ': 森林' }).click()
 
   // Select the Picker Pole so the click below actually attempts a harvest -
   // otherwise this would trivially pass regardless of the dead-tree check.
-  await page.getByRole('button', { name: /Select the picker pole/ }).click()
+  await page.getByRole('button', { name: /选择采摘杆/ }).click()
 
   const treePlot = page.locator('.ForestPlot').first()
   await expect(treePlot).not.toHaveClass(/can-be-harvested/)
@@ -161,7 +161,7 @@ test('should not treat a dead tree as harvestable, even with frozen ripe-looking
   // No fruit was picked - the tree, and its frozen fruit, are unaffected.
   await expect(treePlot).not.toHaveClass(/is-empty/)
   await expect(
-    page.locator('.ContextPane').getByText('Apple', { exact: true })
+    page.locator('.ContextPane').getByText('苹果', { exact: true })
   ).not.toBeVisible()
 })
 
@@ -170,12 +170,12 @@ test('should chop down a dead tree for the full wood yield, with no fruit bonus'
 }) => {
   await loadFixture(page, 'forest-tree-dead')
 
-  await page.getByText(': Home').click()
-  await page.getByRole('option', { name: ': Forest' }).click()
+  await page.getByText(': 主页').click()
+  await page.getByRole('option', { name: ': 森林' }).click()
 
   const treePlot = page.locator('.ForestPlot').first()
 
-  await page.getByRole('button', { name: /Select the axe/ }).click()
+  await page.getByRole('button', { name: /选择斧头/ }).click()
   await treePlot.click()
 
   // The dead tree is gone entirely, same as a chopped living one.
@@ -185,10 +185,10 @@ test('should chop down a dead tree for the full wood yield, with no fruit bonus'
   // Wood was collected, but the frozen ripe-looking fruit was not - a dead
   // tree's fruit never grows, so there's nothing left to bonus-harvest.
   await expect(
-    page.locator('.ContextPane').getByText('Wood', { exact: true })
+    page.locator('.ContextPane').getByText('木材', { exact: true })
   ).toBeVisible()
   await expect(
-    page.locator('.ContextPane').getByText('Apple', { exact: true })
+    page.locator('.ContextPane').getByText('苹果', { exact: true })
   ).not.toBeVisible()
 })
 
@@ -197,15 +197,15 @@ test('should plant a banana sapling in an empty forest plot', async ({
 }) => {
   await loadFixture(page, 'forest-tree-banana-grown')
 
-  await page.getByText(': Home').click()
-  await page.getByRole('option', { name: ': Forest' }).click()
+  await page.getByText(': 主页').click()
+  await page.getByRole('option', { name: ': 森林' }).click()
 
   // forest[0] is [<grown banana tree>, null, null, null], so the second
   // .ForestPlot in DOM order (row-major) is the first empty plot.
   const targetPlot = page.locator('.ForestPlot').nth(1)
   await expect(targetPlot).toHaveClass(/is-empty/)
 
-  await page.getByRole('button', { name: 'Banana Sapling' }).click()
+  await page.getByRole('button', { name: '香蕉树苗' }).click()
   await targetPlot.click()
 
   await expect(targetPlot).not.toHaveClass(/is-empty/)
@@ -213,19 +213,17 @@ test('should plant a banana sapling in an empty forest plot', async ({
 
   // The sapling was the player's only one, so it's gone from inventory and
   // the toolbelt no longer offers it.
-  await expect(
-    page.getByRole('button', { name: 'Banana Sapling' })
-  ).not.toBeVisible()
+  await expect(page.getByRole('button', { name: '香蕉树苗' })).not.toBeVisible()
 })
 
 test('should harvest ripe fruit from a grown banana tree', async ({ page }) => {
   await loadFixture(page, 'forest-tree-banana-grown')
 
-  await page.getByText(': Home').click()
-  await page.getByRole('option', { name: ': Forest' }).click()
+  await page.getByText(': 主页').click()
+  await page.getByRole('option', { name: ': 森林' }).click()
 
   // Picking fruit requires the Picker Pole to be the selected tool.
-  await page.getByRole('button', { name: /Select the picker pole/ }).click()
+  await page.getByRole('button', { name: /选择采摘杆/ }).click()
 
   const treePlot = page.locator('.ForestPlot').first()
   await expect(treePlot).toHaveClass(/can-be-harvested/)
@@ -234,7 +232,7 @@ test('should harvest ripe fruit from a grown banana tree', async ({ page }) => {
 
   await expect(treePlot).not.toHaveClass(/can-be-harvested/)
   await expect(
-    page.locator('.ContextPane').getByText('Banana', { exact: true })
+    page.locator('.ContextPane').getByText('香蕉', { exact: true })
   ).toBeVisible()
 })
 
@@ -243,15 +241,15 @@ test('should chop down a banana tree for wood, harvesting any ripe fruit as a bo
 }) => {
   await loadFixture(page, 'forest-tree-banana-grown')
 
-  await page.getByText(': Home').click()
-  await page.getByRole('option', { name: ': Forest' }).click()
+  await page.getByText(': 主页').click()
+  await page.getByRole('option', { name: ': 森林' }).click()
 
   const treePlot = page.locator('.ForestPlot').first()
   // Ripeness itself (unlike can-be-harvested) doesn't depend on which tool
   // is selected - confirms there's fruit for the axe to bonus-harvest below.
   await expect(treePlot.locator('.ForestTreeSprite.heartBeat')).toBeVisible()
 
-  await page.getByRole('button', { name: /Select the axe/ }).click()
+  await page.getByRole('button', { name: /选择斧头/ }).click()
   await treePlot.click()
 
   // The tree is gone entirely, not just its fruit.
@@ -260,10 +258,10 @@ test('should chop down a banana tree for wood, harvesting any ripe fruit as a bo
 
   // The bonus fruit and the wood both landed in inventory.
   await expect(
-    page.locator('.ContextPane').getByText('Banana', { exact: true })
+    page.locator('.ContextPane').getByText('香蕉', { exact: true })
   ).toBeVisible()
   await expect(
-    page.locator('.ContextPane').getByText('Wood', { exact: true })
+    page.locator('.ContextPane').getByText('木材', { exact: true })
   ).toBeVisible()
 })
 
@@ -275,12 +273,12 @@ test('should not treat a dead banana tree as harvestable, even with frozen ripe-
   // daysSinceLastHarvest that would read as ripe on a living tree.
   await loadFixture(page, 'forest-tree-banana-dead')
 
-  await page.getByText(': Home').click()
-  await page.getByRole('option', { name: ': Forest' }).click()
+  await page.getByText(': 主页').click()
+  await page.getByRole('option', { name: ': 森林' }).click()
 
   // Select the Picker Pole so the click below actually attempts a harvest -
   // otherwise this would trivially pass regardless of the dead-tree check.
-  await page.getByRole('button', { name: /Select the picker pole/ }).click()
+  await page.getByRole('button', { name: /选择采摘杆/ }).click()
 
   const treePlot = page.locator('.ForestPlot').first()
   await expect(treePlot).not.toHaveClass(/can-be-harvested/)
@@ -290,7 +288,7 @@ test('should not treat a dead banana tree as harvestable, even with frozen ripe-
   // No fruit was picked - the tree, and its frozen fruit, are unaffected.
   await expect(treePlot).not.toHaveClass(/is-empty/)
   await expect(
-    page.locator('.ContextPane').getByText('Banana', { exact: true })
+    page.locator('.ContextPane').getByText('香蕉', { exact: true })
   ).not.toBeVisible()
 })
 
@@ -299,8 +297,8 @@ test('should apply the correct highlight class to plots based on which toolbelt 
 }) => {
   await loadFixture(page, 'forest-tree-grown')
 
-  await page.getByText(': Home').click()
-  await page.getByRole('option', { name: ': Forest' }).click()
+  await page.getByText(': 主页').click()
+  await page.getByRole('option', { name: ': 森林' }).click()
 
   // forest[0] is [<grown apple tree with ripe fruit>, null, null, null].
   const treePlot = page.locator('.ForestPlot').first()
@@ -316,7 +314,7 @@ test('should apply the correct highlight class to plots based on which toolbelt 
   // Selecting the axe highlights every choppable (i.e. every tree) plot
   // with can-be-chopped, not can-be-harvested - regardless of the tree's
   // fruit being ripe.
-  await page.getByRole('button', { name: /Select the axe/ }).click()
+  await page.getByRole('button', { name: /选择斧头/ }).click()
 
   await expect(treePlot).toHaveClass(/can-be-chopped/)
   await expect(treePlot).not.toHaveClass(/can-be-harvested/)
@@ -325,7 +323,7 @@ test('should apply the correct highlight class to plots based on which toolbelt 
 
   // Selecting the picker pole instead highlights only plots with ripe
   // fruit with can-be-harvested, not can-be-chopped.
-  await page.getByRole('button', { name: /Select the picker pole/ }).click()
+  await page.getByRole('button', { name: /选择采摘杆/ }).click()
 
   await expect(treePlot).not.toHaveClass(/can-be-chopped/)
   await expect(treePlot).toHaveClass(/can-be-harvested/)
@@ -335,7 +333,7 @@ test('should apply the correct highlight class to plots based on which toolbelt 
   // Switching back to the axe swaps the highlight back too, confirming
   // it's driven by the currently selected tool rather than latching once
   // ripe fruit has been seen.
-  await page.getByRole('button', { name: /Select the axe/ }).click()
+  await page.getByRole('button', { name: /选择斧头/ }).click()
 
   await expect(treePlot).toHaveClass(/can-be-chopped/)
   await expect(treePlot).not.toHaveClass(/can-be-harvested/)
@@ -346,17 +344,17 @@ test('should apply mulch to a tree and consume it from inventory', async ({
 }) => {
   await loadFixture(page, 'forest-tree-mulch')
 
-  await page.getByText(': Home').click()
-  await page.getByRole('option', { name: ': Forest' }).click()
+  await page.getByText(': 主页').click()
+  await page.getByRole('option', { name: ': 森林' }).click()
 
   const treePlot = page.locator('.ForestPlot').first()
 
-  await page.getByRole('button', { name: 'Mulch' }).click()
+  await page.getByRole('button', { name: '覆盖物' }).click()
   await treePlot.click()
 
   // The mulch was the player's only one, so it's gone from inventory
   // and the toolbelt no longer offers it.
-  await expect(page.getByRole('button', { name: 'Mulch' })).not.toBeVisible()
+  await expect(page.getByRole('button', { name: '覆盖物' })).not.toBeVisible()
 
   // A second click on the same (already-mulched) plot while mulch mode was
   // still active - now a no-op since there's none left to select -
@@ -370,8 +368,8 @@ test('should grow a rainbow-mulched tree faster than a mulched tree, and a mulch
 }) => {
   await loadFixture(page, 'forest-tree-mulch-comparison')
 
-  await page.getByText(': Home').click()
-  await page.getByRole('option', { name: ': Forest' }).click()
+  await page.getByText(': 主页').click()
+  await page.getByRole('option', { name: ': 森林' }).click()
 
   // forest[0] is three same-age apple trees followed by an empty plot, so
   // the first three .ForestPlot elements in DOM order are the trees under
@@ -384,9 +382,9 @@ test('should grow a rainbow-mulched tree faster than a mulched tree, and a mulch
   // ItemList.tsx), and "Mulch" is otherwise a substring match of "Rainbow
   // Mulch 1" - both buttons are in the toolbelt at once here, so the plain
   // mulch button needs an anchored regex to avoid matching both.
-  const mulchButton = page.getByRole('button', { name: /^Mulch\s/ })
+  const mulchButton = page.getByRole('button', { name: /^覆盖物\s/ })
   const rainbowMulchButton = page.getByRole('button', {
-    name: 'Rainbow Mulch',
+    name: '彩虹覆盖物',
   })
 
   await mulchButton.click()
@@ -401,10 +399,10 @@ test('should grow a rainbow-mulched tree faster than a mulched tree, and a mulch
   await expect(rainbowMulchButton).not.toBeVisible()
 
   // can-be-harvested requires the picker pole to be the active tool.
-  await page.getByRole('button', { name: /Select the picker pole/ }).click()
+  await page.getByRole('button', { name: /选择采摘杆/ }).click()
 
   const endDay = () =>
-    page.getByRole('button', { name: 'End the day to save your' }).click()
+    page.getByRole('button', { name: '结束这一天：保存进度并推进' }).click()
 
   // All three trees start this test 5 daysGrown short of apple's 25-day
   // growth timeline (treeTimeline in src/data/trees/apple.ts), and fruit
@@ -456,72 +454,70 @@ test('should grow a rainbow-mulched tree faster than a mulched tree, and a mulch
   await expect(unmulchedPlot).toHaveClass(/can-be-harvested/)
 })
 
-test('should purchase a Wood Chipper and craft the Wood Chips -> Mulch recipe chain', async ({
+test('should purchase a 碎木机 and craft the 木屑 -> Mulch recipe chain', async ({
   page,
 }) => {
   await loadFixture(page, 'forest-wood-chipper')
 
-  // Buy the Wood Chipper from the Shop's Upgrades tab.
-  await page.getByText(': Home').click()
-  await page.getByRole('option', { name: ': Shop' }).click()
-  await page.getByRole('tab', { name: 'Upgrades' }).click()
+  // Buy the wood chipper from the Shop's Upgrades tab.
+  await page.getByText(': 主页').click()
+  await page.getByRole('option', { name: ': 商店' }).click()
+  await page.getByRole('tab', { name: '升级' }).click()
 
   const woodChipperCard = page
     .locator('.TierPurchase')
-    .filter({ hasText: 'Buy wood chipper' })
-  await woodChipperCard.getByRole('button', { name: 'Buy' }).click()
+    .filter({ hasText: '购买碎木机' })
+  await woodChipperCard.getByRole('button', { name: '购买' }).click()
 
-  await expect(
-    woodChipperCard.getByText("You've already purchased the wood chipper!")
-  ).toBeVisible()
+  await expect(woodChipperCard.getByText('你已经买下碎木机了！')).toBeVisible()
 
   // Craft Wood Chips from Wood, then Mulch from Wood Chips + Compost, in
-  // the newly-unlocked Wood Chipper Workshop tab.
-  await page.getByText(': Shop').click()
-  await page.getByRole('option', { name: ': Workshop' }).click()
-  await page.getByRole('tab', { name: 'Wood Chipper' }).click()
+  // the newly-unlocked wood chipper Workshop tab.
+  await page.getByText(': 商店').click()
+  await page.getByRole('option', { name: ': 工坊' }).click()
+  await page.getByRole('tab', { name: '碎木机' }).click()
 
   // Ingredient lists inside other recipe cards (e.g. Mulch lists "Wood
   // Chips" as an ingredient) also contain this text, so scope to the
   // card's own title rather than any text in the card.
   const woodChipsCard = page.locator('.Recipe').filter({
-    has: page.locator('.MuiCardHeader-title', { hasText: /^Wood Chips$/ }),
+    has: page.locator('.MuiCardHeader-title', { hasText: /^木屑$/ }),
   })
 
   // Mulch needs 3 Wood Chips - craft more than the default quantity of 1.
   await woodChipsCard.locator('input').dblclick()
   await woodChipsCard.locator('input').fill('3')
-  await woodChipsCard.getByRole('button', { name: 'Make' }).click()
+  await woodChipsCard.getByRole('button', { name: '制作' }).click()
 
   await expect(
-    page.locator('.ContextPane').getByText('Wood Chips', { exact: true })
+    page.locator('.ContextPane').getByText('木屑', { exact: true })
   ).toBeVisible()
 
   const mulchCard = page.locator('.Recipe').filter({
     has: page.locator('.MuiCardHeader-title', { hasText: /^Mulch$/ }),
   })
-  await mulchCard.getByRole('button', { name: 'Make' }).click()
+  await mulchCard.getByRole('button', { name: '制作' }).click()
 
   await expect(
-    page.locator('.ContextPane').getByText('Mulch', { exact: true })
+    page.locator('.ContextPane').getByText('覆盖物', { exact: true })
   ).toBeVisible()
 })
 
-test("should be able to buy Mulch directly from the Shop's Supplies tab", async ({
+test("should be able to buy Mulch directly from the Shop's 补给 tab", async ({
   page,
 }) => {
   await loadFixture(page, 'forest-wood-chipper')
 
-  await page.getByText(': Home').click()
-  await page.getByRole('option', { name: ': Shop' }).click()
-  await page.getByRole('tab', { name: 'Supplies' }).click()
+  await page.getByText(': 主页').click()
+  await page.getByRole('option', { name: ': 商店' }).click()
+  await page.getByRole('tab', { name: '补给' }).click()
 
-  const mulchCard = page.locator('.Item').filter({ hasText: 'Mulch' })
+  const mulchCard = page.locator('.Item').filter({ hasText: '覆盖物' })
   await mulchCard.getByPlaceholder('0').dblclick()
   await mulchCard.getByPlaceholder('0').fill('1')
-  await mulchCard.getByRole('button', { name: 'Buy' }).click()
+  await mulchCard.getByRole('button', { name: '购买' }).click()
 
   await expect(
-    page.locator('.ContextPane').getByText('Mulch', { exact: true })
+    page.locator('.ContextPane').getByText('覆盖物', { exact: true })
   ).toBeVisible()
 })

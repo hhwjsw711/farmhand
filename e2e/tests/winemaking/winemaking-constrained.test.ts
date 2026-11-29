@@ -6,19 +6,17 @@ test('should limit wine making to cellar capacity', async ({ page }) => {
   await loadFixture(page, 'winemaking-constrained')
 
   // Go to Cellar
-  await page.getByText(': Home').click()
-  await page.getByRole('option', { name: ': Cellar' }).click()
+  await page.getByText(': 主页').click()
+  await page.getByRole('option', { name: ': 地窖' }).click()
 
   // Verify initial cellar capacity
-  await expect(page.getByText('Capacity: 0 / 10')).toBeVisible()
+  await expect(page.getByText('容量：0 / 10')).toBeVisible()
 
   // Switch to Winemaking tab
-  await page.getByRole('tab', { name: 'Winemaking' }).click()
+  await page.getByRole('tab', { name: '酿酒' }).click()
 
   // Find Chardonnay wine recipe. Verify max quantity in the number input is 10.
-  const wineRecipe = page
-    .locator('.WineRecipe')
-    .filter({ hasText: 'Chardonnay' })
+  const wineRecipe = page.locator('.WineRecipe').filter({ hasText: '霞多丽' })
   await expect(wineRecipe).toBeVisible()
 
   // The quantity input default to 1. Try filling an amount larger than capacity (11).
@@ -29,11 +27,11 @@ test('should limit wine making to cellar capacity', async ({ page }) => {
   await expect(quantityInput).toHaveValue('10')
 
   // Make it
-  await wineRecipe.getByRole('button', { name: 'Make' }).click()
+  await wineRecipe.getByRole('button', { name: '酿造' }).click()
 
   // Switch to Cellar Inventory tab
-  await page.getByRole('tab', { name: 'Cellar Inventory' }).click()
+  await page.getByRole('tab', { name: '酒窖库存' }).click()
 
   // Verify that cellar is full
-  await expect(page.getByText('Capacity: 10 / 10')).toBeVisible()
+  await expect(page.getByText('容量：10 / 10')).toBeVisible()
 })

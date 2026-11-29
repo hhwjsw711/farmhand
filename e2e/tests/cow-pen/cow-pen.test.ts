@@ -9,29 +9,29 @@ test('should purchase a cow pen and a cow, verify hugging and selling works', as
   await loadFixture(page, 'crops-mature')
 
   // Go to Shop to buy Cow Pen
-  await page.getByText(': Home').click()
-  await page.getByRole('option', { name: ': Shop' }).click()
+  await page.getByText(': 主页').click()
+  await page.getByRole('option', { name: ': 商店' }).click()
 
   // Switch to the Upgrades tab where the Cow Pen purchase button is located
-  await page.getByRole('tab', { name: 'Upgrades' }).click()
+  await page.getByRole('tab', { name: '升级' }).click()
 
   // Buy Cow Pen
   await page
     .locator('li')
-    .filter({ hasText: 'Buy cow pen' })
-    .getByRole('button', { name: 'Buy' })
+    .filter({ hasText: '购买牛棚' })
+    .getByRole('button', { name: '购买' })
     .click()
 
   // Navigate to Cow Pen
-  await page.getByText(': Shop').click()
-  await page.getByRole('option', { name: ': Cows' }).click()
+  await page.getByText(': 商店').click()
+  await page.getByRole('option', { name: ': 牛棚' }).click()
 
   // Buy the cow for sale
-  await page.getByRole('button', { name: 'Buy' }).first().click()
+  await page.getByRole('button', { name: '购买' }).first().click()
 
   // Assert that we can Hug and Sell the purchased cow in the context menu
-  const hugButton = page.getByRole('button', { name: 'Hug' })
-  const sellButton = page.getByRole('button', { name: 'Sell' })
+  const hugButton = page.getByRole('button', { name: '拥抱' })
+  const sellButton = page.getByRole('button', { name: '出售' })
   await expect(hugButton).toBeVisible()
   await expect(sellButton).toBeVisible()
 
@@ -57,22 +57,22 @@ test('should purchase a cow pen and a cow, verify hugging and selling works', as
   await expect(sellButton).not.toBeVisible()
 })
 
-test("should be able to buy Cow Feed directly from the Shop's Supplies tab", async ({
+test("should be able to buy 牛饲料 directly from the Shop's 补给 tab", async ({
   page,
 }) => {
   // The crops-mature fixture has > $100k
   await loadFixture(page, 'crops-mature')
 
-  await page.getByText(': Home').click()
-  await page.getByRole('option', { name: ': Shop' }).click()
-  await page.getByRole('tab', { name: 'Supplies' }).click()
+  await page.getByText(': 主页').click()
+  await page.getByRole('option', { name: ': 商店' }).click()
+  await page.getByRole('tab', { name: '补给' }).click()
 
-  const cowFeedCard = page.locator('.Item').filter({ hasText: 'Cow Feed' })
+  const cowFeedCard = page.locator('.Item').filter({ hasText: '牛饲料' })
   await cowFeedCard.getByPlaceholder('0').dblclick()
   await cowFeedCard.getByPlaceholder('0').fill('1')
-  await cowFeedCard.getByRole('button', { name: 'Buy' }).click()
+  await cowFeedCard.getByRole('button', { name: '购买' }).click()
 
   await expect(
-    page.locator('.ContextPane').getByText('Cow Feed', { exact: true })
+    page.locator('.ContextPane').getByText('牛饲料', { exact: true })
   ).toBeVisible()
 })

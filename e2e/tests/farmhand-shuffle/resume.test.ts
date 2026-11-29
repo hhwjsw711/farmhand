@@ -15,8 +15,8 @@ const goToFarmhandShuffle = async (page: Page) => {
 // replace the selection, which is native browser behavior that happens
 // before any of react-number-format's own caret handling runs, so it's
 // reliable regardless of that library's quirks.
-const typeWager = async (page: Page, digits: string) => {
-  const wagerInput = page.getByLabel('Wager')
+const type下注金额 = async (page: Page, digits: string) => {
+  const wagerInput = page.getByLabel('下注金额')
   await wagerInput.click()
   await wagerInput.press('Control+a')
   // `.fill()` doesn't trigger react-number-format's controlled-input
@@ -32,8 +32,8 @@ test('reloading mid-match resumes the same hand instead of dealing a fresh one, 
 
   await goToFarmhandShuffle(page)
 
-  await typeWager(page, '5')
-  await page.getByRole('button', { name: 'Start Match' }).click()
+  await type下注金额(page, '5')
+  await page.getByRole('button', { name: '开始对局' }).click()
 
   await expect(page.getByTestId('match')).toBeVisible()
   await expect(page.locator('.money-display')).toHaveText('$495.00')

@@ -7,13 +7,13 @@ test('should not harvest all mature crops when combine harvester is disabled', a
 }) => {
   await loadFixture(page, 'combine-harvester-purchased')
 
-  await page.getByText(': Home').click()
-  await page.getByRole('option', { name: ': Field' }).click()
+  await page.getByText(': 主页').click()
+  await page.getByRole('option', { name: ': 田地' }).click()
 
   await expect(page.locator('.Plot').first()).toMatchAriaSnapshot(`
     - img "Carrot"
   `)
-  await page.getByRole('button', { name: 'End the day to save your' }).click()
+  await page.getByRole('button', { name: '结束这一天：保存进度并推进' }).click()
   await expect(page.locator('.Plot').first()).toMatchAriaSnapshot(`
     - img "Carrot"
   `)

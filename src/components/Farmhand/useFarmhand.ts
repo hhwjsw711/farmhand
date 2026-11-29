@@ -90,7 +90,7 @@ export const useFarmhand = (props: FarmhandProps) => {
       cropsHarvested: {},
       dayCount: 0,
       experience: 0,
-      farmName: 'Unnamed',
+      farmName: '未命名',
       farmhandShuffle: {
         isMatchInProgress: false,
         wager: 0,

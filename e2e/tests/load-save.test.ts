@@ -21,50 +21,50 @@ test('should show overnight notifications from previous day after loading save',
   await queueRandomNumbers(page, randomStream.PRECIPITATION, [0])
   await queueRandomNumbers(page, randomStream.STORM, [0.99])
 
-  await page.getByRole('button', { name: 'End the day to save your' }).click()
+  await page.getByRole('button', { name: '结束这一天：保存进度并推进' }).click()
 
-  await expect(page.locator('#root')).toContainText('It rained in the night!')
+  await expect(page.locator('#root')).toContainText('夜里下雨了！')
 
   await page.reload()
 
-  await expect(page.locator('#root')).toContainText('It rained in the night!')
+  await expect(page.locator('#root')).toContainText('夜里下雨了！')
 })
 
 test('should show logs from previous days', async ({ page }) => {
   await loadFixture(page, 'crops-mature')
 
-  await page.getByRole('button', { name: "Open Farmer's Log (l)" }).click()
+  await page.getByRole('button', { name: '打开农夫日志 (l)' }).click()
   await expect(page.locator('#farmers_log-modal-content')).toMatchAriaSnapshot(`
     - heading "Today" [level=3]
     - list:
       - listitem:
         - alert:
-          - paragraph: Data loaded!
+          - paragraph: 数据已加载！
     - separator
     - list:
       - listitem:
         - heading "Day 6" [level=3]
         - alert:
-          - paragraph: It rained in the night!
+          - paragraph: 夜里下雨了！
         - alert:
-          - paragraph: /Your loan balance has grown to \\$\\d+\\.\\d+\\./
+          - paragraph: /你的贷款余额已增长到 \\$\\d+\\.\\d+\\./
       - listitem:
         - heading "Day 5" [level=3]
         - alert:
-          - paragraph: /Your loan balance has grown to \\$\\d+\\.\\d+\\./
+          - paragraph: /你的贷款余额已增长到 \\$\\d+\\.\\d+\\./
       - listitem:
         - heading "Day 4" [level=3]
         - alert:
-          - paragraph: /Your loan balance has grown to \\$\\d+\\.\\d+\\./
+          - paragraph: /你的贷款余额已增长到 \\$\\d+\\.\\d+\\./
       - listitem:
         - heading "Day 3" [level=3]
         - alert:
-          - paragraph: /Your loan balance has grown to \\$\\d+\\.\\d+\\./
+          - paragraph: /你的贷款余额已增长到 \\$\\d+\\.\\d+\\./
       - listitem:
         - heading "Day 2" [level=3]
         - alert:
-          - paragraph: It rained in the night!
+          - paragraph: 夜里下雨了！
         - alert:
-          - paragraph: /Your loan balance has grown to \\$\\d+\\.\\d+\\./
+          - paragraph: /你的贷款余额已增长到 \\$\\d+\\.\\d+\\./
     `)
 })

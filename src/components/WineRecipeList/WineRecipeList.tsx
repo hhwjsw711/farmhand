@@ -29,15 +29,12 @@ export const WineRecipeList = () => {
   return (
     <>
       <h3>
-        Available Wine Recipes ({numberOfWineVarietiesAvailableToMake} /{' '}
-        {totalGrapeVarieties})
+        可酿造葡萄酒（{numberOfWineVarietiesAvailableToMake} /{' '}
+        {totalGrapeVarieties}）
       </h3>
 
       {wineVarietiesAvailableToMake.length > 0 && (
-        <SearchBar
-          placeholder="Search wine varieties..."
-          onSearch={setSearchQuery}
-        />
+        <SearchBar placeholder="搜索葡萄酒品种…" onSearch={setSearchQuery} />
       )}
 
       <ul className="card-list">

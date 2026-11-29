@@ -22,68 +22,64 @@ test('players can trade cows', async ({ browser }) => {
   await loadFixture(page2, 'trade-player-2')
 
   // Both go online
-  await page1
-    .getByRole('checkbox', { name: 'Play online' })
-    .check({ force: true })
-  await page2
-    .getByRole('checkbox', { name: 'Play online' })
-    .check({ force: true })
+  await page1.getByRole('checkbox', { name: '联机游戏' }).check({ force: true })
+  await page2.getByRole('checkbox', { name: '联机游戏' }).check({ force: true })
 
   // Wait for connections (they should connect to the global room)
-  await expect(page1.getByText('Connected to room global!')).toBeInViewport({
+  await expect(page1.getByText('已连接到房间 global！')).toBeInViewport({
     timeout: 30_000,
   })
-  await expect(page2.getByText('Connected to room global!')).toBeInViewport({
+  await expect(page2.getByText('已连接到房间 global！')).toBeInViewport({
     timeout: 30_000,
   })
 
   // Wait for the peer connection to establish (active players count should be 2)
   await expect(
-    page1.getByRole('button', { name: 'Connected players: 2' })
+    page1.getByRole('button', { name: '已连接玩家：2' })
   ).toBeVisible({
     timeout: 30_000,
   })
   await expect(
-    page2.getByRole('button', { name: 'Connected players: 2' })
+    page2.getByRole('button', { name: '已连接玩家：2' })
   ).toBeVisible({
     timeout: 30_000,
   })
 
   // Player 1 offers their cow
-  await page1.getByText(': Home').click()
-  await page1.getByRole('option', { name: ': Cows' }).click()
-  await page1.getByRole('button', { name: 'Offer' }).click()
+  await page1.getByText(': 主页').click()
+  await page1.getByRole('option', { name: ': 牛棚' }).click()
+  await page1.getByRole('button', { name: '挂牌' }).click()
 
   // Player 2 also offers their cow (must offer a cow to be eligible to trade)
-  await page2.getByText(': Home').click()
-  await page2.getByRole('option', { name: ': Cows' }).click()
-  await page2.getByRole('button', { name: 'Offer' }).click()
+  await page2.getByText(': 主页').click()
+  await page2.getByRole('option', { name: ': 牛棚' }).click()
+  await page2.getByRole('button', { name: '挂牌' }).click()
 
   // Wait for the throttled metadata to sync on both sides!
   // On Page 1, open the Active Players dialog and wait for Player 2's cow offer to appear
-  await page1.getByRole('button', { name: /Connected players/i }).click()
+  await page1.getByRole('button', { name: /已连接玩家/i }).click()
   await expect(
     page1.getByRole('button', {
-      name: 'The game will be saved when the trade is completed.',
+      name: '交易完成时会自动保存游戏。',
       exact: true,
     })
   ).toBeVisible({ timeout: 10_000 })
-  await page1.getByRole('button', { name: 'Close' }).click()
+  await page1.getByRole('button', { name: '关闭' }).click()
 
   // Player 2 initiates trade
   // The UI button says "Connected players: X", but to open it we click the button containing "Connected players"
-  await page2.getByRole('button', { name: /Connected players/i }).click()
+  await page2.getByRole('button', { name: /已连接玩家/i }).click()
 
   // Wait for Player 1's cow offer to appear on Player 2's screen (in the dialog) and click Trade
   await expect(
     page2.getByRole('button', {
-      name: 'The game will be saved when the trade is completed.',
+      name: '交易完成时会自动保存游戏。',
       exact: true,
     })
   ).toBeVisible({ timeout: 10_000 })
   await page2
     .getByRole('button', {
-      name: 'The game will be saved when the trade is completed.',
+      name: '交易完成时会自动保存游戏。',
       exact: true,
     })
     .click()

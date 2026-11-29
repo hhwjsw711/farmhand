@@ -14,11 +14,9 @@ test('uses server-based price values', async ({ page }) => {
   // in e2e/tests/seasons.test.ts).
   await setFarmhandState(page, { dayCount: 20 })
 
-  await page.getByText(': Home').click()
-  await page.getByRole('option', { name: ': Field' }).click()
-  await page
-    .getByRole('button', { name: 'A scythe for crop harvesting' })
-    .click()
+  await page.getByText(': 主页').click()
+  await page.getByRole('option', { name: ': 田地' }).click()
+  await page.getByRole('button', { name: '用于收割作物的镰刀' }).click()
   await page.locator('.Plot').first().click()
   await expect(page.getByRole('complementary')).toContainText(
     'CarrotSell price: $28.72Total: $28.72'
@@ -28,7 +26,7 @@ test('uses server-based price values', async ({ page }) => {
   const marketDataResponse = page.waitForResponse(response =>
     response.url().includes('/api/get-market-data')
   )
-  await page.getByRole('checkbox', { name: 'Play online' }).check()
+  await page.getByRole('checkbox', { name: '联机游戏' }).check()
 
   const serverResponse: {
     valueAdjustments: {

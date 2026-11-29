@@ -15,13 +15,13 @@ const __dirname = path.dirname(__filename)
 export async function loadFixture(page, fixtureName) {
   await openPage(page)
 
-  await page.getByRole('button', { name: 'View Settings (comma)' }).click()
-  await page.getByRole('button', { name: 'Load game data that was' }).click()
+  await page.getByRole('button', { name: '查看设置 (逗号键)' }).click()
+  await page.getByRole('button', { name: '加载之前保存过的' }).click()
   await page
     .locator('input[type=file]')
     .setInputFiles(
       path.join(__dirname, '..', 'fixtures', `${fixtureName}.json`)
     )
 
-  await expect(page.getByText('Data loaded!')).toBeVisible()
+  await expect(page.getByText('数据已加载！')).toBeVisible()
 }

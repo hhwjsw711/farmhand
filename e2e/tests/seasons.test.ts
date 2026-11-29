@@ -7,26 +7,26 @@ test('should display the current season in the header and seasonal demand indica
 }) => {
   await loadFixture(page, 'seasonal-demand')
 
-  await expect(page.locator('.season-display')).toHaveText('Day 1 of Spring')
+  await expect(page.locator('.season-display')).toHaveText('春季第 1 天')
 
-  await page.getByText(': Home').click()
-  await page.getByRole('option', { name: ': Field' }).click()
+  await page.getByText(': 主页').click()
+  await page.getByRole('option', { name: ': 田地' }).click()
 
   const carrotCard = page.locator('.Item').filter({
     has: page.locator('.MuiCardHeader-title', { hasText: /^Carrot$/ }),
   })
-  await expect(carrotCard.getByText('In Season')).toBeVisible()
-  await expect(carrotCard.getByText('In Season')).toHaveClass('success-text')
+  await expect(carrotCard.getByText('当季')).toBeVisible()
+  await expect(carrotCard.getByText('当季')).toHaveClass('success-text')
 
   const cornCard = page.locator('.Item').filter({
     has: page.locator('.MuiCardHeader-title', { hasText: /^Corn$/ }),
   })
-  await expect(cornCard.getByText('Out of Season')).toBeVisible()
-  await expect(cornCard.getByText('Out of Season')).toHaveClass('danger-text')
+  await expect(cornCard.getByText('过季')).toBeVisible()
+  await expect(cornCard.getByText('过季')).toHaveClass('danger-text')
 
   const wheatCard = page.locator('.Item').filter({
     has: page.locator('.MuiCardHeader-title', { hasText: /^Wheat$/ }),
   })
-  await expect(wheatCard.getByText('In Season')).not.toBeVisible()
-  await expect(wheatCard.getByText('Out of Season')).not.toBeVisible()
+  await expect(wheatCard.getByText('当季')).not.toBeVisible()
+  await expect(wheatCard.getByText('过季')).not.toBeVisible()
 })

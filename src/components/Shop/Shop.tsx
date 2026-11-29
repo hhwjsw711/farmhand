@@ -187,7 +187,7 @@ export const Shop = ({
                       <div>
                         <p>价格：{moneyString(storageUpgradeCost)}</p>
                         <p>
-                          当前库存容量：
+                          当前背包容量：
                           {integerString(inventoryLimit)}
                         </p>
                       </div>
@@ -196,7 +196,7 @@ export const Shop = ({
                 />
                 <CardContent>
                   <Typography>
-                    购买储物单元，库存容量增加 {STORAGE_EXPANSION_AMOUNT}
+                    购买储物单元，背包容量增加 {STORAGE_EXPANSION_AMOUNT}
                     格。
                   </Typography>
                 </CardContent>
