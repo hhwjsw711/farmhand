@@ -121,9 +121,9 @@ test('displays items sold section when items exist', () => {
   render(<StatsView {...defaultProps} />)
 
   expect(screen.getByText('Items Sold')).toBeInTheDocument()
-  expect(screen.getByText('Carrot')).toBeInTheDocument()
+  expect(screen.getByText('胡萝卜')).toBeInTheDocument()
   expect(screen.getByText('25')).toBeInTheDocument()
-  expect(screen.getByText('Corn')).toBeInTheDocument()
+  expect(screen.getByText('玉米')).toBeInTheDocument()
   expect(screen.getByText('15')).toBeInTheDocument()
 })
 

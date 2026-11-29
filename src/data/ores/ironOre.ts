@@ -7,10 +7,10 @@ const { freeze } = Object
  * @property farmhand.module:items.ironOre
  */
 export const ironOre: farmhand.item = freeze({
-  description: 'A piece of iron ore.',
+  description: '一块铁矿石。',
   doesPriceFluctuate: true,
   id: 'iron-ore',
-  name: 'Iron Ore',
+  name: '铁矿石',
   type: itemType.ORE,
   value: 40,
   spawnChance: IRON_SPAWN_CHANCE,

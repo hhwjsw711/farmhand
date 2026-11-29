@@ -11,7 +11,7 @@ export const blueberrySeed: farmhand.item = crop({
   highDemandSeasons: [season.FALL],
   id: 'blueberry-seed',
   lowDemandSeasons: [season.SPRING],
-  name: 'Blueberry Seed',
+  name: '蓝莓种子',
   tier: 7,
 })
 
@@ -22,5 +22,5 @@ export const blueberry: farmhand.item = crop({
   ...fromSeed(blueberrySeed, {
     canBeFermented: true,
   }),
-  name: 'Blueberry',
+  name: '蓝莓',
 })

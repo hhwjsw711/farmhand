@@ -75,7 +75,7 @@ describe('Inventory Component', () => {
 
       const searchInput = screen.getByPlaceholderText('Search inventory...')
 
-      fireEvent.change(searchInput, { target: { value: 'Carrot' } })
+      fireEvent.change(searchInput, { target: { value: '胡萝卜' } })
 
       // The debounced onSearch callback's setState needs to be wrapped in
       // act(): React 18's createRoot batches/defers this update, unlike

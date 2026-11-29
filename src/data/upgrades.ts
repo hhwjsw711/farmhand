@@ -29,13 +29,13 @@ const upgrades: any = {
   [toolType.HOE]: {
     [toolLevel.DEFAULT]: {
       id: 'hoe-default',
-      name: 'Basic Hoe',
+      name: '基础锄头',
       nextLevel: toolLevel.BRONZE,
     },
     [toolLevel.BRONZE]: {
       id: 'hoe-bronze',
-      description: 'Gives 25% chance to retrieve seeds when digging up crops',
-      name: 'Bronze Hoe',
+      description: '铲除作物时有 25% 概率收回种子',
+      name: '青铜锄头',
       ingredients: {
         [bronzeIngot.id]: 8,
         [coal.id]: coalNeededForIngots(bronzeIngot.id, 8),
@@ -44,8 +44,8 @@ const upgrades: any = {
     },
     [toolLevel.IRON]: {
       id: 'hoe-iron',
-      description: 'Gives 50% chance to retrieve seeds when digging up crops',
-      name: 'Iron Hoe',
+      description: '铲除作物时有 50% 概率收回种子',
+      name: '铁锄头',
       ingredients: {
         [ironIngot.id]: 8,
         [coal.id]: coalNeededForIngots(ironIngot.id, 8),
@@ -54,8 +54,8 @@ const upgrades: any = {
     },
     [toolLevel.SILVER]: {
       id: 'hoe-silver',
-      description: 'Gives 75% chance to retrieve seeds when digging up crops',
-      name: 'Silver Hoe',
+      description: '铲除作物时有 75% 概率收回种子',
+      name: '白银锄头',
       ingredients: {
         [silverIngot.id]: 8,
         [coal.id]: coalNeededForIngots(silverIngot.id, 8),
@@ -64,8 +64,8 @@ const upgrades: any = {
     },
     [toolLevel.GOLD]: {
       id: 'hoe-gold',
-      description: 'Gives 100% chance to retrieve seeds when digging up crops',
-      name: 'Gold Hoe',
+      description: '铲除作物时有 100% 概率收回种子',
+      name: '黄金锄头',
       ingredients: {
         [goldIngot.id]: 8,
         [coal.id]: coalNeededForIngots(goldIngot.id, 8),
@@ -76,13 +76,13 @@ const upgrades: any = {
   [toolType.SCYTHE]: {
     [toolLevel.DEFAULT]: {
       id: 'scythe-default',
-      name: 'Basic Scythe',
+      name: '基础镰刀',
       nextLevel: toolLevel.BRONZE,
     },
     [toolLevel.BRONZE]: {
       id: 'scythe-bronze',
-      description: 'Increases crop yield by 1 when harvesting',
-      name: 'Bronze Scythe',
+      description: '收割时作物产量 +1',
+      name: '青铜镰刀',
       ingredients: {
         [bronzeIngot.id]: 10,
         [coal.id]: coalNeededForIngots(bronzeIngot.id, 10),
@@ -91,8 +91,8 @@ const upgrades: any = {
     },
     [toolLevel.IRON]: {
       id: 'scythe-iron',
-      description: 'Increases crop yield by 2 when harvesting',
-      name: 'Iron Scythe',
+      description: '收割时作物产量 +2',
+      name: '铁镰刀',
       ingredients: {
         [ironIngot.id]: 10,
         [coal.id]: coalNeededForIngots(ironIngot.id, 10),
@@ -101,8 +101,8 @@ const upgrades: any = {
     },
     [toolLevel.SILVER]: {
       id: 'scythe-silver',
-      description: 'Increases crop yield by 3 when harvesting',
-      name: 'Silver Scythe',
+      description: '收割时作物产量 +3',
+      name: '白银镰刀',
       ingredients: {
         [silverIngot.id]: 10,
         [coal.id]: coalNeededForIngots(silverIngot.id, 10),
@@ -111,8 +111,8 @@ const upgrades: any = {
     },
     [toolLevel.GOLD]: {
       id: 'scythe-gold',
-      description: 'Increases crop yield by 4 when harvesting',
-      name: 'Gold Scythe',
+      description: '收割时作物产量 +4',
+      name: '黄金镰刀',
       ingredients: {
         [goldIngot.id]: 10,
         [coal.id]: coalNeededForIngots(goldIngot.id, 10),
@@ -123,13 +123,13 @@ const upgrades: any = {
   [toolType.SHOVEL]: {
     [toolLevel.DEFAULT]: {
       id: 'shovel-default',
-      name: 'Basic Shovel',
+      name: '基础铲子',
       nextLevel: toolLevel.BRONZE,
     },
     [toolLevel.BRONZE]: {
       id: 'shovel-bronze',
-      description: 'Increases chance of finding ore',
-      name: 'Bronze Shovel',
+      description: '提高发现矿石的概率',
+      name: '青铜铲子',
       ingredients: {
         [bronzeIngot.id]: 15,
         [coal.id]: coalNeededForIngots(bronzeIngot.id, 15),
@@ -138,8 +138,8 @@ const upgrades: any = {
     },
     [toolLevel.IRON]: {
       id: 'shovel-iron',
-      description: 'Increases chance of finding ore',
-      name: 'Iron Shovel',
+      description: '提高发现矿石的概率',
+      name: '铁铲子',
       ingredients: {
         [ironIngot.id]: 15,
         [coal.id]: coalNeededForIngots(ironIngot.id, 15),
@@ -148,8 +148,8 @@ const upgrades: any = {
     },
     [toolLevel.SILVER]: {
       id: 'shovel-silver',
-      description: 'Increases chance of finding ore',
-      name: 'Silver Shovel',
+      description: '提高发现矿石的概率',
+      name: '白银铲子',
       ingredients: {
         [silverIngot.id]: 15,
         [coal.id]: coalNeededForIngots(silverIngot.id, 15),
@@ -158,8 +158,8 @@ const upgrades: any = {
     },
     [toolLevel.GOLD]: {
       id: 'shovel-gold',
-      description: 'Increases chance of finding ore',
-      name: 'Gold Shovel',
+      description: '提高发现矿石的概率',
+      name: '黄金铲子',
       ingredients: {
         [goldIngot.id]: 15,
         [coal.id]: coalNeededForIngots(goldIngot.id, 15),
@@ -170,13 +170,13 @@ const upgrades: any = {
   [toolType.AXE]: {
     [toolLevel.DEFAULT]: {
       id: 'axe-default',
-      name: 'Basic Axe',
+      name: '基础斧头',
       nextLevel: toolLevel.BRONZE,
     },
     [toolLevel.BRONZE]: {
       id: 'axe-bronze',
-      description: 'Increases wood yield when chopping down trees',
-      name: 'Bronze Axe',
+      description: '伐木时提高木材产量',
+      name: '青铜斧头',
       ingredients: {
         [bronzeIngot.id]: 12,
         [coal.id]: coalNeededForIngots(bronzeIngot.id, 12),
@@ -185,8 +185,8 @@ const upgrades: any = {
     },
     [toolLevel.IRON]: {
       id: 'axe-iron',
-      description: 'Increases wood yield when chopping down trees',
-      name: 'Iron Axe',
+      description: '伐木时提高木材产量',
+      name: '铁斧头',
       ingredients: {
         [ironIngot.id]: 12,
         [coal.id]: coalNeededForIngots(ironIngot.id, 12),
@@ -195,8 +195,8 @@ const upgrades: any = {
     },
     [toolLevel.SILVER]: {
       id: 'axe-silver',
-      description: 'Increases wood yield when chopping down trees',
-      name: 'Silver Axe',
+      description: '伐木时提高木材产量',
+      name: '白银斧头',
       ingredients: {
         [silverIngot.id]: 12,
         [coal.id]: coalNeededForIngots(silverIngot.id, 12),
@@ -205,8 +205,8 @@ const upgrades: any = {
     },
     [toolLevel.GOLD]: {
       id: 'axe-gold',
-      description: 'Increases wood yield when chopping down trees',
-      name: 'Gold Axe',
+      description: '伐木时提高木材产量',
+      name: '黄金斧头',
       ingredients: {
         [goldIngot.id]: 12,
         [coal.id]: coalNeededForIngots(goldIngot.id, 12),
@@ -217,13 +217,13 @@ const upgrades: any = {
   [toolType.PICKER_POLE]: {
     [toolLevel.DEFAULT]: {
       id: 'picker-pole-default',
-      name: 'Basic Picker Pole',
+      name: '基础采摘杆',
       nextLevel: toolLevel.BRONZE,
     },
     [toolLevel.BRONZE]: {
       id: 'picker-pole-bronze',
-      description: 'Picks 2 fruit per harvest',
-      name: 'Bronze Picker Pole',
+      description: '每次采摘 2 个树果',
+      name: '青铜采摘杆',
       ingredients: {
         [bronzeIngot.id]: 12,
         [coal.id]: coalNeededForIngots(bronzeIngot.id, 12),
@@ -232,8 +232,8 @@ const upgrades: any = {
     },
     [toolLevel.IRON]: {
       id: 'picker-pole-iron',
-      description: 'Picks 3 fruit per harvest',
-      name: 'Iron Picker Pole',
+      description: '每次采摘 3 个树果',
+      name: '铁采摘杆',
       ingredients: {
         [ironIngot.id]: 12,
         [coal.id]: coalNeededForIngots(ironIngot.id, 12),
@@ -242,8 +242,8 @@ const upgrades: any = {
     },
     [toolLevel.SILVER]: {
       id: 'picker-pole-silver',
-      description: 'Picks 4 fruit per harvest',
-      name: 'Silver Picker Pole',
+      description: '每次采摘 4 个树果',
+      name: '白银采摘杆',
       ingredients: {
         [silverIngot.id]: 12,
         [coal.id]: coalNeededForIngots(silverIngot.id, 12),
@@ -252,8 +252,8 @@ const upgrades: any = {
     },
     [toolLevel.GOLD]: {
       id: 'picker-pole-gold',
-      description: 'Picks 5 fruit per harvest',
-      name: 'Gold Picker Pole',
+      description: '每次采摘 5 个树果',
+      name: '黄金采摘杆',
       ingredients: {
         [goldIngot.id]: 12,
         [coal.id]: coalNeededForIngots(goldIngot.id, 12),

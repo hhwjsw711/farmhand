@@ -11,7 +11,7 @@ export const cornSeed: farmhand.item = crop({
   highDemandSeasons: [season.SUMMER, season.FALL],
   id: 'corn-seed',
   lowDemandSeasons: [season.SPRING, season.WINTER],
-  name: 'Corn Kernels',
+  name: '玉米粒',
   tier: 2,
 })
 
@@ -22,5 +22,5 @@ export const corn: farmhand.item = crop({
   ...fromSeed(cornSeed, {
     canBeFermented: true,
   }),
-  name: 'Corn',
+  name: '玉米',
 })

@@ -126,7 +126,7 @@ describe('processLevelUp', () => {
 
     const [{ message }] = todaysNotifications
 
-    expect(message).toContain('Apple Sapling')
+    expect(message).toContain('苹果树苗')
     expect(message).toContain(FOREST_AVAILABLE_NOTIFICATION)
   })
 })

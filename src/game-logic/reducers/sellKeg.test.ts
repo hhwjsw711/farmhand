@@ -63,7 +63,7 @@ describe('sellKeg', () => {
       pendingPeerMessages: [
         {
           playerId: 'abc123',
-          message: '卖出了一单位发酵Carrot。',
+          message: '卖出了一单位发酵胡萝卜。',
           severity: 'warning',
         },
       ],

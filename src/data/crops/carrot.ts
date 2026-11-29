@@ -7,7 +7,7 @@ export const carrotSeed: farmhand.item = crop({
   growsInto: 'carrot',
   highDemandSeasons: [season.SPRING],
   id: 'carrot-seed',
-  name: 'Carrot Seed',
+  name: '胡萝卜种子',
   tier: 1,
 })
 
@@ -15,5 +15,5 @@ export const carrot: farmhand.item = crop({
   ...fromSeed(carrotSeed, {
     canBeFermented: true,
   }),
-  name: 'Carrot',
+  name: '胡萝卜',
 })

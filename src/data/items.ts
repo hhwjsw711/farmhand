@@ -80,7 +80,7 @@ export { apple, appleSapling, banana, bananaSapling } from './trees/index.js'
 
 export const weed = freeze({
   id: 'weed',
-  name: 'Weed',
+  name: '杂草',
   value: 0.1,
   doesPriceFluctuate: false,
   type: WEED,
@@ -106,10 +106,10 @@ export {
  * @property farmhand.module:items.wood
  */
 export const wood: farmhand.item = freeze({
-  description: 'A sturdy piece of wood, chopped from a tree.',
+  description: '从树上砍下的一段结实木材。',
   doesPriceFluctuate: false,
   id: 'wood',
-  name: 'Wood',
+  name: '木材',
   type: WOOD,
   value: 10,
 })
@@ -125,10 +125,10 @@ export const wood: farmhand.item = freeze({
  */
 export const rainbowFertilizer: farmhand.item = freeze({
   description:
-    'Helps crops grow a little faster and automatically replants them upon harvesting. Consumes seeds upon replanting and disappears if none are available. Also works for Scarecrows.',
+    '帮助作物长得快一些，并在收割后自动补种。补种会消耗种子，没有种子时则会消失。对稻草人也同样有效。',
   enablesFieldMode: fieldMode.FERTILIZE,
   id: 'rainbow-fertilizer',
-  name: 'Rainbow Fertilizer',
+  name: '彩虹肥料',
   type: FERTILIZER,
   // Rainbow Fertilizer is worth less than regular Fertilizer because it is not
   // sold in the shop. Items that are sold in the shop have automatically
@@ -141,14 +141,14 @@ export const rainbowFertilizer: farmhand.item = freeze({
  * @property farmhand.module:items.sprinkler
  */
 export const sprinkler: farmhand.item = freeze({
-  description: 'Automatically waters adjacent plants every day.',
+  description: '每天自动为相邻植物浇水。',
   enablesFieldMode: fieldMode.SET_SPRINKLER,
   // Note: The actual hoveredPlotRangeSize of sprinklers grows with the
   // player's level.
   hoveredPlotRangeSize: INITIAL_SPRINKLER_RANGE,
   id: 'sprinkler',
   isReplantable: true,
-  name: 'Sprinkler',
+  name: '洒水器',
   type: SPRINKLER,
   value: 120,
 })
@@ -157,8 +157,7 @@ export const sprinkler: farmhand.item = freeze({
  * @property farmhand.module:items.scarecrow
  */
 export const scarecrow: farmhand.item = freeze({
-  description:
-    'Prevents crows from eating your crops. One scarecrow covers an entire field, but they are afraid of storms.',
+  description: '防止乌鸦偷吃作物。一个稻草人就能保护整块田地，但它们害怕风暴。',
   enablesFieldMode: fieldMode.SET_SCARECROW,
   // Note: This needs to be a safe number (rather than Infinity) because it
   // potentially gets JSON.stringify-ed during data export. Non-safe numbers
@@ -166,7 +165,7 @@ export const scarecrow: farmhand.item = freeze({
   hoveredPlotRangeSize: Number.MAX_SAFE_INTEGER,
   id: 'scarecrow',
   isReplantable: true,
-  name: 'Scarecrow',
+  name: '稻草人',
   type: SCARECROW,
   value: 160,
 })
@@ -182,9 +181,8 @@ export const scarecrow: farmhand.item = freeze({
  */
 export const cowFeed: farmhand.item = freeze({
   id: COW_FEED_ITEM_ID,
-  description:
-    'Each cow automatically consumes one unit of Cow Feed per day. Fed cows gain and maintain weight.',
-  name: 'Cow Feed',
+  description: '每头牛每天自动消耗一单位牛饲料。吃饱的牛会增重并保持体重。',
+  name: '牛饲料',
   type: COW_FEED,
   value: 5,
 })
@@ -194,8 +192,8 @@ export const cowFeed: farmhand.item = freeze({
  */
 export const huggingMachine: farmhand.item = freeze({
   id: HUGGING_MACHINE_ITEM_ID,
-  description: 'Automatically hugs one cow three times every day.',
-  name: 'Hugging Machine',
+  description: '每天自动拥抱一头牛三次。',
+  name: '拥抱机',
   type: HUGGING_MACHINE,
   value: 500,
   getMaxPurchaseQuantity: (state: farmhand.state) => {
@@ -221,7 +219,7 @@ export const huggingMachine: farmhand.item = freeze({
  */
 export const milk1: farmhand.item = freeze({
   id: 'milk-1',
-  name: 'Grade C Milk',
+  name: 'C级牛奶',
   type: MILK,
   value: 40,
 })
@@ -231,7 +229,7 @@ export const milk1: farmhand.item = freeze({
  */
 export const milk2: farmhand.item = freeze({
   id: 'milk-2',
-  name: 'Grade B Milk',
+  name: 'B级牛奶',
   type: MILK,
   value: 80,
 })
@@ -241,7 +239,7 @@ export const milk2: farmhand.item = freeze({
  */
 export const milk3: farmhand.item = freeze({
   id: 'milk-3',
-  name: 'Grade A Milk',
+  name: 'A级牛奶',
   type: MILK,
   value: 120,
 })
@@ -251,7 +249,7 @@ export const milk3: farmhand.item = freeze({
  */
 export const rainbowMilk1: farmhand.item = freeze({
   id: 'rainbow-milk-1',
-  name: 'Grade C Rainbow Milk',
+  name: 'C级彩虹牛奶',
   type: MILK,
   value: 60,
 })
@@ -261,7 +259,7 @@ export const rainbowMilk1: farmhand.item = freeze({
  */
 export const rainbowMilk2: farmhand.item = freeze({
   id: 'rainbow-milk-2',
-  name: 'Grade B Rainbow Milk',
+  name: 'B级彩虹牛奶',
   type: MILK,
   value: 120,
 })
@@ -271,7 +269,7 @@ export const rainbowMilk2: farmhand.item = freeze({
  */
 export const rainbowMilk3: farmhand.item = freeze({
   id: 'rainbow-milk-3',
-  name: 'Grade A Rainbow Milk',
+  name: 'A级彩虹牛奶',
   type: MILK,
   value: 180,
 })
@@ -281,7 +279,7 @@ export const rainbowMilk3: farmhand.item = freeze({
  */
 export const chocolateMilk: farmhand.item = freeze({
   id: 'chocolate-milk',
-  name: 'Chocolate Milk',
+  name: '巧克力牛奶',
   type: MILK,
   value: 80,
 })

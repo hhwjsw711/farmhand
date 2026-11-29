@@ -9,7 +9,7 @@ export const soybeanSeed: farmhand.item = crop({
   cropTimeline: [2, 2],
   growsInto: 'soybean',
   id: 'soybean-seed',
-  name: 'Soybean Seeds',
+  name: '大豆种子',
   tier: 3,
 })
 
@@ -20,5 +20,5 @@ export const soybean: farmhand.item = crop({
   ...fromSeed(soybeanSeed, {
     canBeFermented: true,
   }),
-  name: 'Soybean',
+  name: '大豆',
 })

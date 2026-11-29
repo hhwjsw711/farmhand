@@ -11,7 +11,7 @@ export const sweetPotatoSeed: farmhand.item = crop({
   highDemandSeasons: [season.FALL, season.WINTER],
   id: 'sweet-potato-seed',
   lowDemandSeasons: [season.SPRING],
-  name: 'Sweet Potato Slip',
+  name: '红薯苗',
   tier: 6,
 })
 
@@ -22,5 +22,5 @@ export const sweetPotato: farmhand.item = crop({
   ...fromSeed(sweetPotatoSeed, {
     canBeFermented: true,
   }),
-  name: 'Sweet Potato',
+  name: '红薯',
 })

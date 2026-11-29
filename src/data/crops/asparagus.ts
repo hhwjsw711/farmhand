@@ -11,7 +11,7 @@ export const asparagusSeed: farmhand.item = crop({
   highDemandSeasons: [season.SUMMER],
   id: 'asparagus-seed',
   lowDemandSeasons: [season.WINTER],
-  name: 'Asparagus Seed',
+  name: '芦笋种子',
   tier: 4,
 })
 
@@ -22,5 +22,5 @@ export const asparagus: farmhand.item = crop({
   ...fromSeed(asparagusSeed, {
     canBeFermented: true,
   }),
-  name: 'Asparagus',
+  name: '芦笋',
 })

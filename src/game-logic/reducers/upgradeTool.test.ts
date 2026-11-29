@@ -135,8 +135,8 @@ describe('upgradeTool', () => {
       const result = upgradeTool(state, upgrade)
 
       expect(result.latestNotification).toBeDefined()
-      expect(result.latestNotification?.message).toContain('Basic Hoe')
-      expect(result.latestNotification?.message).toContain('Bronze Hoe')
+      expect(result.latestNotification?.message).toContain('基础锄头')
+      expect(result.latestNotification?.message).toContain('青铜锄头')
     })
 
     test('handles upgrade with no ingredients', () => {

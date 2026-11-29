@@ -143,7 +143,7 @@ describe('purchaseItem', () => {
           inventory: [{ id: huggingMachine.id, quantity: 10 }],
           todaysPurchases: { [huggingMachine.id]: 1 },
           money: 9_500,
-          pendingPeerMessages: [{ message: '购买了 1 单位Hugging Machine。' }],
+          pendingPeerMessages: [{ message: '购买了 1 单位拥抱机。' }],
         })
       })
 

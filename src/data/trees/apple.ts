@@ -18,11 +18,11 @@ export const appleSapling: farmhand.item = tree({
   fruitTimeline: [2, 2, 2],
   growsInto: 'apple',
   id: 'apple-sapling',
-  name: 'Apple Sapling',
+  name: '苹果树苗',
   tier: 2,
 })
 
 export const apple: farmhand.item = tree({
   ...fromSapling(appleSapling),
-  name: 'Apple',
+  name: '苹果',
 })

@@ -44,21 +44,21 @@ export const grapeSeed: farmhand.item = crop({
   highDemandSeasons: [season.SPRING, season.FALL],
   id: 'grape-seed',
   lowDemandSeasons: [season.WINTER],
-  name: 'Grape Seed',
+  name: '葡萄种子',
   tier: 7,
 })
 
 export const grapeVarietyNameMap: Record<grapeVariety, string> = {
-  [grapeVariety.CHARDONNAY]: 'Chardonnay',
-  [grapeVariety.SAUVIGNON_BLANC]: 'Sauvignon Blanc',
+  [grapeVariety.CHARDONNAY]: '霞多丽',
+  [grapeVariety.SAUVIGNON_BLANC]: '长相思',
   //[grapeVariety.PINOT_BLANC]: 'Pinot Blanc',
   //[grapeVariety.MUSCAT]: 'Muscat',
   //[grapeVariety.RIESLING]: 'Riesling',
   //[grapeVariety.MERLOT]: 'Merlot',
-  [grapeVariety.CABERNET_SAUVIGNON]: 'Cabernet Sauvignon',
+  [grapeVariety.CABERNET_SAUVIGNON]: '赤霞珠',
   //[grapeVariety.SYRAH]: 'Syrah',
-  [grapeVariety.TEMPRANILLO]: 'Tempranillo',
-  [grapeVariety.NEBBIOLO]: 'Nebbiolo',
+  [grapeVariety.TEMPRANILLO]: '丹魄',
+  [grapeVariety.NEBBIOLO]: '内比奥罗',
 }
 
 /**
@@ -85,7 +85,7 @@ export const grapeChardonnay: farmhand.grape = grape({
   ...fromSeed(grapeSeed, {
     variantIdx: grapeSeed.growsInto?.indexOf('grape-chardonnay'),
   }),
-  name: 'Chardonnay Grape',
+  name: '霞多丽葡萄',
   imageId: 'grape-green',
   variety: grapeVariety.CHARDONNAY,
   wineId: 'wine-chardonnay',
@@ -98,7 +98,7 @@ export const grapeSauvignonBlanc: farmhand.grape = grape({
   ...fromSeed(grapeSeed, {
     variantIdx: grapeSeed.growsInto?.indexOf('grape-sauvignon-blanc'),
   }),
-  name: 'Sauvignon Blanc Grape',
+  name: '长相思葡萄',
   imageId: 'grape-green',
   variety: grapeVariety.SAUVIGNON_BLANC,
   wineId: 'wine-sauvignon-blanc',
@@ -155,7 +155,7 @@ export const grapeCabernetSauvignon: farmhand.grape = grape({
   ...fromSeed(grapeSeed, {
     variantIdx: grapeSeed.growsInto?.indexOf('grape-cabernet-sauvignon'),
   }),
-  name: 'Cabernet Sauvignon Grape',
+  name: '赤霞珠葡萄',
   imageId: 'grape-purple',
   variety: grapeVariety.CABERNET_SAUVIGNON,
   wineId: 'wine-cabernet-sauvignon',
@@ -179,7 +179,7 @@ export const grapeTempranillo: farmhand.grape = grape({
   ...fromSeed(grapeSeed, {
     variantIdx: grapeSeed.growsInto?.indexOf('grape-tempranillo'),
   }),
-  name: 'Tempranillo Grape',
+  name: '丹魄葡萄',
   imageId: 'grape-purple',
   variety: grapeVariety.TEMPRANILLO,
   wineId: 'wine-tempranillo',
@@ -192,7 +192,7 @@ export const grapeNebbiolo: farmhand.grape = grape({
   ...fromSeed(grapeSeed, {
     variantIdx: grapeSeed.growsInto?.indexOf('grape-nebbiolo'),
   }),
-  name: 'Nebbiolo Grape',
+  name: '内比奥罗葡萄',
   imageId: 'grape-purple',
   variety: grapeVariety.NEBBIOLO,
   wineId: 'wine-nebbiolo',

@@ -9,7 +9,7 @@ export const sugarcaneSeed: farmhand.item = crop({
   cropTimeline: [2, 2, 3],
   growsInto: 'sugarcane',
   id: 'sugarcane-seed',
-  name: 'Sugarcane Seed',
+  name: '甘蔗种子',
   tier: 7,
 })
 
@@ -18,5 +18,5 @@ export const sugarcaneSeed: farmhand.item = crop({
  */
 export const sugarcane: farmhand.item = crop({
   ...fromSeed(sugarcaneSeed),
-  name: 'Sugarcane',
+  name: '甘蔗',
 })

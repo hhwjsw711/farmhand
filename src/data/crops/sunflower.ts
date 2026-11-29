@@ -11,7 +11,7 @@ export const sunflowerSeed: farmhand.item = crop({
   highDemandSeasons: [season.SUMMER],
   id: 'sunflower-seed',
   lowDemandSeasons: [season.WINTER],
-  name: 'Sunflower Seed',
+  name: '向日葵种子',
   tier: 6,
 })
 
@@ -22,5 +22,5 @@ export const sunflower: farmhand.item = crop({
   ...fromSeed(sunflowerSeed, {
     canBeFermented: true,
   }),
-  name: 'Sunflower',
+  name: '向日葵',
 })

@@ -8,10 +8,10 @@ export const SEASON_ORDER: season[] = [
 ]
 
 export const seasonNameMap: Record<season, string> = {
-  [season.SPRING]: 'Spring',
-  [season.SUMMER]: 'Summer',
-  [season.FALL]: 'Fall',
-  [season.WINTER]: 'Winter',
+  [season.SPRING]: '春季',
+  [season.SUMMER]: '夏季',
+  [season.FALL]: '秋季',
+  [season.WINTER]: '冬季',
 }
 
 // A CSS `filter` value per season, applied to the Field, Cow Pen, and Forest

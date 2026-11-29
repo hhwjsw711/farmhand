@@ -11,7 +11,7 @@ export const jalapenoSeed: farmhand.item = crop({
   highDemandSeasons: [season.SPRING, season.SUMMER],
   id: 'jalapeno-seed',
   lowDemandSeasons: [season.FALL, season.WINTER],
-  name: 'Jalapeño Seed',
+  name: '墨西哥辣椒种子',
   tier: 4,
 })
 
@@ -22,5 +22,5 @@ export const jalapeno: farmhand.item = crop({
   ...fromSeed(jalapenoSeed, {
     canBeFermented: true,
   }),
-  name: 'Jalapeño',
+  name: '墨西哥辣椒',
 })

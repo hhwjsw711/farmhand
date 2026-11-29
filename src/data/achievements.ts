@@ -69,8 +69,8 @@ export const progressAchievement = (
 const achievements: farmhand.achievement[] = [
   ((reward = 100) => ({
     id: 'plant-crop',
-    name: 'Plant a Crop',
-    description: 'Purchase a seed and plant it in the field.',
+    name: '种下作物',
+    description: '购买种子并种到田里。',
     rewardDescription: dollarString(reward),
     condition: state =>
       Boolean(
@@ -87,8 +87,8 @@ const achievements: farmhand.achievement[] = [
 
   ((reward = 150) => ({
     id: 'water-crop',
-    name: 'Water a Crop',
-    description: 'Water a crop that you planted.',
+    name: '给作物浇水',
+    description: '给你种下的作物浇水。',
     rewardDescription: dollarString(reward),
     condition: state =>
       Boolean(
@@ -102,8 +102,8 @@ const achievements: farmhand.achievement[] = [
 
   ((reward = 200) => ({
     id: 'harvest-crop',
-    name: 'Harvest a Crop',
-    description: 'Harvest a crop that you planted.',
+    name: '收割作物',
+    description: '收割你种下的作物。',
     rewardDescription: dollarString(reward),
     condition: state => sumOfCropsHarvested(state.cropsHarvested) >= 1,
     reward: state => addMoney(state, reward),
@@ -111,20 +111,20 @@ const achievements: farmhand.achievement[] = [
 
   ((reward = EXPERIENCE_VALUES.LOAN_PAID_OFF) => ({
     id: 'financial-freedom',
-    name: 'Financial Freedom',
-    description: 'Pay off your initial loan from the bank.',
-    rewardDescription: `${reward} experience points`,
+    name: '财务自由',
+    description: '还清你最初向银行借的贷款。',
+    rewardDescription: `${reward} 点经验`,
     condition: state => state.loanBalance === 0,
     reward: state => addExperience(state, reward),
   }))(),
 
   ((goal = 10000) => ({
     id: 'unlock-crop-price-guide',
-    name: 'Prove Yourself as a Farmer',
-    description: `Show that you can run a farm by earning at least ${dollarString(
+    name: '证明你是合格的农场主',
+    description: `至少挣到 ${dollarString(
       goal
-    )}. Proven farmers get access to the Crop Price Guide, an invaluable tool for making better buying and selling decisions!`,
-    rewardDescription: 'Crop Price Guide',
+    )}，证明你有经营农场的能力。获得认证的农场主可以使用「作物价格指南」——买卖决策的得力助手！`,
+    rewardDescription: '作物价格指南',
     ...progressAchievement(goal, state => state.revenue),
     // Reward is a no-op for this achievement. The value of
     // state.completedAchievements['unlock-crop-price-guide'] (which is
@@ -135,19 +135,18 @@ const achievements: farmhand.achievement[] = [
 
   ((reward = 15) => ({
     id: 'purchase-cow-pen',
-    name: 'Purchase a Cow Pen',
-    description:
-      'Construct any size cow pen to let your bovine buddies moo-ve on in!',
-    rewardDescription: `${reward} units of ${cowFeed.name}`,
+    name: '购置牛棚',
+    description: '建一座任意规模的牛棚，让你的牛牛伙伴哞哞入住！',
+    rewardDescription: `${reward} 单位${cowFeed.name}`,
     condition: state => state.purchasedCowPen > 0,
     reward: state => addItemToInventory(state, cowFeed, reward, true),
   }))(),
 
   ((reward = 100, goal = Object.keys(standardCowColors).length) => ({
     id: 'purchase-all-cow-colors',
-    name: 'Cows of Many Colors',
-    description: 'Show that you love all cows and purchase one of every color.',
-    rewardDescription: `${reward} units of ${cowFeed.name}`,
+    name: '多彩牛群',
+    description: '证明你爱每一头牛：把每种颜色都买上一头。',
+    rewardDescription: `${reward} 单位${cowFeed.name}`,
     ...progressAchievement(
       goal,
       state =>
@@ -160,8 +159,8 @@ const achievements: farmhand.achievement[] = [
 
   ((reward = 150) => ({
     id: 'play-during-october',
-    name: 'Halloween Harvest',
-    description: 'Play Farmhand in October and get the gift of the season.',
+    name: '万圣节丰收',
+    description: '在十月游玩，领取应季礼物。',
     rewardDescription: `${reward} units of ${itemsMap['jackolantern'].name}`,
     condition: () => isOctober(),
     reward: state =>
@@ -170,11 +169,11 @@ const achievements: farmhand.achievement[] = [
 
   ((reward = 100, goal = 10_000) => ({
     id: 'sell-10000-jack-o-lanterns',
-    name: 'Spooky Pumpkin Patch',
-    description: `Sell ${integerString(goal)} units of ${
+    name: '诡异南瓜田',
+    description: `卖出 ${integerString(goal)} 单位${
       itemsMap['jackolantern'].name
-    }. That's enough to fill a whole pumpkin patch!`,
-    rewardDescription: `${reward} units of ${itemsMap['scarecrow'].name}`,
+    }。这足够填满一整片南瓜田了！`,
+    rewardDescription: `${reward} 单位${itemsMap['scarecrow'].name}`,
     ...progressAchievement(goal, state => state.itemsSold.jackolantern || 0),
     reward: state =>
       addItemToInventory(state, itemsMap['scarecrow'], reward, true),
@@ -182,9 +181,9 @@ const achievements: farmhand.achievement[] = [
 
   ((goal = 5000, reward = 25) => ({
     id: 'daily-profit-1',
-    name: `Daily profit: ${dollarString(goal)}`,
-    description: `Earn ${dollarString(goal)} of profit in a single day.`,
-    rewardDescription: `${reward} units of ${itemsMap['fertilizer'].name}`,
+    name: `单日利润：${dollarString(goal)}`,
+    description: `在一天之内赚到 ${dollarString(goal)} 的利润。`,
+    rewardDescription: `${reward} 单位${itemsMap['fertilizer'].name}`,
     ...progressAchievement(goal, state =>
       getProfitRecord(
         state.recordSingleDayProfit,
@@ -198,9 +197,9 @@ const achievements: farmhand.achievement[] = [
 
   ((goal = 15000, reward = 50) => ({
     id: 'daily-profit-2',
-    name: `Daily profit: ${dollarString(goal)}`,
-    description: `Earn ${dollarString(goal)} of profit in a single day.`,
-    rewardDescription: `${reward} units of ${itemsMap['onion-seed'].name}`,
+    name: `单日利润：${dollarString(goal)}`,
+    description: `在一天之内赚到 ${dollarString(goal)} 的利润。`,
+    rewardDescription: `${reward} 单位${itemsMap['onion-seed'].name}`,
     ...progressAchievement(goal, state =>
       getProfitRecord(
         state.recordSingleDayProfit,
@@ -214,9 +213,9 @@ const achievements: farmhand.achievement[] = [
 
   ((goal = 50000, reward = 100) => ({
     id: 'daily-profit-3',
-    name: `Daily profit: ${dollarString(goal)}`,
-    description: `Earn ${dollarString(goal)} of profit in a single day.`,
-    rewardDescription: `${reward} units of ${itemsMap['tomato-seed'].name}`,
+    name: `单日利润：${dollarString(goal)}`,
+    description: `在一天之内赚到 ${dollarString(goal)} 的利润。`,
+    rewardDescription: `${reward} 单位${itemsMap['tomato-seed'].name}`,
     ...progressAchievement(goal, state =>
       getProfitRecord(
         state.recordSingleDayProfit,
@@ -230,54 +229,54 @@ const achievements: farmhand.achievement[] = [
 
   ((goal = 2500, reward = 35, rewardItem = itemsMap['pumpkin-seed']) => ({
     id: 'profit-average-1',
-    name: `7-day profit average: ${dollarString(goal)}`,
-    description: `Reach a 7-day profit average of ${dollarString(goal)}.`,
-    rewardDescription: `${reward} units of ${rewardItem.name}`,
+    name: `7 日平均利润：${dollarString(goal)}`,
+    description: `达到 ${dollarString(goal)} 的 7 日平均利润。`,
+    rewardDescription: `${reward} 单位${rewardItem.name}`,
     ...progressAchievement(goal, state => state.record7dayProfitAverage),
     reward: state => addItemToInventory(state, rewardItem, reward, true),
   }))(),
 
   ((goal = 10000, reward = 100, rewardItem = itemsMap['potato-seed']) => ({
     id: 'profit-average-2',
-    name: `7-day profit average: ${dollarString(goal)}`,
-    description: `Reach a 7-day profit average of ${dollarString(goal)}.`,
-    rewardDescription: `${reward} units of ${rewardItem.name}`,
+    name: `7 日平均利润：${dollarString(goal)}`,
+    description: `达到 ${dollarString(goal)} 的 7 日平均利润。`,
+    rewardDescription: `${reward} 单位${rewardItem.name}`,
     ...progressAchievement(goal, state => state.record7dayProfitAverage),
     reward: state => addItemToInventory(state, rewardItem, reward, true),
   }))(),
 
   ((goal = 25000, reward = 250, rewardItem = itemsMap['soybean-seed']) => ({
     id: 'profit-average-3',
-    name: `7-day profit average: ${dollarString(goal)}`,
-    description: `Reach a 7-day profit average of ${dollarString(goal)}.`,
-    rewardDescription: `${reward} units of ${rewardItem.name}`,
+    name: `7 日平均利润：${dollarString(goal)}`,
+    description: `达到 ${dollarString(goal)} 的 7 日平均利润。`,
+    rewardDescription: `${reward} 单位${rewardItem.name}`,
     ...progressAchievement(goal, state => state.record7dayProfitAverage),
     reward: state => addItemToInventory(state, rewardItem, reward, true),
   }))(),
 
   ((goal = 50000, reward = 300, rewardItem = itemsMap['chocolate-milk']) => ({
     id: 'profit-average-4',
-    name: `7-day profit average: ${dollarString(goal)}`,
-    description: `Reach a 7-day profit average of ${dollarString(goal)}.`,
-    rewardDescription: `${reward} units of ${rewardItem.name}`,
+    name: `7 日平均利润：${dollarString(goal)}`,
+    description: `达到 ${dollarString(goal)} 的 7 日平均利润。`,
+    rewardDescription: `${reward} 单位${rewardItem.name}`,
     ...progressAchievement(goal, state => state.record7dayProfitAverage),
     reward: state => addItemToInventory(state, rewardItem, reward, true),
   }))(),
 
   ((goal = 150000, reward = 500, rewardItem = itemsMap['rainbow-milk-3']) => ({
     id: 'profit-average-5',
-    name: `7-day profit average: ${dollarString(goal)}`,
-    description: `Reach a 7-day profit average of ${dollarString(goal)}.`,
-    rewardDescription: `${reward} units of ${rewardItem.name}`,
+    name: `7 日平均利润：${dollarString(goal)}`,
+    description: `达到 ${dollarString(goal)} 的 7 日平均利润。`,
+    rewardDescription: `${reward} 单位${rewardItem.name}`,
     ...progressAchievement(goal, state => state.record7dayProfitAverage),
     reward: state => addItemToInventory(state, rewardItem, reward, true),
   }))(),
 
   ((goal = 1000000, reward = 1000, rewardItem = itemsMap['rainbowCheese']) => ({
     id: 'profit-average-6',
-    name: `7-day profit average: ${dollarString(goal)}`,
-    description: `Reach a 7-day profit average of ${dollarString(goal)}.`,
-    rewardDescription: `${reward} units of ${rewardItem.name}`,
+    name: `7 日平均利润：${dollarString(goal)}`,
+    description: `达到 ${dollarString(goal)} 的 7 日平均利润。`,
+    rewardDescription: `${integerString(reward)} 单位${rewardItem.name}`,
     ...progressAchievement(goal, state => state.record7dayProfitAverage),
     reward: state => addItemToInventory(state, rewardItem, reward, true),
   }))(),
@@ -289,9 +288,9 @@ const achievements: farmhand.achievement[] = [
     rewardItem = itemsMap['fertilizer']
   ) => ({
     id: 'sale-goal-1',
-    name: `Dairy Master`,
-    description: `Sell ${integerString(goal)} units of ${goalItem.name}.`,
-    rewardDescription: `${integerString(reward)} ${rewardItem.name} units`,
+    name: `乳业大亨`,
+    description: `卖出 ${integerString(goal)} 单位${goalItem.name}。`,
+    rewardDescription: `${integerString(reward)} 单位${rewardItem.name}`,
     ...progressAchievement(goal, state => state.itemsSold[goalItem.id] || 0),
     reward: state => addItemToInventory(state, rewardItem, reward, true),
   }))(),
@@ -303,18 +302,18 @@ const achievements: farmhand.achievement[] = [
     rewardItem = itemsMap['scarecrow']
   ) => ({
     id: 'sale-goal-2',
-    name: `A Big Average Rainbow`,
-    description: `Sell ${integerString(goal)} units of ${goalItem.name}.`,
-    rewardDescription: `${integerString(reward)} ${rewardItem.name} units`,
+    name: `普通彩虹大家族`,
+    description: `卖出 ${integerString(goal)} 单位${goalItem.name}。`,
+    rewardDescription: `${integerString(reward)} 单位${rewardItem.name}`,
     ...progressAchievement(goal, state => state.itemsSold[goalItem.id] || 0),
     reward: state => addItemToInventory(state, rewardItem, reward, true),
   }))(),
 
   ((goal = 10000, goalItem = itemsMap['burger'], reward = 5000) => ({
     id: 'sale-goal-3',
-    name: `Burger Master`,
-    description: `Sell ${integerString(goal)} ${goalItem.name} units.`,
-    rewardDescription: `${integerString(reward)} additional inventory spaces`,
+    name: `汉堡大师`,
+    description: `卖出 ${integerString(goal)} 单位${goalItem.name}。`,
+    rewardDescription: `${integerString(reward)} 个额外库存空间`,
     ...progressAchievement(goal, state => state.itemsSold[goalItem.id] || 0),
     reward: state => ({
       ...state,
@@ -324,11 +323,9 @@ const achievements: farmhand.achievement[] = [
 
   ((goal = 1000, reward = 100) => ({
     id: 'steady-stasher',
-    name: 'Steady Stasher',
-    description: `Expand your storage capacity to ${integerString(
-      goal
-    )} units.`,
-    rewardDescription: `${integerString(reward)} additional inventory spaces`,
+    name: '稳健囤货人',
+    description: `把库存容量扩大到 ${integerString(goal)} 单位。`,
+    rewardDescription: `${integerString(reward)} 个额外库存空间`,
     ...progressAchievement(goal, state => state.inventoryLimit),
     reward: state => ({
       ...state,
@@ -338,11 +335,9 @@ const achievements: farmhand.achievement[] = [
 
   ((goal = 10000, reward = 1000) => ({
     id: 'heavy-hoarder',
-    name: 'Heavy Hoarder',
-    description: `Expand your storage capacity to ${integerString(
-      goal
-    )} units.`,
-    rewardDescription: `${integerString(reward)} additional inventory spaces`,
+    name: '重度囤货人',
+    description: `把库存容量扩大到 ${integerString(goal)} 单位。`,
+    rewardDescription: `${integerString(reward)} 个额外库存空间`,
     ...progressAchievement(goal, state => state.inventoryLimit),
     reward: state => ({
       ...state,
@@ -352,11 +347,9 @@ const achievements: farmhand.achievement[] = [
 
   ((goal = 100000, reward = 10000) => ({
     id: 'pro-prepper',
-    name: 'Pro Prepper',
-    description: `Expand your storage capacity to ${integerString(
-      goal
-    )} units.`,
-    rewardDescription: `${integerString(reward)} additional inventory spaces`,
+    name: '囤货专家',
+    description: `把库存容量扩大到 ${integerString(goal)} 单位。`,
+    rewardDescription: `${integerString(reward)} 个额外库存空间`,
     ...progressAchievement(goal, state => state.inventoryLimit),
     reward: state => ({
       ...state,
@@ -366,42 +359,42 @@ const achievements: farmhand.achievement[] = [
 
   ((goal = 500000) => ({
     id: 'i-am-rich-1',
-    name: 'I am Rich!',
-    description: `Earn ${dollarString(goal)}.`,
-    rewardDescription: `All sales receive a ${percentageString(
+    name: '我是有钱人！',
+    description: `赚到 ${dollarString(goal)}。`,
+    rewardDescription: `所有销售获得 ${percentageString(
       I_AM_RICH_BONUSES[0]
-    )} bonus`,
+    )} 加成`,
     ...progressAchievement(goal, state => state.revenue),
     reward: state => state,
   }))(),
 
   ((goal = 1000000) => ({
     id: 'i-am-rich-2',
-    name: 'Millionaire',
-    description: `Earn ${dollarString(goal)}.`,
-    rewardDescription: `All sales receive a ${percentageString(
+    name: '百万富翁',
+    description: `赚到 ${dollarString(goal)}。`,
+    rewardDescription: `所有销售获得 ${percentageString(
       I_AM_RICH_BONUSES[1]
-    )} bonus`,
+    )} 加成`,
     ...progressAchievement(goal, state => state.revenue),
     reward: state => state,
   }))(),
 
   ((goal = 1000000000) => ({
     id: 'i-am-rich-3',
-    name: 'Billionaire',
-    description: `Earn ${dollarString(goal)}.`,
-    rewardDescription: `All sales receive a ${percentageString(
+    name: '亿万富翁',
+    description: `赚到 ${dollarString(goal)}。`,
+    rewardDescription: `所有销售获得 ${percentageString(
       I_AM_RICH_BONUSES[2]
-    )} bonus`,
+    )} 加成`,
     ...progressAchievement(goal, state => state.revenue),
     reward: state => state,
   }))(),
 
   ((goal = Math.floor(Math.PI * 1_000_000), reward = 1000) => ({
     id: 'lord-of-the-pies',
-    name: 'Lord of the Pies',
-    description: `Have ${dollarString(goal)} on hand.`,
-    rewardDescription: `${integerString(reward)} units of ${
+    name: '派之领主',
+    description: `手头恰好持有 ${dollarString(goal)}。`,
+    rewardDescription: `${integerString(reward)} 单位${
       itemsMap['pumpkin-pie'].name
     }`,
     condition: state => Math.floor(state.money) === goal,
@@ -411,9 +404,9 @@ const achievements: farmhand.achievement[] = [
 
   (() => ({
     id: 'gold-digger',
-    name: 'Gold Digger',
-    description: `Dig up your first piece of gold.`,
-    rewardDescription: `A Gold Ingot`,
+    name: '淘金者',
+    description: '挖出你的第一块黄金。',
+    rewardDescription: '一块金锭',
     condition: state => !!state.inventory.find(i => i.id === 'gold-ore'),
     reward: state => {
       return addItemToInventory(state, itemsMap['gold-ingot'], 1, true)
@@ -422,9 +415,9 @@ const achievements: farmhand.achievement[] = [
 
   ((goal = 1000, reward = 50) => ({
     id: 'orchardist',
-    name: 'Orchardist',
-    description: `Pick ${integerString(goal)} fruits from trees in the Forest.`,
-    rewardDescription: `${reward} units of ${itemsMap['apple-sapling'].name}`,
+    name: '果园主',
+    description: `在森林里从树上采摘 ${integerString(goal)} 个树果。`,
+    rewardDescription: `${reward} 单位${itemsMap['apple-sapling'].name}`,
     ...progressAchievement(goal, state =>
       sumOfPartialRecordValues(state.treeFruitsHarvested)
     ),
@@ -434,8 +427,8 @@ const achievements: farmhand.achievement[] = [
 
   ((goal = 100, reward = 100_000) => ({
     id: 'piemaker',
-    name: 'Piemaker',
-    description: `Make ${integerString(goal)} pies.`,
+    name: '派师傅',
+    description: `制作 ${integerString(goal)} 个派。`,
     rewardDescription: dollarString(reward),
     ...progressAchievement(goal, state => sumOfPiesMade(state.recipesMade)),
     reward: state => addMoney(state, reward),
@@ -443,17 +436,17 @@ const achievements: farmhand.achievement[] = [
 
   ((goal = 250, reward = 500) => ({
     id: 'deforestation',
-    name: 'Deforestation',
-    description: `Chop down ${integerString(goal)} trees in the Forest.`,
-    rewardDescription: `${reward} units of ${itemsMap['wood'].name}`,
+    name: '滥伐森林',
+    description: `在森林里砍倒 ${integerString(goal)} 棵树。`,
+    rewardDescription: `${reward} 单位${itemsMap['wood'].name}`,
     ...progressAchievement(goal, state => state.treesChopped),
     reward: state => addItemToInventory(state, itemsMap['wood'], reward, true),
   }))(),
 
   ((reward = 100) => ({
     id: 'farmhand-shuffle-first-match',
-    name: 'Shuffle Up and Deal',
-    description: 'Play your first match of Farmhand Shuffle.',
+    name: '洗牌开局',
+    description: '进行你的第一局 Farmhand Shuffle。',
     rewardDescription: dollarString(reward),
     // Keyed off totalMatchesPlayed (incremented on every settled match -
     // win, loss, or draw) rather than totalWins + totalLosses, so a
@@ -464,10 +457,8 @@ const achievements: farmhand.achievement[] = [
 
   ((goal = 3, reward = 150) => ({
     id: 'farmhand-shuffle-win-streak-1',
-    name: 'Hot Streak',
-    description: `Win ${integerString(
-      goal
-    )} Farmhand Shuffle matches in a row.`,
+    name: '连胜热浪',
+    description: `连续赢下 ${integerString(goal)} 局 Farmhand Shuffle。`,
     rewardDescription: dollarString(reward),
     ...progressAchievement(
       goal,
@@ -478,10 +469,8 @@ const achievements: farmhand.achievement[] = [
 
   ((goal = 5, reward = 300) => ({
     id: 'farmhand-shuffle-win-streak-2',
-    name: 'On a Roll',
-    description: `Win ${integerString(
-      goal
-    )} Farmhand Shuffle matches in a row.`,
+    name: '手气正旺',
+    description: `连续赢下 ${integerString(goal)} 局 Farmhand Shuffle。`,
     rewardDescription: dollarString(reward),
     ...progressAchievement(
       goal,
@@ -492,10 +481,8 @@ const achievements: farmhand.achievement[] = [
 
   ((goal = 10, reward = 750) => ({
     id: 'farmhand-shuffle-win-streak-3',
-    name: 'Unstoppable',
-    description: `Win ${integerString(
-      goal
-    )} Farmhand Shuffle matches in a row.`,
+    name: '势不可挡',
+    description: `连续赢下 ${integerString(goal)} 局 Farmhand Shuffle。`,
     rewardDescription: dollarString(reward),
     ...progressAchievement(
       goal,
@@ -506,11 +493,11 @@ const achievements: farmhand.achievement[] = [
 
   ((goal = 100, reward = 25) => ({
     id: 'landscaper',
-    name: 'Landscaper',
-    description: `Spread ${integerString(
+    name: '造园师',
+    description: `在森林里给树施用 ${integerString(
       goal
-    )} bags of mulch (of any type) on trees in the Forest.`,
-    rewardDescription: `${reward} units of ${itemsMap['rainbow-mulch'].name}`,
+    )} 袋覆盖物（任意种类均可）。`,
+    rewardDescription: `${reward} 单位${itemsMap['rainbow-mulch'].name}`,
     ...progressAchievement(goal, state =>
       sumOfPartialRecordValues(state.mulchApplied)
     ),

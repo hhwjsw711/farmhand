@@ -9,7 +9,7 @@ export const wheatSeed: farmhand.item = crop({
   cropTimeline: [1, 1],
   growsInto: 'wheat',
   id: 'wheat-seed',
-  name: 'Wheat Seeds',
+  name: '小麦种子',
   tier: 3,
 })
 
@@ -18,5 +18,5 @@ export const wheatSeed: farmhand.item = crop({
  */
 export const wheat: farmhand.item = crop({
   ...fromSeed(wheatSeed),
-  name: 'Wheat',
+  name: '小麦',
 })

@@ -69,14 +69,9 @@ describe('harvest-crop', () => {
 })
 
 const iAmRichVariants = [
-  ['i-am-rich-1', 500000, 'Earn $500,000.', 'All sales receive a 5% bonus'],
-  ['i-am-rich-2', 1000000, 'Earn $1,000,000.', 'All sales receive a 10% bonus'],
-  [
-    'i-am-rich-3',
-    1000000000,
-    'Earn $1,000,000,000.',
-    'All sales receive a 25% bonus',
-  ],
+  ['i-am-rich-1', 500000, '赚到 $500,000。', '所有销售获得 5% 加成'],
+  ['i-am-rich-2', 1000000, '赚到 $1,000,000。', '所有销售获得 10% 加成'],
+  ['i-am-rich-3', 1000000000, '赚到 $1,000,000,000。', '所有销售获得 25% 加成'],
 ]
 
 describe.each(iAmRichVariants)(

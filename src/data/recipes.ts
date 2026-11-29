@@ -46,12 +46,12 @@ const convertToRecipe = (partialRecipe: PartialRecipe): farmhand.recipe => {
  */
 export const salt: farmhand.recipe = convertToRecipe({
   id: 'salt',
-  name: 'Salt',
+  name: '盐',
   ingredients: {
     [items.saltRock.id]: 1,
   },
   condition: state => (state.itemsSold[items.saltRock.id] || 0) >= 30,
-  description: 'Useful for seasoning food and fermentation.',
+  description: '可用于调味和发酵。',
   recipeType: recipeType.KITCHEN,
 })
 
@@ -60,7 +60,7 @@ export const salt: farmhand.recipe = convertToRecipe({
  */
 export const flour: farmhand.recipe = convertToRecipe({
   id: 'flour',
-  name: 'Flour',
+  name: '面粉',
   ingredients: {
     [items.wheat.id]: 10,
   },
@@ -73,7 +73,7 @@ export const flour: farmhand.recipe = convertToRecipe({
  */
 export const sugar: farmhand.recipe = convertToRecipe({
   id: 'sugar',
-  name: 'Sugar',
+  name: '糖',
   ingredients: {
     [items.sugarcane.id]: 5,
   },
@@ -86,7 +86,7 @@ export const sugar: farmhand.recipe = convertToRecipe({
  */
 export const yeast: farmhand.recipe = convertToRecipe({
   id: 'yeast',
-  name: 'Yeast',
+  name: '酵母',
   ingredients: {
     [flour.id]: 5,
   },
@@ -98,7 +98,7 @@ const getWineRecipeFromGrape = (grape: farmhand.grape): farmhand.wine => {
   return {
     ...convertToRecipe({
       id: grape.wineId,
-      name: `${grapeVarietyNameMap[grape.variety]} Wine`,
+      name: `${grapeVarietyNameMap[grape.variety]}葡萄酒`,
       type: itemType.CRAFTED_ITEM,
       ingredients: {
         [grape.id]: GRAPES_REQUIRED_FOR_WINE,
@@ -117,7 +117,7 @@ const getWineRecipeFromGrape = (grape: farmhand.grape): farmhand.wine => {
  */
 export const bread: farmhand.recipe = convertToRecipe({
   id: 'bread',
-  name: 'Bread',
+  name: '面包',
   ingredients: {
     [flour.id]: 10,
     [yeast.id]: 5,
@@ -133,7 +133,7 @@ export const bread: farmhand.recipe = convertToRecipe({
  */
 export const butter: farmhand.recipe = convertToRecipe({
   id: 'butter',
-  name: 'Butter',
+  name: '黄油',
   ingredients: {
     [items.milk3.id]: 5,
   },
@@ -146,7 +146,7 @@ export const butter: farmhand.recipe = convertToRecipe({
  */
 export const sunButter: farmhand.recipe = convertToRecipe({
   id: 'sun-butter',
-  name: 'Sun Butter',
+  name: '葵花籽酱',
   ingredients: {
     [items.sunflower.id]: 25,
   },
@@ -160,7 +160,7 @@ export const sunButter: farmhand.recipe = convertToRecipe({
  */
 export const oliveOil = convertToRecipe({
   id: 'olive-oil',
-  name: 'Olive Oil',
+  name: '橄榄油',
   ingredients: {
     [items.olive.id]: 250,
   },
@@ -173,7 +173,7 @@ export const oliveOil = convertToRecipe({
  */
 export const cheese: farmhand.recipe = convertToRecipe({
   id: 'cheese',
-  name: 'Cheese',
+  name: '奶酪',
   ingredients: {
     [items.milk3.id]: 8,
   },
@@ -186,7 +186,7 @@ export const cheese: farmhand.recipe = convertToRecipe({
  */
 export const rainbowCheese: farmhand.recipe = convertToRecipe({
   id: 'rainbowCheese',
-  name: 'Rainbow Cheese',
+  name: '彩虹奶酪',
   ingredients: {
     [items.rainbowMilk3.id]: 10,
   },
@@ -199,7 +199,7 @@ export const rainbowCheese: farmhand.recipe = convertToRecipe({
  */
 export const chocolate: farmhand.recipe = convertToRecipe({
   id: 'chocolate',
-  name: 'Chocolate',
+  name: '巧克力',
   ingredients: {
     [items.chocolateMilk.id]: 10,
   },
@@ -212,7 +212,7 @@ export const chocolate: farmhand.recipe = convertToRecipe({
  */
 export const carrotSoup: farmhand.recipe = convertToRecipe({
   id: 'carrot-soup',
-  name: 'Carrot Soup',
+  name: '胡萝卜汤',
   ingredients: {
     [items.carrot.id]: 4,
   },
@@ -225,7 +225,7 @@ export const carrotSoup: farmhand.recipe = convertToRecipe({
  */
 export const jackolantern: farmhand.recipe = convertToRecipe({
   id: 'jackolantern',
-  name: "Jack-o'-lantern",
+  name: '南瓜灯',
   ingredients: {
     [items.pumpkin.id]: 1,
   },
@@ -238,7 +238,7 @@ export const jackolantern: farmhand.recipe = convertToRecipe({
  */
 export const spaghetti: farmhand.recipe = convertToRecipe({
   id: 'spaghetti',
-  name: 'Spaghetti',
+  name: '意式细面',
   ingredients: {
     [items.wheat.id]: 10,
     [items.tomato.id]: 2,
@@ -254,7 +254,7 @@ export const spaghetti: farmhand.recipe = convertToRecipe({
  */
 export const frenchOnionSoup: farmhand.recipe = convertToRecipe({
   id: 'french-onion-soup',
-  name: 'French Onion Soup',
+  name: '法式洋葱汤',
   ingredients: {
     [items.onion.id]: 5,
     [cheese.id]: 2,
@@ -271,7 +271,7 @@ export const frenchOnionSoup: farmhand.recipe = convertToRecipe({
  */
 export const burger: farmhand.recipe = convertToRecipe({
   id: 'burger',
-  name: 'Burger',
+  name: '汉堡',
   ingredients: {
     [bread.id]: 1,
     [cheese.id]: 1,
@@ -295,7 +295,7 @@ export const burger: farmhand.recipe = convertToRecipe({
  */
 export const summerSalad: farmhand.recipe = convertToRecipe({
   id: 'summer-salad',
-  name: 'Summer Salad',
+  name: '夏日沙拉',
   ingredients: {
     [items.spinach.id]: 6,
     [items.corn.id]: 1,
@@ -313,7 +313,7 @@ export const summerSalad: farmhand.recipe = convertToRecipe({
  */
 export const soyMilk: farmhand.recipe = convertToRecipe({
   id: 'soy-milk',
-  name: 'Soy Milk',
+  name: '豆奶',
   ingredients: {
     [items.soybean.id]: 20,
   },
@@ -326,7 +326,7 @@ export const soyMilk: farmhand.recipe = convertToRecipe({
  */
 export const chocolateSoyMilk: farmhand.recipe = convertToRecipe({
   id: 'chocolate-soy-milk',
-  name: 'Chocolate Soy Milk',
+  name: '巧克力豆奶',
   ingredients: {
     [soyMilk.id]: 1,
     [chocolate.id]: 1,
@@ -342,7 +342,7 @@ export const chocolateSoyMilk: farmhand.recipe = convertToRecipe({
  */
 export const tofu: farmhand.recipe = convertToRecipe({
   id: 'tofu',
-  name: 'Tofu',
+  name: '豆腐',
   ingredients: {
     [soyMilk.id]: 4,
   },
@@ -355,7 +355,7 @@ export const tofu: farmhand.recipe = convertToRecipe({
  */
 export const chicknPotPie: farmhand.recipe = convertToRecipe({
   id: 'chickn-pot-pie',
-  name: "Chick'n Pot Pie",
+  name: '素鸡派',
   ingredients: {
     [tofu.id]: 6,
     [items.pea.id]: 10,
@@ -378,7 +378,7 @@ export const chicknPotPie: farmhand.recipe = convertToRecipe({
  */
 export const hotSauce: farmhand.recipe = convertToRecipe({
   id: 'hot-sauce',
-  name: 'Hot Sauce',
+  name: '辣酱',
   ingredients: {
     [items.jalapeno.id]: 10,
     [salt.id]: 1,
@@ -392,7 +392,7 @@ export const hotSauce: farmhand.recipe = convertToRecipe({
  */
 export const salsa: farmhand.recipe = convertToRecipe({
   id: 'salsa',
-  name: 'Salsa',
+  name: '莎莎酱',
   ingredients: {
     [items.jalapeno.id]: 1,
     [items.onion.id]: 1,
@@ -412,7 +412,7 @@ export const salsa: farmhand.recipe = convertToRecipe({
  */
 export const spicyCheese: farmhand.recipe = convertToRecipe({
   id: 'spicy-cheese',
-  name: 'Spicy Cheese',
+  name: '辣味奶酪',
   ingredients: {
     [items.jalapeno.id]: 4,
     [items.milk3.id]: 10,
@@ -428,7 +428,7 @@ export const spicyCheese: farmhand.recipe = convertToRecipe({
  */
 export const vegetableOil: farmhand.recipe = convertToRecipe({
   id: 'vegetable-oil',
-  name: 'Vegetable Oil',
+  name: '植物油',
   ingredients: {
     [items.soybean.id]: 350,
   },
@@ -441,7 +441,7 @@ export const vegetableOil: farmhand.recipe = convertToRecipe({
  */
 export const friedTofu: farmhand.recipe = convertToRecipe({
   id: 'fried-tofu',
-  name: 'Deep Fried Tofu',
+  name: '炸豆腐',
   ingredients: {
     [tofu.id]: 1,
     [vegetableOil.id]: 2,
@@ -457,7 +457,7 @@ export const friedTofu: farmhand.recipe = convertToRecipe({
  */
 export const spicyPickledGarlic: farmhand.recipe = convertToRecipe({
   id: 'spicy-pickled-garlic',
-  name: 'Spicy Pickled Garlic',
+  name: '辣泡蒜',
   ingredients: {
     [items.jalapeno.id]: 2,
     [items.garlic.id]: 5,
@@ -473,7 +473,7 @@ export const spicyPickledGarlic: farmhand.recipe = convertToRecipe({
  */
 export const garlicFries: farmhand.recipe = convertToRecipe({
   id: 'garlic-fries',
-  name: 'Garlic Fries',
+  name: '蒜香薯条',
   ingredients: {
     [items.potato.id]: 5,
     [items.garlic.id]: 3,
@@ -491,7 +491,7 @@ export const garlicFries: farmhand.recipe = convertToRecipe({
  */
 export const garlicBread: farmhand.recipe = convertToRecipe({
   id: 'garlic-bread',
-  name: 'Garlic Bread',
+  name: '蒜香面包',
   ingredients: {
     [bread.id]: 1,
     [items.garlic.id]: 5,
@@ -509,7 +509,7 @@ export const garlicBread: farmhand.recipe = convertToRecipe({
  */
 export const strawberryJam: farmhand.recipe = convertToRecipe({
   id: 'strawberry-jam',
-  name: 'Strawberry Jam',
+  name: '草莓果酱',
   ingredients: {
     [items.strawberry.id]: 10,
   },
@@ -522,7 +522,7 @@ export const strawberryJam: farmhand.recipe = convertToRecipe({
  */
 export const spicyAppleJam: farmhand.recipe = convertToRecipe({
   id: 'spicy-apple-jam',
-  name: 'Spicy Apple Jam',
+  name: '辣味苹果酱',
   ingredients: {
     [items.apple.id]: 10,
     [items.jalapeno.id]: 3,
@@ -538,7 +538,7 @@ export const spicyAppleJam: farmhand.recipe = convertToRecipe({
  */
 export const popcorn: farmhand.recipe = convertToRecipe({
   id: 'popcorn',
-  name: 'Popcorn',
+  name: '爆米花',
   ingredients: {
     [items.corn.id]: 2,
     [butter.id]: 1,
@@ -554,7 +554,7 @@ export const popcorn: farmhand.recipe = convertToRecipe({
  */
 export const pumpkinPie: farmhand.recipe = convertToRecipe({
   id: 'pumpkin-pie',
-  name: 'Pumpkin Pie',
+  name: '南瓜派',
   ingredients: {
     [items.pumpkin.id]: 4,
     [items.wheat.id]: 10,
@@ -573,7 +573,7 @@ export const pumpkinPie: farmhand.recipe = convertToRecipe({
  */
 export const applePie: farmhand.recipe = convertToRecipe({
   id: 'apple-pie',
-  name: 'Apple Pie',
+  name: '苹果派',
   ingredients: {
     [items.apple.id]: 4,
     [flour.id]: 2,
@@ -592,7 +592,7 @@ export const applePie: farmhand.recipe = convertToRecipe({
  */
 export const appleJuice: farmhand.recipe = convertToRecipe({
   id: 'apple-juice',
-  name: 'Apple Juice',
+  name: '苹果汁',
   ingredients: {
     [items.apple.id]: 6,
     [sugar.id]: 2,
@@ -608,7 +608,7 @@ export const appleJuice: farmhand.recipe = convertToRecipe({
  */
 export const grapeSyrup: farmhand.recipe = convertToRecipe({
   id: 'grape-syrup',
-  name: 'Grape Syrup',
+  name: '葡萄糖浆',
   ingredients: {
     [items.grapeCabernetSauvignon.id]: 8,
   },
@@ -622,7 +622,7 @@ export const grapeSyrup: farmhand.recipe = convertToRecipe({
  */
 export const bananaBread: farmhand.recipe = convertToRecipe({
   id: 'banana-bread',
-  name: 'Banana Bread',
+  name: '香蕉面包',
   ingredients: {
     [items.banana.id]: 4,
     [flour.id]: 3,
@@ -640,7 +640,7 @@ export const bananaBread: farmhand.recipe = convertToRecipe({
  */
 export const bananaCreamPie: farmhand.recipe = convertToRecipe({
   id: 'banana-cream-pie',
-  name: 'Banana Cream Pie',
+  name: '香蕉奶油派',
   ingredients: {
     [items.banana.id]: 4,
     [flour.id]: 2,
@@ -662,7 +662,7 @@ export const bananaCreamPie: farmhand.recipe = convertToRecipe({
  */
 export const sweetPotatoPie: farmhand.recipe = convertToRecipe({
   id: 'sweet-potato-pie',
-  name: 'Sweet Potato Pie',
+  name: '红薯派',
   ingredients: {
     [items.sweetPotato.id]: 6,
     [items.wheat.id]: 10,
@@ -681,7 +681,7 @@ export const sweetPotatoPie: farmhand.recipe = convertToRecipe({
  */
 export const sweetPotatoFries: farmhand.recipe = convertToRecipe({
   id: 'sweet-potato-fries',
-  name: 'Sweet Potato Fries',
+  name: '红薯薯条',
   ingredients: {
     [items.sweetPotato.id]: 10,
     [vegetableOil.id]: 1,
@@ -696,7 +696,7 @@ export const sweetPotatoFries: farmhand.recipe = convertToRecipe({
  */
 export const onionRings: farmhand.recipe = convertToRecipe({
   id: 'onion-rings',
-  name: 'Onion Rings',
+  name: '洋葱圈',
   ingredients: {
     [items.onion.id]: 1,
     [vegetableOil.id]: 1,
@@ -717,7 +717,7 @@ export const onionRings: farmhand.recipe = convertToRecipe({
  */
 export const bronzeIngot: farmhand.recipe = convertToRecipe({
   id: 'bronze-ingot',
-  name: 'Bronze Ingot',
+  name: '青铜锭',
   ingredients: {
     [items.bronzeOre.id]: 5,
     [items.coal.id]: 5,
@@ -733,7 +733,7 @@ export const bronzeIngot: farmhand.recipe = convertToRecipe({
  */
 export const ironIngot: farmhand.recipe = convertToRecipe({
   id: 'iron-ingot',
-  name: 'Iron Ingot',
+  name: '铁锭',
   ingredients: {
     [items.ironOre.id]: 5,
     [items.coal.id]: 12,
@@ -749,7 +749,7 @@ export const ironIngot: farmhand.recipe = convertToRecipe({
  */
 export const silverIngot: farmhand.recipe = convertToRecipe({
   id: 'silver-ingot',
-  name: 'Silver Ingot',
+  name: '银锭',
   ingredients: {
     [items.silverOre.id]: 5,
     [items.coal.id]: 8,
@@ -765,7 +765,7 @@ export const silverIngot: farmhand.recipe = convertToRecipe({
  */
 export const goldIngot: farmhand.recipe = convertToRecipe({
   id: 'gold-ingot',
-  name: 'Gold Ingot',
+  name: '金锭',
   ingredients: {
     [items.goldOre.id]: 5,
     [items.coal.id]: 10,
@@ -781,10 +781,10 @@ export const goldIngot: farmhand.recipe = convertToRecipe({
  */
 export const basicLightningRod: farmhand.recipe = convertToRecipe({
   id: 'basic-lightning-rod',
-  name: 'Basic Lightning Rod',
+  name: '基础避雷针',
   type: itemType.LIGHTNING_ROD,
   description:
-    'Place in the field to protect it from lightning during storms. Can withstand 10 strikes before being destroyed.',
+    '放置在田地里，可在风暴中保护田地免遭雷击。可承受 10 次雷击后被摧毁。',
   enablesFieldMode: fieldMode.SET_LIGHTNING_ROD,
   hoveredPlotRangeSize: Number.MAX_SAFE_INTEGER,
   lightningStrikeCapacity: 10,
@@ -802,10 +802,10 @@ export const basicLightningRod: farmhand.recipe = convertToRecipe({
  */
 export const superiorLightningRod: farmhand.recipe = convertToRecipe({
   id: 'superior-lightning-rod',
-  name: 'Superior Lightning Rod',
+  name: '进阶避雷针',
   type: itemType.LIGHTNING_ROD,
   description:
-    'Place in the field to protect it from lightning during storms. Can withstand 25 strikes before being destroyed.',
+    '放置在田地里，可在风暴中保护田地免遭雷击。可承受 25 次雷击后被摧毁。',
   enablesFieldMode: fieldMode.SET_LIGHTNING_ROD,
   hoveredPlotRangeSize: Number.MAX_SAFE_INTEGER,
   lightningStrikeCapacity: 25,
@@ -824,10 +824,10 @@ export const superiorLightningRod: farmhand.recipe = convertToRecipe({
  */
 export const ultimateLightningRod: farmhand.recipe = convertToRecipe({
   id: 'ultimate-lightning-rod',
-  name: 'Ultimate Lightning Rod',
+  name: '终极避雷针',
   type: itemType.LIGHTNING_ROD,
   description:
-    'Place in the field to protect it from lightning during storms. Can withstand 100 strikes before being destroyed.',
+    '放置在田地里，可在风暴中保护田地免遭雷击。可承受 100 次雷击后被摧毁。',
   enablesFieldMode: fieldMode.SET_LIGHTNING_ROD,
   hoveredPlotRangeSize: Number.MAX_SAFE_INTEGER,
   lightningStrikeCapacity: 100,
@@ -843,14 +843,14 @@ export const ultimateLightningRod: farmhand.recipe = convertToRecipe({
 
 export const compost = convertToRecipe({
   id: 'compost',
-  name: 'Compost',
+  name: '堆肥',
   ingredients: {
     [items.weed.id]: 10,
   },
   condition: state =>
     state.purchasedComposter > 0 &&
     (state.itemsSold[items.weed.id] || 0) >= 100,
-  description: 'Can be used to make fertilizer.',
+  description: '可以用来制作肥料。',
   recipeType: recipeType.RECYCLING,
   type: itemType.CRAFTED_ITEM,
 })
@@ -860,13 +860,13 @@ export const compost = convertToRecipe({
  */
 export const fertilizer: farmhand.item = convertToRecipe({
   id: 'fertilizer',
-  name: 'Fertilizer',
+  name: '肥料',
   ingredients: {
     [compost.id]: 3,
   },
   condition: state =>
     state.purchasedComposter > 0 && (state.itemsSold[compost.id] || 0) >= 10,
-  description: 'Helps crops grow and mature a little faster.',
+  description: '帮助作物生长和成熟得快一些。',
   enablesFieldMode: fieldMode.FERTILIZE,
   recipeType: recipeType.RECYCLING,
   type: itemType.FERTILIZER,
@@ -878,12 +878,12 @@ export const fertilizer: farmhand.item = convertToRecipe({
  */
 export const woodChips: farmhand.recipe = convertToRecipe({
   id: 'wood-chips',
-  name: 'Wood Chips',
+  name: '木屑',
   ingredients: { [items.wood.id]: 1 },
   condition: state =>
     state.purchasedWoodChipper > 0 &&
     (state.itemsSold[items.wood.id] || 0) >= 20,
-  description: 'Chipped wood, useful for making mulch.',
+  description: '切碎的木料，可用于制作覆盖物。',
   recipeType: recipeType.WOOD_CHIPPER,
   type: itemType.CRAFTED_ITEM,
 })
@@ -893,12 +893,12 @@ export const woodChips: farmhand.recipe = convertToRecipe({
  */
 export const mulch: farmhand.recipe = convertToRecipe({
   id: 'mulch',
-  name: 'Mulch',
+  name: '覆盖物',
   ingredients: { [woodChips.id]: 3, [compost.id]: 1 },
   condition: state =>
     state.purchasedWoodChipper > 0 &&
     (state.itemsSold[woodChips.id] || 0) >= 10,
-  description: 'Helps trees grow a little faster.',
+  description: '帮助树木长得快一些。',
   enablesFieldMode: fieldMode.FERTILIZE,
   recipeType: recipeType.WOOD_CHIPPER,
   type: itemType.MULCH,
@@ -915,7 +915,7 @@ export const mulch: farmhand.recipe = convertToRecipe({
  */
 export const rainbowMulch: farmhand.recipe = convertToRecipe({
   id: 'rainbow-mulch',
-  name: 'Rainbow Mulch',
+  name: '彩虹覆盖物',
   ingredients: {
     [woodChips.id]: 3,
     [items.rainbowFertilizer.id]: 1,
@@ -932,8 +932,7 @@ export const rainbowMulch: farmhand.recipe = convertToRecipe({
     state.purchasedWoodChipper > 0 &&
     (state.itemsSold[woodChips.id] || 0) >= 10 &&
     state.hasProducedRainbowFertilizer,
-  description:
-    'Helps trees grow a little faster and speeds up fruit regrowth too.',
+  description: '帮助树木长得快一些，并加快树果的再次成熟。',
   enablesFieldMode: fieldMode.FERTILIZE,
   recipeType: recipeType.WOOD_CHIPPER,
   type: itemType.MULCH,

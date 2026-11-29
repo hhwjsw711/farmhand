@@ -9,7 +9,7 @@ export const onionSeed: farmhand.item = crop({
   cropTimeline: [3, 1, 2, 1],
   growsInto: 'onion',
   id: 'onion-seed',
-  name: 'Onion Seeds',
+  name: '洋葱种子',
   tier: 2,
 })
 
@@ -20,5 +20,5 @@ export const onion: farmhand.item = crop({
   ...fromSeed(onionSeed, {
     canBeFermented: true,
   }),
-  name: 'Onion',
+  name: '洋葱',
 })

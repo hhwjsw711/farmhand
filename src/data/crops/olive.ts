@@ -11,7 +11,7 @@ export const oliveSeed: farmhand.item = crop({
   highDemandSeasons: [season.WINTER],
   id: 'olive-seed',
   lowDemandSeasons: [season.FALL],
-  name: 'Olive Seed',
+  name: '橄榄种子',
   tier: 6,
 })
 
@@ -22,5 +22,5 @@ export const olive: farmhand.item = crop({
   ...fromSeed(oliveSeed, {
     canBeFermented: true,
   }),
-  name: 'Olive',
+  name: '橄榄',
 })

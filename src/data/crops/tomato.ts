@@ -11,7 +11,7 @@ export const tomatoSeed: farmhand.item = crop({
   highDemandSeasons: [season.SPRING, season.SUMMER],
   id: 'tomato-seed',
   lowDemandSeasons: [season.WINTER],
-  name: 'Tomato Seeds',
+  name: '番茄种子',
   tier: 3,
 })
 
@@ -22,5 +22,5 @@ export const tomato: farmhand.item = crop({
   ...fromSeed(tomatoSeed, {
     canBeFermented: true,
   }),
-  name: 'Tomato',
+  name: '番茄',
 })

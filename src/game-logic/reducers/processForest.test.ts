@@ -136,7 +136,7 @@ describe('processForest', () => {
 
       expect(newDayNotifications).toEqual([
         {
-          message: FRUIT_READY_TO_HARVEST('', { Apple: 1 }),
+          message: FRUIT_READY_TO_HARVEST('', { 苹果: 1 }),
           severity: 'success',
         },
       ])
@@ -181,7 +181,7 @@ describe('processForest', () => {
 
       expect(newDayNotifications).toEqual([
         {
-          message: FRUIT_READY_TO_HARVEST('', { Apple: 2 }),
+          message: FRUIT_READY_TO_HARVEST('', { 苹果: 2 }),
           severity: 'success',
         },
       ])

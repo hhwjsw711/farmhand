@@ -20,7 +20,7 @@ describe('generateCow', () => {
       daysOld: 1,
       id: '123',
       isBred: false,
-      name: 'Peach',
+      name: '桃子',
     }
 
     describe('female cows', () => {
@@ -71,7 +71,7 @@ describe('generateCow', () => {
         daysOld: 1,
         gender: Object.keys(genders).pop(),
         isBred: false,
-        name: 'Peach',
+        name: '桃子',
       })
     })
   })

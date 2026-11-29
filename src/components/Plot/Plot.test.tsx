@@ -97,7 +97,7 @@ describe('Plot component', () => {
           plotContent={testCrop({ itemId: 'carrot' })}
         />
       )
-      const img = screen.getByAltText('Carrot Seed')
+      const img = screen.getByAltText('胡萝卜种子')
 
       expect(img).toHaveClass('animated')
       expect(img).toHaveClass('heartBeat')
@@ -209,7 +209,7 @@ describe('Plot component', () => {
       render(
         <Plot {...defaultProps} plotContent={getCropFromItemId('carrot')} />
       )
-      const plantedCrop = screen.getByAltText('Carrot Seed')
+      const plantedCrop = screen.getByAltText('胡萝卜种子')
 
       expect(plantedCrop).toBeInTheDocument()
     })
@@ -221,7 +221,7 @@ describe('Plot component', () => {
           plotContent={getCropFromItemId('grape-chardonnay')}
         />
       )
-      const plantedCrop = screen.getByAltText('Grape Seed')
+      const plantedCrop = screen.getByAltText('葡萄种子')
 
       expect(plantedCrop).toBeInTheDocument()
     })
@@ -237,7 +237,7 @@ describe('Plot component', () => {
           }}
         />
       )
-      const plantedCrop = screen.getByAltText('Carrot')
+      const plantedCrop = screen.getByAltText('胡萝卜')
 
       expect(plantedCrop).toBeInTheDocument()
     })
@@ -354,7 +354,7 @@ describe('Plot component', () => {
             }}
           />
         )
-        const img = await screen.findByAltText('Scarecrow')
+        const img = await screen.findByAltText('稻草人')
 
         expect(img.style.backgroundImage).toMatch(items.scarecrow)
       })
@@ -370,7 +370,7 @@ describe('Plot component', () => {
             }}
           />
         )
-        const img = await screen.findByAltText('Sprinkler')
+        const img = await screen.findByAltText('洒水器')
 
         expect(img.style.backgroundImage).toMatch(items.sprinkler)
       })

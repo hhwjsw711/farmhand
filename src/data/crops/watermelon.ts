@@ -11,7 +11,7 @@ export const watermelonSeed: farmhand.item = crop({
   highDemandSeasons: [season.SUMMER],
   id: 'watermelon-seed',
   lowDemandSeasons: [season.FALL, season.WINTER],
-  name: 'Watermelon Seed',
+  name: '西瓜种子',
   tier: 4,
 })
 
@@ -20,5 +20,5 @@ export const watermelonSeed: farmhand.item = crop({
  */
 export const watermelon: farmhand.item = crop({
   ...fromSeed(watermelonSeed),
-  name: 'Watermelon',
+  name: '西瓜',
 })

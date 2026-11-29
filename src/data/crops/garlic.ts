@@ -11,7 +11,7 @@ export const garlicSeed: farmhand.item = crop({
   highDemandSeasons: [season.FALL, season.WINTER],
   id: 'garlic-seed',
   lowDemandSeasons: [season.SPRING],
-  name: 'Garlic Bulb',
+  name: '蒜瓣',
   tier: 5,
 })
 
@@ -22,5 +22,5 @@ export const garlic: farmhand.item = crop({
   ...fromSeed(garlicSeed, {
     canBeFermented: true,
   }),
-  name: 'Garlic',
+  name: '大蒜',
 })
