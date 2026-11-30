@@ -13,7 +13,7 @@ test('should fluctuate crop prices', async ({ page }) => {
   const carrotSeedPrice = page
     .locator('#shop-tabpanel-0 .Item')
     .filter({ hasText: '胡萝卜种子' })
-    .getByText(/^Price:/)
+    .getByText(/^价格：/)
 
   await expect(carrotSeedPrice).toBeVisible()
   const dayOnePrice = await carrotSeedPrice.textContent()
@@ -30,7 +30,7 @@ test('should fluctuate crop prices', async ({ page }) => {
   // behavior would mask a reintroduced animation by waiting for the tween to
   // finish before re-checking the text.
   await expect(page.locator('#shop-tabpanel-0')).toContainText(
-    '胡萝卜种子Price: $21.00Total: $21.00In inventory: 0Days to mature: 5',
+    '胡萝卜种子价格：$21.00合计：$21.00持有： 0成熟天数： 5',
     { timeout: 200 }
   )
 

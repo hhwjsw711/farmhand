@@ -11,9 +11,9 @@ describe('refundUnresumableFarmhandShuffleMatch', () => {
       farmhandShuffle: {
         isMatchInProgress: true,
         wager: 30,
-        serializedMatch: ({
+        serializedMatch: {
           libraryVersion: '0.0.1',
-        } as unknown) as farmhand.SerializedFarmhandShuffleMatch,
+        } as unknown as farmhand.SerializedFarmhandShuffleMatch,
         totalMatchesPlayed: 5,
         totalWins: 3,
         totalLosses: 2,
@@ -42,6 +42,8 @@ describe('refundUnresumableFarmhandShuffleMatch', () => {
   test('surfaces a notification explaining the refund', () => {
     const result = refundUnresumableFarmhandShuffleMatch(state)
 
-    expect(result.latestNotification?.message).toMatch(/couldn't be resumed/i)
+    expect(result.latestNotification?.message).toMatch(
+      /对局在更新后无法恢复，注金已退还/
+    )
   })
 })

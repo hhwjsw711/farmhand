@@ -25,7 +25,7 @@ describe('bootup', () => {
 
     await waitFor(() => {
       expect(
-        screen.getByText('Day 10', {
+        screen.getByText('第 10 天', {
           exact: false,
           selector: '.day-and-progress-container span',
         })
@@ -70,7 +70,7 @@ describe('bootup', () => {
 
     await waitFor(() => {
       expect(
-        screen.getByText('Day 10', {
+        screen.getByText('第 10 天', {
           exact: false,
           selector: '.day-and-progress-container span',
         })

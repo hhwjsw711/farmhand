@@ -34,7 +34,7 @@ describe('restoring stageFocus from the URL hash on boot', () => {
     await farmhandStub()
 
     await waitFor(() => {
-      expect(within(getHeader()).getByText('Home')).toBeInTheDocument()
+      expect(within(getHeader()).getByText('主页')).toBeInTheDocument()
     })
     expect(within(getHeader()).queryByText('森林')).not.toBeInTheDocument()
   })
@@ -59,7 +59,7 @@ describe('restoring stageFocus from the URL hash on boot', () => {
     })
 
     await waitFor(() => {
-      expect(within(getHeader()).getByText('Home')).toBeInTheDocument()
+      expect(within(getHeader()).getByText('主页')).toBeInTheDocument()
     })
     expect(within(getHeader()).queryByText('森林')).not.toBeInTheDocument()
   })

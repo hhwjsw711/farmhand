@@ -39,7 +39,7 @@ describe('notifications', () => {
       },
     })
 
-    const carrotItem = await getItemByName('Carrot')
+    const carrotItem = await getItemByName('胡萝卜')
     const carrotInput = within(carrotItem as HTMLElement).getByDisplayValue('1')
 
     await userEvent.type(carrotInput, '10')
@@ -69,7 +69,7 @@ describe('notifications', () => {
 
     const cornItem = await getItemByName('玉米')
     const spinachItem = await getItemByName('菠菜')
-    const carrotItem = await getItemByName('Carrot')
+    const carrotItem = await getItemByName('胡萝卜')
 
     const cornInput = within(cornItem as HTMLElement).getByDisplayValue('1')
     const spinachInput = within(spinachItem as HTMLElement).getByDisplayValue(

@@ -19,7 +19,7 @@ test('uses server-based price values', async ({ page }) => {
   await page.getByRole('button', { name: '用于收割作物的镰刀' }).click()
   await page.locator('.Plot').first().click()
   await expect(page.getByRole('complementary')).toContainText(
-    'CarrotSell price: $28.72Total: $28.72'
+    '胡萝卜卖价：$28.72合计：$28.72'
   )
   // Register the response listener before triggering the request. Otherwise a
   // fast API server can respond before the listener exists, and the test hangs.
@@ -41,6 +41,6 @@ test('uses server-based price values', async ({ page }) => {
   ).toFixed(2)
 
   await expect(page.getByRole('complementary')).toContainText(
-    `CarrotSell price: $${adjustedCarrotPrice}Total: $${adjustedCarrotPrice}`
+    `胡萝卜卖价：$${adjustedCarrotPrice}合计：$${adjustedCarrotPrice}`
   )
 })

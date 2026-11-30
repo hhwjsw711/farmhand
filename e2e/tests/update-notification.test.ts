@@ -45,7 +45,7 @@ test.describe('Update Notification', () => {
     })
 
     const notification = page.getByRole('alert').filter({
-      hasText: "A game update is available! 刷新 to see what's new.",
+      hasText: '游戏有可用更新！刷新页面即可查看新内容。',
     })
     await expect(notification).toBeVisible()
 

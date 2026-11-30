@@ -35,7 +35,7 @@ test('should make wine, mature it and sell it', async ({ page }) => {
   // Advance 5 days
   for (let i = 0; i < 4; i++) {
     await page.keyboard.press('Shift+C')
-    await expect(page.getByText(`Days until ready: ${4 - i}`)).toBeVisible()
+    await expect(page.getByText(`还需 ${4 - i} 天成熟`)).toBeVisible()
     await expect(page.locator('.farmhand-root')).not.toHaveClass(/block-input/)
   }
   await page.keyboard.press('Shift+C')

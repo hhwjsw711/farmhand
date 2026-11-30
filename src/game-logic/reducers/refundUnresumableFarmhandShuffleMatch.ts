@@ -33,7 +33,7 @@ export const refundUnresumableFarmhandShuffleMatch = (
 
   return showNotification(
     state,
-    "Your Farmhand Shuffle match couldn't be resumed after an update - your wager was refunded.",
+    '你的 Farmhand Shuffle 对局在更新后无法恢复，注金已退还。',
     'warning'
   )
 }

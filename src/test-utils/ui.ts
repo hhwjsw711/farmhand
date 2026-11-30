@@ -4,7 +4,7 @@ import userEvent from '@testing-library/user-event'
 export const waitForBoot = () =>
   waitFor(() => {
     expect(
-      screen.getByText('Day 1', {
+      screen.getByText('第 1 天', {
         exact: false,
         selector: '.day-and-progress-container span',
       })
@@ -12,21 +12,20 @@ export const waitForBoot = () =>
   })
 
 export const endDay = async () => {
-  const endDayButton = await screen.findByLabelText(
-    'End the day to save your progress and advance the game.'
-  )
+  const endDayButton =
+    await screen.findByLabelText('结束这一天：保存进度并推进游戏。')
 
   await userEvent.click(endDayButton)
 }
 
 export const previousView = async () => {
-  const previousViewButton = await screen.findByLabelText('Previous view')
+  const previousViewButton = await screen.findByLabelText('上一个视图')
 
   await userEvent.click(previousViewButton)
 }
 
 export const nextView = async () => {
-  const nextViewButton = await screen.findByLabelText('Next view')
+  const nextViewButton = await screen.findByLabelText('下一个视图')
 
   await userEvent.click(nextViewButton)
 }
