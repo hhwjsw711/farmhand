@@ -144,9 +144,9 @@
       "day": 6,
       "notifications": {
         "error": [],
-        "info": ["It rained in the night!"],
+        "info": ["夜里下雨了！"],
         "success": [],
-        "warning": ["Your loan balance has grown to $552.03."]
+        "warning": ["你的贷款余额已增长到 $552.03。"]
       }
     },
     {
@@ -155,7 +155,7 @@
         "error": [],
         "info": [],
         "success": [],
-        "warning": ["Your loan balance has grown to $541.21."]
+        "warning": ["你的贷款余额已增长到 $541.21。"]
       }
     },
     {
@@ -164,7 +164,7 @@
         "error": [],
         "info": [],
         "success": [],
-        "warning": ["Your loan balance has grown to $530.60."]
+        "warning": ["你的贷款余额已增长到 $530.60。"]
       }
     },
     {
@@ -173,16 +173,16 @@
         "error": [],
         "info": [],
         "success": [],
-        "warning": ["Your loan balance has grown to $520.20."]
+        "warning": ["你的贷款余额已增长到 $520.20。"]
       }
     },
     {
       "day": 2,
       "notifications": {
         "error": [],
-        "info": ["It rained in the night!"],
+        "info": ["夜里下雨了！"],
         "success": [],
-        "warning": ["Your loan balance has grown to $510.00."]
+        "warning": ["你的贷款余额已增长到 $510.00。"]
       }
     }
   ],

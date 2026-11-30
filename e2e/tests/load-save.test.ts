@@ -35,7 +35,7 @@ test('should show logs from previous days', async ({ page }) => {
 
   await page.getByRole('button', { name: '打开农夫日志 (l)' }).click()
   await expect(page.locator('#farmers_log-modal-content')).toMatchAriaSnapshot(`
-    - heading "Today" [level=3]
+    - heading "今天" [level=3]
     - list:
       - listitem:
         - alert:
@@ -43,28 +43,28 @@ test('should show logs from previous days', async ({ page }) => {
     - separator
     - list:
       - listitem:
-        - heading "Day 6" [level=3]
+        - heading "第 6 天" [level=3]
         - alert:
           - paragraph: 夜里下雨了！
         - alert:
-          - paragraph: /你的贷款余额已增长到 \\$\\d+\\.\\d+\\./
+          - paragraph: /你的贷款余额已增长到 \\$\\d+\\.\\d+。/
       - listitem:
-        - heading "Day 5" [level=3]
+        - heading "第 5 天" [level=3]
         - alert:
-          - paragraph: /你的贷款余额已增长到 \\$\\d+\\.\\d+\\./
+          - paragraph: /你的贷款余额已增长到 \\$\\d+\\.\\d+。/
       - listitem:
-        - heading "Day 4" [level=3]
+        - heading "第 4 天" [level=3]
         - alert:
-          - paragraph: /你的贷款余额已增长到 \\$\\d+\\.\\d+\\./
+          - paragraph: /你的贷款余额已增长到 \\$\\d+\\.\\d+。/
       - listitem:
-        - heading "Day 3" [level=3]
+        - heading "第 3 天" [level=3]
         - alert:
-          - paragraph: /你的贷款余额已增长到 \\$\\d+\\.\\d+\\./
+          - paragraph: /你的贷款余额已增长到 \\$\\d+\\.\\d+。/
       - listitem:
-        - heading "Day 2" [level=3]
+        - heading "第 2 天" [level=3]
         - alert:
           - paragraph: 夜里下雨了！
         - alert:
-          - paragraph: /你的贷款余额已增长到 \\$\\d+\\.\\d+\\./
+          - paragraph: /你的贷款余额已增长到 \\$\\d+\\.\\d+。/
     `)
 })

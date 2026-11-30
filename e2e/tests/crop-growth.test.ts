@@ -50,6 +50,6 @@ test('should grow watered crops', async ({ page }) => {
 
   await expect(page.locator('.row > div:nth-child(2)').first())
     .toMatchAriaSnapshot(`
-    - img "Carrot"
+    - img "胡萝卜"
   `)
 })

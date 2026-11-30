@@ -12,10 +12,10 @@ test('should harvest all mature crops when combine harvester is enabled', async 
   await page.getByRole('checkbox', { name: '每天开始时自动收割作物' }).check()
 
   await expect(page.locator('.Plot').first()).toMatchAriaSnapshot(`
-    - img "Carrot"
+    - img "胡萝卜"
   `)
   await page.getByRole('button', { name: '结束这一天：保存进度并推进' }).click()
   await expect(page.locator('.Plot').first()).toMatchAriaSnapshot(`
-    - img "Empty plot"
+    - img "空地"
   `)
 })

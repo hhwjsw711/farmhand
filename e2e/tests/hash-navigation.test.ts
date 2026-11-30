@@ -73,7 +73,9 @@ test('tab= clears from the URL when navigating to a different view', async ({
 
   await goToView(page, '商店')
   await page.getByRole('tab', { name: '升级' }).click()
-  expect(page.url()).toContain('tab=升级')
+  // The hash's tab param is URL-encoded Chinese in the address bar, so
+  // decode before matching the plain-text tab name.
+  expect(decodeURIComponent(page.url())).toContain('tab=升级')
 
   await goToView(page, '田地')
 

@@ -494,7 +494,7 @@ test('should purchase a 碎木机 and craft the 木屑 -> Mulch recipe chain', a
   ).toBeVisible()
 
   const mulchCard = page.locator('.Recipe').filter({
-    has: page.locator('.MuiCardHeader-title', { hasText: /^Mulch$/ }),
+    has: page.locator('.MuiCardHeader-title', { hasText: /^覆盖物$/ }),
   })
   await mulchCard.getByRole('button', { name: '制作' }).click()
 

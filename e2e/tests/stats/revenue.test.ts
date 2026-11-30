@@ -21,12 +21,12 @@ test('should track and manage revenue records', async ({ page }) => {
   await page.getByRole('button', { name: '出售' }).first().click()
   await page.getByRole('button', { name: '查看统计 (s)' }).click()
   await expect(page.locator('#stats-modal-content')).toContainText(
-    "Today's Revenue$27.28Today's Losses$0.00Today's Profit$27.28Record Single Day Profit$27.28Current Profitability Streak0 daysRecord Profitability Streak0 days7-day Profit Average-$20.53Record 7-day Profit Average$0.00All-Time Total Revenue$27.28"
+    '今日收入$27.28今日支出$0.00今日利润$27.28单日利润纪录$27.28当前连续盈利0 天连续盈利纪录0 天7 日平均利润-$20.537 日平均利润纪录$0.00累计总收入$27.28'
   )
   await page.getByRole('button', { name: '关闭' }).click()
   await page.getByRole('button', { name: '结束这一天：保存进度并推进' }).click()
   await page.getByRole('button', { name: '查看统计 (s)' }).click()
   await expect(page.locator('#stats-modal-content')).toContainText(
-    "Today's Revenue$0.00Today's Losses$0.00Today's Profit$0.00Record Single Day Profit$27.28Current Profitability Streak1 dayRecord Profitability Streak1 day7-day Profit Average-$16.63Record 7-day Profit Average$0.00All-Time Total Revenue$27.28"
+    '今日收入$0.00今日支出$0.00今日利润$0.00单日利润纪录$27.28当前连续盈利1 天连续盈利纪录1 天7 日平均利润-$16.637 日平均利润纪录$0.00累计总收入$27.28'
   )
 })

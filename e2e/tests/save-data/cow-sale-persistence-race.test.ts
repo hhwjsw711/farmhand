@@ -76,7 +76,7 @@ test('a cow sale immediately followed by an end-of-day server error is still per
 
   await page.getByRole('button', { name: '打开农夫日志 (l)' }).click()
   await expect(page.locator('#root')).toContainText(
-    'There was an issue connecting to the server. Please try again in a moment.',
+    '连接服务器时出现问题，请稍后重试。',
     { timeout: 10_000 }
   )
 

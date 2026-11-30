@@ -35,7 +35,7 @@ test('forfeiting an in-progress match counts it as a loss and returns to the wag
   await expect(dialog.getByText('放弃这一局？')).toBeVisible()
   await expect(
     dialog.getByText(
-      "Are you sure that you want to forfeit this match? You'll lose your $50.00 wager and it will count as a loss."
+      '确定要放弃这一局吗？ 你将失去 $50.00 的注金，且本局计入败场。'
     )
   ).toBeVisible()
 

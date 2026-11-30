@@ -11,10 +11,10 @@ test('should not harvest all mature crops when combine harvester is disabled', a
   await page.getByRole('option', { name: ': 田地' }).click()
 
   await expect(page.locator('.Plot').first()).toMatchAriaSnapshot(`
-    - img "Carrot"
+    - img "胡萝卜"
   `)
   await page.getByRole('button', { name: '结束这一天：保存进度并推进' }).click()
   await expect(page.locator('.Plot').first()).toMatchAriaSnapshot(`
-    - img "Carrot"
+    - img "胡萝卜"
   `)
 })

@@ -20,7 +20,7 @@ test('auto-harvests on boot even with no pending day notifications', async ({
   await page.getByRole('checkbox', { name: '每天开始时自动收割作物' }).check()
 
   await expect(page.locator('.Plot').first()).toMatchAriaSnapshot(`
-    - img "Carrot"
+    - img "胡萝卜"
   `)
 
   await page.getByRole('button', { name: '查看设置 (逗号键)' }).click()
@@ -32,6 +32,6 @@ test('auto-harvests on boot even with no pending day notifications', async ({
   // The current view (Field) is restored automatically from the URL hash
   // on reload, so no need to navigate there again.
   await expect(page.locator('.Plot').first()).toMatchAriaSnapshot(`
-    - img "Empty plot"
+    - img "空地"
   `)
 })

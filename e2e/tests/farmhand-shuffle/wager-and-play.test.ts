@@ -34,11 +34,7 @@ test('the wager form renders on the unlocked fixture', async ({ page }) => {
   // Not `getByText('Farmhand Shuffle')`: that text also appears in the nav
   // header, view title, and select combobox/option, so it's ambiguous in
   // strict mode. The wager card's subheader text is unique.
-  await expect(
-    page.getByText(
-      '下注金额 money on a match. Winning gets you double your money back!'
-    )
-  ).toBeVisible()
+  await expect(page.getByText('对一局比赛下注，赢了翻倍返还！')).toBeVisible()
   await expect(page.getByRole('button', { name: '开始对局' })).toBeVisible()
 })
 

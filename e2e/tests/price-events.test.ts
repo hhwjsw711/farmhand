@@ -17,6 +17,6 @@ test('should have random price events upon ending day', async ({ page }) => {
   await page.getByRole('button', { name: '结束这一天：保存进度并推进' }).click()
 
   await expect(page.locator('#root')).toContainText(
-    'Carrot prices have bottomed out! Avoid selling them until prices return to normal.'
+    '胡萝卜价格已跌至谷底！在价格恢复正常前先不要出售。'
   )
 })

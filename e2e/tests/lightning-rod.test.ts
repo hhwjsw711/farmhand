@@ -11,11 +11,7 @@ test('should craft each Lightning Rod tier in the Workshop', async ({
   await page.getByRole('option', { name: ': 工坊' }).click()
   await page.getByRole('tab', { name: '熔炉' }).click()
 
-  for (const name of [
-    'Basic Lightning Rod',
-    'Superior Lightning Rod',
-    'Ultimate Lightning Rod',
-  ]) {
+  for (const name of ['基础避雷针', '进阶避雷针', '终极避雷针']) {
     // Scope to the card's own title, since ingredient lists in other cards
     // (e.g. Superior/Ultimate both list "Iron Ingot") also contain this
     // text.
@@ -44,7 +40,7 @@ test('should place a Lightning Rod in an empty field plot', async ({
 
   const basicLightningRodCard = page.locator('.Recipe').filter({
     has: page.locator('.MuiCardHeader-title', {
-      hasText: /^Basic Lightning Rod$/,
+      hasText: /^基础避雷针$/,
     }),
   })
   await basicLightningRodCard.getByRole('button', { name: '制作' }).click()

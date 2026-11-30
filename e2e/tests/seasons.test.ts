@@ -13,19 +13,19 @@ test('should display the current season in the header and seasonal demand indica
   await page.getByRole('option', { name: ': 田地' }).click()
 
   const carrotCard = page.locator('.Item').filter({
-    has: page.locator('.MuiCardHeader-title', { hasText: /^Carrot$/ }),
+    has: page.locator('.MuiCardHeader-title', { hasText: /^胡萝卜$/ }),
   })
   await expect(carrotCard.getByText('当季')).toBeVisible()
   await expect(carrotCard.getByText('当季')).toHaveClass('success-text')
 
   const cornCard = page.locator('.Item').filter({
-    has: page.locator('.MuiCardHeader-title', { hasText: /^Corn$/ }),
+    has: page.locator('.MuiCardHeader-title', { hasText: /^玉米$/ }),
   })
   await expect(cornCard.getByText('过季')).toBeVisible()
   await expect(cornCard.getByText('过季')).toHaveClass('danger-text')
 
   const wheatCard = page.locator('.Item').filter({
-    has: page.locator('.MuiCardHeader-title', { hasText: /^Wheat$/ }),
+    has: page.locator('.MuiCardHeader-title', { hasText: /^小麦$/ }),
   })
   await expect(wheatCard.getByText('当季')).not.toBeVisible()
   await expect(wheatCard.getByText('过季')).not.toBeVisible()
